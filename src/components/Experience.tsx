@@ -1,0 +1,28 @@
+import { experience, homeLimits } from '../content'
+import { href } from '../router'
+import { SectionHeader } from './ui'
+
+/** Home-page summary: one compact row per role (period · role · organization). */
+export default function Experience({ index }: { index: number }) {
+  return (
+    <section aria-labelledby="experience-h" className="wrap section">
+      <SectionHeader id="experience-h" title="Experience" route="experience" index={index} />
+      <ul className="m-0 list-none p-0">
+        {experience.slice(0, homeLimits.experience).map((e) => (
+          <li key={e.id} className="border-b border-rule last:border-b-0">
+            <a
+              href={href('experience')}
+              className="grid gap-x-6 gap-y-0.5 py-3 transition-colors duration-150 hover:text-ink sm:grid-cols-[9rem_1fr_auto] sm:items-baseline"
+            >
+              <span className="meta">{e.period}</span>
+              <span className="font-medium text-ink" style={{ overflowWrap: 'anywhere' }}>
+                {e.role}
+              </span>
+              <span className="text-[15px] text-muted sm:text-right">{e.organization}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

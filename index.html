@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurt Timothy Valdez · Portfolio</title>
+    <meta name="description" content="Portfolio of Kurt Timothy Valdez, IT student and aspiring developer." />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+
+    <!-- Link previews (Messenger, LinkedIn, X). DEMO: set og:url to your real domain and add an og:image
+         (1200x630 PNG in /public, absolute URL) before sharing. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kurt Timothy Valdez · Portfolio" />
+    <meta property="og:description" content="IT student and aspiring developer. Projects, experience and certifications." />
+    <meta property="og:url" content="https://example.com/" />
+    <!-- <meta property="og:image" content="https://example.com/og-image.png" /> -->
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Structured data for search engines. DEMO: replace url and sameAs with your real links. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kurt Timothy Valdez",
+        "jobTitle": "IT Student | Aspiring Developer",
+        "url": "https://example.com/",
+        "sameAs": ["https://github.com/your-username", "https://www.linkedin.com/in/your-username"]
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Apply the saved theme (or the device setting) before first paint to avoid a flash.
+      try {
+        var p = localStorage.getItem('theme');
+        if (p !== 'light' && p !== 'dark') p = 'system';
+        var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

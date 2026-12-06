@@ -1,0 +1,134 @@
+import { useState, type FormEvent } from 'react'
+import { collab } from '../content'
+import { PageHeader, SocialLinks } from '../components/ui'
+
+const field =
+  'mt-1.5 block w-full rounded-lg border border-rule bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-muted'
+const label = 'block text-[15px] font-medium text-ink'
+
+/**
+ * Collab: visitors leave their details. Submitting opens their email app with
+ * everything filled in and addressed to `collab.email` (no server needed).
+ */
+export default function CollabPage() {
+  const [sent, setSent] = useState(false)
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const d = new FormData(e.currentTarget)
+    const get = (k: string) => String(d.get(k) ?? '').trim()
+    const subject = `${get('type') || 'Collab'} — ${get('name')}`
+    const details = [
+      `Name: ${get('name')}`,
+      `Email: ${get('email')}`,
+      get('org') ? `Organization: ${get('org')}` : '',
+      `Type: ${get('type')}`,
+    ].filter(Boolean)
+    const body = `${details.join('\n')}\n\n${get('message')}`
+    window.location.href = `mailto:${collab.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
+
+  return (
+    <div className="wrap pb-20">
+      <PageHeader title={collab.title} intro={collab.intro} />
+
+      <div className="mt-10 grid gap-10 md:grid-cols-[3fr_2fr] md:gap-14">
+        <form onSubmit={onSubmit} className="space-y-5" aria-describedby="collab-note">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="c-name" className={label}>
+                Name <span aria-hidden="true" className="text-muted">*</span>
+              </label>
+              <input id="c-name" name="name" required autoComplete="name" className={field} placeholder="Juan Dela Cruz" />
+            </div>
+            <div>
+              <label htmlFor="c-email" className={label}>
+                Email <span aria-hidden="true" className="text-muted">*</span>
+              </label>
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                className={field}
+                placeholder="you@example.com"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="c-org" className={label}>
+                Organization <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <input id="c-org" name="org" autoComplete="organization" className={field} placeholder="School or company" />
+            </div>
+            <div>
+              <label htmlFor="c-type" className={label}>
+                What’s this about?
+              </label>
+              <select id="c-type" name="type" className={field} defaultValue={collab.types[0]}>
+                {collab.types.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="c-message" className={label}>
+              Message <span aria-hidden="true" className="text-muted">*</span>
+            </label>
+            <textarea
+              id="c-message"
+              name="message"
+              required
+              rows={6}
+              className={`${field} resize-y`}
+              placeholder="Tell me a bit about your idea, timeline and how I can help."
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+            <button
+              type="submit"
+              className="rounded-full bg-ink px-6 py-2.5 text-[15px] font-medium text-canvas transition-opacity duration-150 hover:opacity-85"
+            >
+              Send message
+            </button>
+            <p id="collab-note" className="meta m-0">
+              Opens your email app with your message ready to send.
+            </p>
+          </div>
+
+          <p role="status" className="m-0 min-h-[1.5em] text-[15px] text-muted">
+            {sent && (
+              <>
+                Your email app should open now. If it didn’t, email me directly at{' '}
+                <a href={`mailto:${collab.email}`} className="text-ink underline underline-offset-4">
+                  {collab.email}
+                </a>
+                .
+              </>
+            )}
+          </p>
+        </form>
+
+        <aside aria-labelledby="collab-other" className="md:border-l md:border-rule md:pl-10">
+          <h2 id="collab-other" className="!m-0 font-mono !text-sm !font-normal lowercase tracking-wide text-muted">
+            other ways to reach me
+          </h2>
+          <a
+            href={`mailto:${collab.email}`}
+            className="mt-4 inline-block break-all text-lg font-medium text-ink underline-offset-4 hover:underline"
+          >
+            {collab.email}
+          </a>
+          <SocialLinks className="mt-5" />
+        </aside>
+      </div>
+    </div>
+  )
+}

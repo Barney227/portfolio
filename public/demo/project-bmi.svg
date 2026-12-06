@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" stroke="#8c8c8c" font-family="ui-monospace, monospace">
+  <rect x="40" y="40" width="560" height="320" rx="14" stroke-width="2"/>
+  <path d="M40 76h560" stroke-width="2"/>
+  <circle cx="64" cy="58" r="5"/><circle cx="82" cy="58" r="5"/><circle cx="100" cy="58" r="5"/>
+  <g stroke-width="1.5">
+    <rect x="100" y="110" width="200" height="36" rx="6"/>
+    <rect x="100" y="166" width="200" height="36" rx="6"/>
+    <rect x="100" y="222" width="200" height="36" rx="6" fill="#8c8c8c" fill-opacity=".25"/>
+    <circle cx="450" cy="184" r="70" stroke-width="10" stroke-dasharray="300 140"/>
+  </g>
+  <text x="450" y="192" fill="#8c8c8c" stroke="none" font-size="24" text-anchor="middle">22.4</text>
+  <text x="320" y="340" fill="#8c8c8c" stroke="none" font-size="16" text-anchor="middle">DEMO SCREENSHOT · BMI result</text>
+</svg>

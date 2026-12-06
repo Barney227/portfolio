@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <defs>
+    <pattern id="d1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="1.1"/></pattern>
+    <pattern id="d2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.1"/></pattern>
+    <pattern id="d3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="3.4"/></pattern>
+    <pattern id="d4" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="4.6"/></pattern>
+    <clipPath id="face"><path d="M105 170c0-62 40-100 97-100s97 38 97 100c0 70-40 128-97 128s-97-58-97-128z"/></clipPath>
+    <mask id="holes">
+      <rect width="400" height="480" fill="#fff"/>
+      <ellipse cx="162" cy="196" rx="21" ry="12" fill="#000"/>
+      <ellipse cx="240" cy="196" rx="21" ry="12" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#000" mask="url(#holes)">
+    <path d="M0 480V420c0-48 60-80 130-92l72 18 72-18c70 12 126 44 126 92v60z" fill="url(#d3)"/>
+    <path d="M150 346l52 60 52-60-24-12h-56z" fill="url(#d1)"/>
+    <path d="M165 270h74v70c-14 14-60 14-74 0z" fill="url(#d2)"/>
+    <path d="M105 170c0-62 40-100 97-100s97 38 97 100c0 70-40 128-97 128s-97-58-97-128z" fill="url(#d1)"/>
+    <g clip-path="url(#face)"><path d="M250 60h80v260h-110c30-40 40-120 30-260z" fill="url(#d2)"/></g>
+    <path d="M96 190c-14-96 38-146 108-146 74 0 116 52 104 146-6-44-22-70-40-82-30 24-96 28-140 4-18 14-26 44-32 78z" fill="url(#d4)"/>
+    <path d="M136 168q26-14 50-4M216 164q26-10 50 4" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M200 206c-4 22-10 40-16 50 14 8 30 8 44 0-8-8-14-26-16-50z" fill="url(#d3)"/>
+    <path d="M168 276q34 16 68 0" stroke="#000" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Pixel'; src: url('/fonts/GeistPixel-Square.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+/* ---- Shared design tokens (tune theme + spacing here) ---- */
+:root, [data-theme='dark'] {
+  --canvas: #111111; --surface: #191919; --text: #f4f4f4;
+  --muted: #b8b8b8; --divider: #383838; --focus: #f5f5f5; --chip: #242424;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --canvas: #fafafa; --surface: #ffffff; --text: #171717;
+  --muted: #515151; --divider: #d8d8d8; --focus: #202020; --chip: #efefef;
+  color-scheme: light;
+}
+:root {
+  --wrap: 1000px;
+  --gutter: clamp(16px, 4vw, 24px);
+  --section-gap: clamp(48px, 8vw, 72px);
+  --radius: 10px;
+  --dur: 150ms;
+  --header-h: 56px; /* updated at runtime from the real header height */
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-rule: var(--divider);
+  --color-chip: var(--chip);
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0; background: var(--canvas); color: var(--text);
+  font-family: var(--font-sans); line-height: 1.5; font-size: clamp(16px, 1.1vw + 12px, 18px);
+  transition: background-color var(--dur), color var(--dur);
+  overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-top: var(--section-gap); }
+.section h2 { font-size: clamp(26px, 3vw, 32px); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 24px; }
+.meta { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---- Theme switch animation ----
+   Circular reveal: the browser's default cross-fade is turned off and the new
+   theme is clipped open from the toggle (see src/hooks/useTheme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Freeze ordinary transitions while the reveal runs so the new theme appears fully formed. */
+html.theme-switching, html.theme-switching * { transition: none !important; }
+/* Fallback for browsers without View Transitions: coordinated colour crossfade. */
+html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::after {
+  transition: background-color 0.5s, border-color 0.5s, color 0.5s, fill 0.5s, stroke 0.5s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
