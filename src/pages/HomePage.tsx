@@ -1,18 +1,18 @@
-import Profile from '../components/Profile'
-import Highlights from '../components/Highlights'
-import Projects from '../components/Projects'
-import Experience from '../components/Experience'
-import Certifications from '../components/Certifications'
+import Profile from '../components/home/Profile'
+import Highlights from '../components/home/Highlights'
+import ProjectsPreview from '../components/home/ProjectsPreview'
+import ExperiencePreview from '../components/home/ExperiencePreview'
+import CertificationsPreview from '../components/home/CertificationsPreview'
 
-/** Home: profile + quick facts + short, numbered summaries of each module. */
+/** Home: profile + quick facts + short, numbered previews of each module. */
 export default function HomePage() {
   return (
     <>
       <Profile />
       <Highlights />
-      <Projects index={1} />
-      <Experience index={2} />
-      <Certifications index={3} />
+      <ProjectsPreview index={1} />
+      <ExperiencePreview index={2} />
+      <CertificationsPreview index={3} />
     </>
   )
 }

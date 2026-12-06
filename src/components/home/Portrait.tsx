@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { portrait } from '../portrait.config'
-import { usePupilTracking } from '../hooks/usePupilTracking'
+import { portrait } from '../../portrait.config'
+import { usePupilTracking } from '../../hooks/usePupilTracking'
 
 /**
  * Halftone artwork (CSS mask, tinted by the theme text color) with eye layers

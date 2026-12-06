@@ -1,8 +1,8 @@
-import { certifications, homeLimits } from '../content'
-import { isUrl, SectionHeader } from './ui'
+import { certifications, homeLimits } from '../../content'
+import { isUrl, SectionHeader } from '../ui'
 
 /** Home-page summary: credential title, issuer and an optional verify link. */
-export default function Certifications({ index }: { index: number }) {
+export default function CertificationsPreview({ index }: { index: number }) {
   return (
     <section aria-labelledby="certifications-h" className="wrap section pb-20">
       <SectionHeader id="certifications-h" title="Certifications" route="certifications" index={index} />

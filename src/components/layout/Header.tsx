@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { navLinks } from '../content'
-import { useHeaderHeight } from '../hooks/useHeaderHeight'
-import { href, type Route } from '../router'
-import type { ThemePref } from '../hooks/useTheme'
+import { navLinks } from '../../content'
+import { useHeaderHeight } from '../../hooks/useHeaderHeight'
+import { href, type Route } from '../../router'
+import type { ThemePref } from '../../hooks/useTheme'
 import ThemeSwitch from './ThemeSwitch'
 
 interface Props {

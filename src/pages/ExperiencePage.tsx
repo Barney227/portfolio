@@ -1,6 +1,6 @@
 import { experience, pageIntros } from '../content'
 import { PageHeader } from '../components/ui'
-import Timeline from '../components/Timeline'
+import Timeline from '../components/experience/Timeline'
 
 /** Full experience timeline with details and skills. */
 export default function ExperiencePage() {

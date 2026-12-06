@@ -7,7 +7,7 @@
  * The module pages (Projects, Experience, Certifications) show every field.
  */
 
-/** Icons available for intro pills (Lucide). Add more in src/components/Profile.tsx. */
+/** Icons available for intro pills (Lucide). Add more in src/components/home/Profile.tsx. */
 export type PillIcon = 'code' | 'monitor' | 'smartphone' | 'wrench' | 'rocket' | 'pencil' | 'graduation' | 'sparkles'
 
 /** A pill is an inline highlighted phrase with an icon, like the reference screenshot. */

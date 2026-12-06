@@ -1,7 +1,7 @@
 import { Code, GraduationCap, Monitor, Pencil, Rocket, Smartphone, Sparkles, Wrench, type LucideIcon } from 'lucide-react'
-import { profile, type IntroPart, type PillIcon } from '../content'
+import { profile, type IntroPart, type PillIcon } from '../../content'
 import Portrait from './Portrait'
-import { SocialLinks } from './ui'
+import { SocialLinks } from '../ui'
 
 const icons: Record<PillIcon, LucideIcon> = {
   code: Code,

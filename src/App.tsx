@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import Header from './components/Header'
+import Header from './components/layout/Header'
 import HomePage from './pages/HomePage'
 import TechStackPage from './pages/TechStackPage'
 import ProjectsPage from './pages/ProjectsPage'

@@ -1,5 +1,5 @@
-import type { ExperienceEntry } from '../content'
-import { Tags } from './ui'
+import type { ExperienceEntry } from '../../content'
+import { Tags } from '../ui'
 
 /** Vertical timeline. `full` adds location, detailed bullets and skills (Experience page). */
 export default function Timeline({ entries, full = false }: { entries: ExperienceEntry[]; full?: boolean }) {

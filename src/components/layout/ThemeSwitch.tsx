@@ -1,5 +1,5 @@
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
-import type { ThemePref } from '../hooks/useTheme'
+import type { ThemePref } from '../../hooks/useTheme'
 
 const options: { value: ThemePref; label: string; Icon: LucideIcon }[] = [
   { value: 'system', label: 'System theme', Icon: Monitor },

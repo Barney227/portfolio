@@ -1,9 +1,9 @@
-import { homeLimits, projects } from '../content'
-import { href } from '../router'
-import { SectionHeader } from './ui'
+import { homeLimits, projects } from '../../content'
+import { href } from '../../router'
+import { SectionHeader } from '../ui'
 
 /** Home-page summary: thumbnail, title and one-line summary per project. */
-export default function Projects({ index }: { index: number }) {
+export default function ProjectsPreview({ index }: { index: number }) {
   return (
     <section aria-labelledby="projects-h" className="wrap section">
       <SectionHeader id="projects-h" title="Projects" route="projects" index={index} />

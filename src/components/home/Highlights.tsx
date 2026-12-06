@@ -1,4 +1,4 @@
-import { highlights } from '../content'
+import { highlights } from '../../content'
 
 /** Quick-facts strip under the profile (school, awards, organizations). */
 export default function Highlights() {

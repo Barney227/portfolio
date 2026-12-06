@@ -1,9 +1,9 @@
-import { experience, homeLimits } from '../content'
-import { href } from '../router'
-import { SectionHeader } from './ui'
+import { experience, homeLimits } from '../../content'
+import { href } from '../../router'
+import { SectionHeader } from '../ui'
 
 /** Home-page summary: one compact row per role (period · role · organization). */
-export default function Experience({ index }: { index: number }) {
+export default function ExperiencePreview({ index }: { index: number }) {
   return (
     <section aria-labelledby="experience-h" className="wrap section">
       <SectionHeader id="experience-h" title="Experience" route="experience" index={index} />
