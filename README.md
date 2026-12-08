@@ -39,17 +39,19 @@ npm run dev      # then open http://localhost:5173
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
 | Page title, SEO and link-preview tags | `index.html` |
+| Icons for the intro, Stack page and experience badges (add new ones here) | `src/lib/icons.tsx` |
+| Organisation logos (e.g. school seal) | `public/logos/` (set `logo` on the experience entry) |
 | Project screenshots, résumé PDF, favicon | `public/` |
 
 Optional fields (links, dates, issuers, images...) can simply be removed from `src/content.ts`; the page hides them cleanly.
 
 ### Replace before publishing
 
-- Social links, email and `resume.file` → `src/content.ts` (demo values: `your-username`, `you@example.com`)
+- LinkedIn link (commented out) and `resume.file` → `src/content.ts`
 - `public/resume-sample.pdf` → your real résumé
 - `public/demo/*.svg` → real project screenshots (update each project's `image`)
-- Highlights, experience, certifications and project details → `src/content.ts`
-- `og:url`, `og:image` and JSON-LD `url` / `sameAs` → `index.html`
+- Experience periods marked TODO, certifications and project details → `src/content.ts`
+- `og:url`, `og:image` and JSON-LD `url` → `index.html`
 - Portrait placeholder → see below
 
 ### Replacing the portrait
@@ -71,12 +73,13 @@ src/
 ├─ components/
 │  ├─ layout/            Header (centred nav) and ThemeSwitch (System / Light / Dark)
 │  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
-│  ├─ experience/        Timeline used on the Experience page
+│  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
 │  └─ ui/                shared building blocks: SectionHeader, PageHeader, SocialLinks, Tags, ExternalLink
 ├─ hooks/                useTheme, usePupilTracking, useHeaderHeight
 ├─ lib/links.ts          URL checks for optional links
+├─ lib/icons.tsx         Lucide + Simple Icons map behind <Icon name=… />
 └─ assets/               portrait artwork
-public/                  fonts, favicon, demo screenshots, résumé
+public/                  fonts, favicon, logos, demo screenshots, résumé
 docs/                    planning documents: brief, design system, implementation prompt, QA checklist
 ```
 
