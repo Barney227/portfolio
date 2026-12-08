@@ -296,7 +296,7 @@ export const projects: Project[] = [
   },
 ]
 
-/** Most recent first. Periods marked TODO need the real years. */
+/** Ongoing first, then most recent. */
 export const experience: ExperienceEntry[] = [
   {
     id: 'araullo-university',
@@ -308,7 +308,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'freelance',
-    // period: 'TODO',
+    period: '2025 – Present',
     role: 'Freelance Web Developer',
     organization: 'Self-employed',
     icon: 'briefcase',
@@ -316,7 +316,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'rescueready',
-    // period: 'TODO',
+    period: '2026',
     role: 'Full-Stack Developer',
     organization: 'RescueReady',
     icon: 'code',
@@ -324,7 +324,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'shs-programming-competition',
-    // period: 'TODO', // senior high, around 2023–2025
+    period: '2023',
     role: '1st Place, Programming Competition',
     organization: 'Senior High School',
     icon: 'trophy',
