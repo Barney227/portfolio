@@ -1,25 +1,26 @@
-import { Code, GraduationCap, Monitor, Pencil, Rocket, Smartphone, Sparkles, Wrench, type LucideIcon } from 'lucide-react'
-import { profile, type IntroPart, type PillIcon } from '../../content'
+import { profile, type IntroPart } from '../../content'
+import { Icon } from '../../lib/icons'
 import Portrait from './Portrait'
 import { SocialLinks } from '../ui'
 
-const icons: Record<PillIcon, LucideIcon> = {
-  code: Code,
-  monitor: Monitor,
-  smartphone: Smartphone,
-  wrench: Wrench,
-  rocket: Rocket,
-  pencil: Pencil,
-  graduation: GraduationCap,
-  sparkles: Sparkles,
-}
+const pill =
+  'mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-chip px-3 py-1 align-middle font-semibold leading-none text-ink'
 
+/** Plain text, a labelled pill with one icon, or a pill holding a group of logos. */
 function Part({ part }: { part: IntroPart }) {
   if (typeof part === 'string') return <>{part}</>
-  const Icon = icons[part.icon]
+  if ('icons' in part) {
+    return (
+      <span role="img" aria-label={part.label} className={`${pill} gap-2.5 px-3.5`}>
+        {part.icons.map((name) => (
+          <Icon key={name} name={name} size={16} />
+        ))}
+      </span>
+    )
+  }
   return (
-    <span className="mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-chip px-3 py-1 align-middle font-medium leading-none text-ink">
-      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+    <span className={pill}>
+      <Icon name={part.icon} size={16} />
       {part.pill}
     </span>
   )
@@ -39,7 +40,7 @@ export default function Profile() {
             {profile.name}
           </h1>
           <p className="meta mt-3">{profile.role}</p>
-          <div className="mt-6 max-w-[30rem] leading-[2.4] text-muted">
+          <div className="mt-6 max-w-[34rem] leading-[2.4] text-muted">
             {profile.intro.map((para, i) => (
               <p key={i} className={i === 0 ? 'm-0' : 'mb-0 mt-6'}>
                 {para.map((part, j) => (
@@ -48,6 +49,11 @@ export default function Profile() {
               </p>
             ))}
           </div>
+          {profile.focus && (
+            <p className="mb-0 mt-6 max-w-[34rem] rounded-xl border border-rule bg-surface px-5 py-4 text-[15px] leading-snug text-muted">
+              {profile.focus}
+            </p>
+          )}
           <SocialLinks className="mt-6" />
         </div>
       </div>

@@ -126,6 +126,14 @@ export default function CollabPage() {
           >
             {collab.email}
           </a>
+          {collab.phone && (
+            <a
+              href={collab.phone.url}
+              className="mt-2 block text-lg font-medium text-ink underline-offset-4 hover:underline"
+            >
+              {collab.phone.label}
+            </a>
+          )}
           <SocialLinks className="mt-5" />
         </aside>
       </div>

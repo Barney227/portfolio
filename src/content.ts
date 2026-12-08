@@ -1,23 +1,25 @@
 /**
  * ALL EDITABLE SITE CONTENT LIVES HERE.
  * Every repeated entry has a stable `id` — keep ids unique and unchanged when editing text.
- * Optional fields (link, issuer, date, ...) can simply be removed; the UI omits them cleanly.
+ * Optional fields (link, issuer, date, period, logo...) can simply be removed; the UI omits them cleanly.
  *
  * The home page shows only the short `summary` of each entry.
- * The module pages (Projects, Experience, Certifications) show every field.
+ * The module pages (Stack, Projects, Experience, Certifications) show every field.
+ *
+ * Icons: every `icon` below is a name from src/lib/icons.tsx (tech logos and simple line icons).
  */
+import type { IconName } from './lib/icons'
 
-/** Icons available for intro pills (Lucide). Add more in src/components/home/Profile.tsx. */
-export type PillIcon = 'code' | 'monitor' | 'smartphone' | 'wrench' | 'rocket' | 'pencil' | 'graduation' | 'sparkles'
-
-/** A pill is an inline highlighted phrase with an icon, like the reference screenshot. */
-export type IntroPart = string | { pill: string; icon: PillIcon }
+/** A pill is an inline highlighted phrase with an icon. An icon group shows several logos in one pill. */
+export type IntroPart = string | { pill: string; icon: IconName } | { icons: IconName[]; label: string }
 
 export interface Profile {
   name: string
   role: string
   /** One array per paragraph: plain text strings mixed with pills. */
   intro: IntroPart[][]
+  /** Short line shown in a box under the intro. */
+  focus?: string
 }
 
 export interface Project {
@@ -42,11 +44,15 @@ export interface Project {
 
 export interface ExperienceEntry {
   id: string
-  period: string
+  /** e.g. '2025 – Present'. Leave out if unknown. */
+  period?: string
   role: string
   organization: string
   location?: string
-  /** One or two sentences, shown on the home page. */
+  /** Logo image in /public, e.g. '/logos/school.png'. Falls back to `icon`. */
+  logo?: string
+  icon?: IconName
+  /** One or two sentences, shown on the home page and the Experience page. */
   summary: string
   /** Detailed responsibilities and outcomes, shown on the Experience page. */
   details?: string[]
@@ -66,51 +72,52 @@ export interface Certification {
 }
 
 /** How many entries each home-page summary shows before "View all". */
-export const homeLimits = { projects: 3, experience: 2, certifications: 3 }
+export const homeLimits = { projects: 3, experience: 4, certifications: 3 }
 
 export const profile: Profile = {
   name: 'Kurt Timothy Valdez',
-  role: 'IT Student | Aspiring Developer',
+  role: 'Full-Stack Developer | IT Student',
   intro: [
     [
-      'I’m an ',
-      { pill: 'IT student', icon: 'graduation' },
-      ' learning ',
+      'I’m a ',
+      { pill: 'full-stack', icon: 'code' },
+      ' engineer. I build modern ',
       { pill: 'web', icon: 'monitor' },
       ' & ',
-      { pill: 'mobile', icon: 'smartphone' },
-      ' development. I enjoy building ',
-      { pill: 'small tools', icon: 'wrench' },
-      ' that make everyday tasks easier.',
-    ],
-    // Sample paragraph — replace with your own words.
-    [
-      'Right now I’m working on ',
-      { pill: 'class projects', icon: 'rocket' },
-      ' every week. I love turning ',
-      { pill: 'rough ideas', icon: 'pencil' },
+      { pill: 'mobile apps', icon: 'smartphone' },
+      ', and these days I’m focused on ',
+      { icons: ['sparkle', 'anthropic', 'claude', 'copilot'], label: 'AI tools' },
+      ' generative AI. Right now I work ',
+      { pill: 'freelance', icon: 'rocket' },
+      ' and turn ',
+      { pill: 'rough ideas', icon: 'lightbulb' },
       ' into things people actually use.',
     ],
   ],
+  focus: 'Full-stack engineering, AI engineering and AI-native development.',
 }
-
-/* ---------------- DEMO DATA: replace the values below with your real links and details ---------------- */
-
 
 export interface SocialLink {
   id: string
   label: string
+  /** https://, mailto: or tel: links. */
   url: string
 }
 
 /** Shown under the intro and on the Collab page. Remove an entry to hide it. */
 export const socials: SocialLink[] = [
-  { id: 'github', label: 'github', url: 'https://github.com/your-username' },
-  { id: 'linkedin', label: 'linkedin', url: 'https://www.linkedin.com/in/your-username' },
-  { id: 'email', label: 'email', url: 'mailto:you@example.com' },
+  { id: 'github', label: 'github', url: 'https://github.com/Barney227' },
+  { id: 'facebook', label: 'facebook', url: 'https://www.facebook.com/kurttimothy.valdez' },
+  { id: 'email', label: 'email', url: 'mailto:kurttimothyvaldez7@gmail.com' },
+  { id: 'phone', label: '0938 826 8790', url: 'tel:+639388268790' },
+  // LinkedIn: add when ready, e.g.
+  // { id: 'linkedin', label: 'linkedin', url: 'https://www.linkedin.com/in/your-name' },
 ]
 
-/** Résumé / CV download. Put your PDF in /public and point `file` at it, or set to undefined to hide. */
+/**
+ * Résumé / CV download. DEMO FILE: put your real PDF in /public and point `file` at it,
+ * or set `resume` to undefined to hide the link.
+ */
 export const resume: { label: string; file: string } | undefined = {
   label: 'résumé',
   file: '/resume-sample.pdf',
@@ -126,9 +133,9 @@ export interface Highlight {
 
 /** Strip of quick facts under the profile. Use real facts only. */
 export const highlights: Highlight[] = [
-  { id: 'school', title: 'Sample University', label: 'BS Information Technology' },
-  { id: 'award', title: 'Dean’s Lister', label: 'Sample year' },
-  { id: 'org', title: 'Sample Tech Org', label: 'Member' },
+  { id: 'school', title: 'Araullo University', label: 'IT student · 2nd year' },
+  { id: 'award', title: '1st Place', label: 'Programming competition · SHS' },
+  { id: 'freelance', title: 'Freelance', label: 'Web developer' },
 ]
 
 /**
@@ -138,28 +145,97 @@ export const highlights: Highlight[] = [
  */
 export const collab = {
   title: 'Let’s collab',
-  intro: 'Have an internship, project or idea in mind? Leave your details and I’ll get back to you. Sample text — replace with your own.',
-  email: 'you@example.com',
+  intro: 'Have an internship, project or idea in mind? Leave your details and I’ll get back to you.',
+  email: 'kurttimothyvaldez7@gmail.com',
+  /** Shown as a tap-to-call link. Remove to hide. */
+  phone: { label: '0938 826 8790', url: 'tel:+639388268790' } as { label: string; url: string } | undefined,
   /** Options in the "What's this about?" dropdown. */
-  types: ['Internship', 'Freelance project', 'School or group project', 'Just saying hi'],
+  types: ['Freelance project', 'Website for my business', 'Internship', 'School or group project', 'Just saying hi'],
 }
 
-/* ------------------------------------------------------------------------------------------------------- */
+export interface StackItem {
+  name: string
+  icon: IconName
+}
 
-export interface StackLayer {
+export interface StackGroup {
   id: string
-  /** Layer of the full stack, e.g. Frontend, Backend, Database. */
   title: string
-  /** One short line about what this layer does. */
-  description?: string
-  items: string[]
+  items: StackItem[]
 }
 
-/** Tech Stack page, grouped by full-stack layer. Add or move items freely. */
-export const techStack: StackLayer[] = [
-  { id: 'frontend', title: 'Frontend', description: 'What users see and interact with.', items: ['HTML', 'CSS'] },
-  { id: 'backend', title: 'Backend', description: 'Application logic and server-side code.', items: ['Java', 'Python'] },
-  { id: 'database', title: 'Database', description: 'Storing and querying data.', items: ['MySQL'] },
+/** Tech Stack page. Add, remove or reorder freely; counts update automatically. */
+export const techStack: StackGroup[] = [
+  {
+    id: 'ai-engineering',
+    title: 'AI Engineering',
+    items: [
+      { name: 'Prompt engineering', icon: 'message' },
+      { name: 'System prompt architecture', icon: 'layers' },
+      { name: 'Few-shot prompting', icon: 'list' },
+      { name: 'RAG', icon: 'database-search' },
+      { name: 'AI workflow design', icon: 'workflow' },
+      { name: 'AI Agents', icon: 'code' },
+      { name: 'AI Guardrails', icon: 'code' },
+      { name: 'LLM Integration', icon: 'code' },
+    ],
+  },
+  {
+    id: 'ai-native',
+    title: 'AI-Native Development',
+    items: [
+      { name: 'GitHub Copilot', icon: 'copilot' },
+      { name: 'Cursor AI', icon: 'pointer' },
+      { name: 'OpenAI API', icon: 'brain' },
+      { name: 'Anthropic Claude API', icon: 'anthropic' },
+      { name: 'LangChain', icon: 'langchain' },
+      { name: 'Vercel AI SDK', icon: 'vercel' },
+      { name: 'AI-native engineering', icon: 'code' },
+      { name: 'Agentic development', icon: 'code' },
+      { name: 'Context engineering', icon: 'code' },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    items: [
+      { name: 'HTML5', icon: 'html5' },
+      { name: 'CSS3', icon: 'css' },
+      { name: 'JavaScript (ES6+)', icon: 'javascript' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'React', icon: 'react' },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'Vue.js', icon: 'vue' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Redux', icon: 'redux' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    items: [
+      { name: 'Node.js', icon: 'nodejs' },
+      { name: 'Express.js', icon: 'express' },
+      { name: 'Python', icon: 'python' },
+      { name: 'Django', icon: 'django' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'Java', icon: 'java' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'REST APIs', icon: 'braces' },
+      { name: 'Microservices', icon: 'grid' },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases & Architecture',
+    items: [
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Redis', icon: 'redis' },
+      { name: 'Database architecture', icon: 'database' },
+    ],
+  },
 ]
 
 /** Navigation entries. `path` is the module page each link opens. */
@@ -174,13 +250,13 @@ export const navLinks = [
 
 /** Short intro line under each module page title. */
 export const pageIntros = {
-  techStack: 'The languages and tools I use across the full stack, from the interface to the database.',
+  techStack: 'The tools and technologies I use across AI engineering and full-stack development.',
   projects: 'Coursework and personal builds, with what each one does and how it was made.',
-  experience: 'Roles and activities in chronological order.',
+  experience: 'School, freelance work and achievements, most recent first.',
   certifications: 'Credentials and courses completed.',
 }
 
-// Detail fields below are sample text — replace with your own.
+// DEMO: project details below are sample text — replace with your own.
 export const projects: Project[] = [
   {
     id: 'student-grading-system',
@@ -212,37 +288,51 @@ export const projects: Project[] = [
     summary: 'Present profile and project work.',
     image: '/demo/project-website.svg',
     description: [
-      'This portfolio: a responsive single-page site with a halftone portrait, light and dark themes and separate pages for projects, experience and certifications.',
+      'This portfolio: a responsive site with a halftone portrait, light and dark themes and separate pages for stack, projects, experience, certifications and collaboration.',
     ],
-    highlights: ['Responsive layout', 'Light and dark themes', 'Cursor-following portrait eyes'],
+    highlights: ['Responsive layout', 'System, light and dark themes', 'Cursor-following portrait eyes'],
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    year: 'Sample year',
+    year: '2026',
   },
 ]
 
-// Sample content — replace with real history.
+/** Most recent first. Periods marked TODO need the real years. */
 export const experience: ExperienceEntry[] = [
   {
-    id: 'exp-1',
+    id: 'araullo-university',
     period: '2025 – Present',
-    role: 'Example role',
-    organization: 'Sample organization',
-    location: 'Sample location',
-    summary: 'Sample summary of the role. Replace with your own.',
-    details: ['Sample responsibility or outcome.', 'Another sample responsibility or outcome.'],
-    skills: ['Sample skill', 'Sample skill'],
+    role: 'IT Student',
+    organization: 'Araullo University',
+    logo: '/logos/araullo-university.jpg',
+    summary: 'Currently in my 2nd year of college, studying information technology.',
   },
   {
-    id: 'exp-2',
-    period: '2024',
-    role: 'Example role',
-    organization: 'Sample organization',
-    summary: 'Sample summary of the role. Replace with your own.',
-    details: ['Sample responsibility or outcome.'],
+    id: 'freelance',
+    // period: 'TODO',
+    role: 'Freelance Web Developer',
+    organization: 'Self-employed',
+    icon: 'briefcase',
+    summary: 'Built websites and other solutions for clients based on what they needed.',
+  },
+  {
+    id: 'rescueready',
+    // period: 'TODO',
+    role: 'Full-Stack Developer',
+    organization: 'RescueReady',
+    icon: 'code',
+    summary: 'Built RescueReady end to end as its full-stack developer.',
+  },
+  {
+    id: 'shs-programming-competition',
+    // period: 'TODO', // senior high, around 2023–2025
+    role: '1st Place, Programming Competition',
+    organization: 'Senior High School',
+    icon: 'trophy',
+    summary: 'Won first place in a programming competition during senior high school.',
   },
 ]
 
-// Sample content — replace with real credentials.
+// DEMO: sample content — replace with real credentials.
 export const certifications: Certification[] = [
   {
     id: 'cert-1',

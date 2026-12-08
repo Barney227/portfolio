@@ -13,7 +13,8 @@ export function SocialLinks({ className = '', withResume = true }: { className?:
         return (
           <li key={s.id}>
             <a href={s.url} className={cls} {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}>
-              {s.label} <span aria-hidden="true">↗</span>
+              {s.label}
+              {!s.url.startsWith('tel:') && <span aria-hidden="true"> ↗</span>}
               {external && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           </li>
