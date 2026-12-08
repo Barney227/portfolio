@@ -35,7 +35,7 @@ npm run dev      # then open http://localhost:5173
 | What | Where |
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
-| Portrait image and eye positions | `src/portrait.config.ts` and `src/assets/portrait.svg` |
+| Profile photo | `src/assets/portrait.jpg` and `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
 | Page title, SEO and link-preview tags | `index.html` |
@@ -52,30 +52,18 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 - `public/demo/*.svg` → real project screenshots (update each project's `image`)
 - Certifications and project details → `src/content.ts`
 - `og:url`, `og:image` and JSON-LD `url` → `index.html`
-- Portrait placeholder → see below
 
 ### Replacing the portrait
 
-`src/portrait.config.ts` controls it. The image is used as a mask and tinted with the theme's text colour,
-so use a **black-on-transparent** SVG or PNG (a halftone of your photo works best) and leave the eye areas empty.
-Then set each eye's `cx`, `cy`, `rx`, `ry` in the image's own coordinates (`viewBox`) so the moving pupils line up.
-
-There are two versions so a photo never turns into a negative: `portrait.svg` (light theme) and
-`portrait-dark.svg` (dark theme). To make both from a new photo on a plain white background (Windows PowerShell):
-
-```powershell
-.\scripts\halftone.ps1 -In C:\path\photo.jpg -Out src\assets\portrait.svg -Cell 5 -White 0.97 -Black 0.12 -Gamma 2.6
-.\scripts\halftone.ps1 -In C:\path\photo.jpg -Out src\assets\portrait-dark.svg -Cell 5 -White 0.97 -Black 0.08 -Gamma 1.4 -Dark -BgCut 0.85
-```
-
-`-CropX/-CropY/-CropW/-CropH` pick the head-and-shoulders area (keep a 5:6 shape). The defaults fit a 1024×1536 photo.
+Replace `src/assets/portrait.jpg` with another head-and-shoulders photo (4:5 shape, e.g. 800×1000 JPEG under ~150 KB).
+If the file name or size changes, update `src/portrait.config.ts`.
 
 ## Project structure
 
 ```
 src/
 ├─ content.ts            all editable content
-├─ portrait.config.ts    portrait image + eye alignment
+├─ portrait.config.ts    profile photo settings
 ├─ router.ts             tiny hash router (#/projects, ...)
 ├─ App.tsx               page switching, title, scroll and focus
 ├─ index.css             theme tokens and global styles
@@ -85,12 +73,11 @@ src/
 │  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
 │  └─ ui/                shared building blocks: SectionHeader, PageHeader, SocialLinks, Tags, ExternalLink
-├─ hooks/                useTheme, usePupilTracking, useHeaderHeight
+├─ hooks/                useTheme, useHeaderHeight
 ├─ lib/links.ts          URL checks for optional links
 ├─ lib/icons.tsx         Lucide + Simple Icons map behind <Icon name=… />
-└─ assets/               portrait artwork
+└─ assets/               profile photo
 public/                  fonts, favicon, logos, demo screenshots, résumé
-scripts/halftone.ps1     turns a photo into the halftone portrait
 docs/                    planning documents: brief, design system, implementation prompt, QA checklist
 ```
 

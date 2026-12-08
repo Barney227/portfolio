@@ -288,9 +288,9 @@ export const projects: Project[] = [
     summary: 'Present profile and project work.',
     image: '/demo/project-website.svg',
     description: [
-      'This portfolio: a responsive site with a halftone portrait, light and dark themes and separate pages for stack, projects, experience, certifications and collaboration.',
+      'This portfolio: a responsive site with light and dark themes and separate pages for stack, projects, experience, certifications and collaboration.',
     ],
-    highlights: ['Responsive layout', 'System, light and dark themes', 'Cursor-following portrait eyes'],
+    highlights: ['Responsive layout', 'System, light and dark themes', 'Separate page per section'],
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     year: '2026',
   },
