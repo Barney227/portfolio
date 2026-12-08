@@ -2,6 +2,23 @@ import { useRef } from 'react'
 import { portrait } from '../../portrait.config'
 import { usePupilTracking } from '../../hooks/usePupilTracking'
 
+function Halftone({ src, className = '' }: { src: string; className?: string }) {
+  return (
+    <div
+      className={`absolute inset-0 ${className}`}
+      style={{
+        backgroundColor: 'var(--text)',
+        WebkitMaskImage: `url("${src}")`,
+        maskImage: `url("${src}")`,
+        WebkitMaskSize: '100% 100%',
+        maskSize: '100% 100%',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+      }}
+    />
+  )
+}
+
 /**
  * Halftone artwork (CSS mask, tinted by the theme text color) with eye layers
  * drawn in the same coordinate system. Eye layers are hidden from assistive tech.
@@ -19,18 +36,14 @@ export default function Portrait() {
       className="relative mx-auto w-full max-w-[320px] md:max-w-none"
       style={{ aspectRatio: `${width} / ${height}` }}
     >
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundColor: 'var(--text)',
-          WebkitMaskImage: `url("${portrait.src}")`,
-          maskImage: `url("${portrait.src}")`,
-          WebkitMaskSize: '100% 100%',
-          maskSize: '100% 100%',
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-        }}
-      />
+      {portrait.srcDark ? (
+        <>
+          <Halftone src={portrait.src} className="portrait-light" />
+          <Halftone src={portrait.srcDark} className="portrait-dark" />
+        </>
+      ) : (
+        <Halftone src={portrait.src} />
+      )}
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}

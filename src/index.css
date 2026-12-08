@@ -15,6 +15,11 @@
   --muted: #515151; --divider: #d8d8d8; --focus: #202020; --chip: #efefef;
   color-scheme: light;
 }
+/* Portrait: one halftone per theme (dark is the default, like the tokens above) */
+.portrait-light { display: none; }
+[data-theme='light'] .portrait-light { display: block; }
+[data-theme='light'] .portrait-dark { display: none; }
+
 :root {
   --wrap: 1000px;
   --gutter: clamp(16px, 4vw, 24px);

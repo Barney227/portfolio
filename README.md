@@ -60,6 +60,16 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 so use a **black-on-transparent** SVG or PNG (a halftone of your photo works best) and leave the eye areas empty.
 Then set each eye's `cx`, `cy`, `rx`, `ry` in the image's own coordinates (`viewBox`) so the moving pupils line up.
 
+There are two versions so a photo never turns into a negative: `portrait.svg` (light theme) and
+`portrait-dark.svg` (dark theme). To make both from a new photo on a plain white background (Windows PowerShell):
+
+```powershell
+.\scripts\halftone.ps1 -In C:\path\photo.jpg -Out src\assets\portrait.svg -Cell 5 -White 0.97 -Black 0.12 -Gamma 2.6
+.\scripts\halftone.ps1 -In C:\path\photo.jpg -Out src\assets\portrait-dark.svg -Cell 5 -White 0.97 -Black 0.08 -Gamma 1.4 -Dark -BgCut 0.85
+```
+
+`-CropX/-CropY/-CropW/-CropH` pick the head-and-shoulders area (keep a 5:6 shape). The defaults fit a 1024×1536 photo.
+
 ## Project structure
 
 ```
@@ -80,6 +90,7 @@ src/
 ├─ lib/icons.tsx         Lucide + Simple Icons map behind <Icon name=… />
 └─ assets/               portrait artwork
 public/                  fonts, favicon, logos, demo screenshots, résumé
+scripts/halftone.ps1     turns a photo into the halftone portrait
 docs/                    planning documents: brief, design system, implementation prompt, QA checklist
 ```
 
