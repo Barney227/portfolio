@@ -20,6 +20,8 @@ export interface Profile {
   intro: IntroPart[][]
   /** Short line shown in a box under the intro. */
   focus?: string
+  /** Small badge on the photo, e.g. "Available for freelance". Remove to hide it. */
+  status?: string
 }
 
 export interface Project {
@@ -95,6 +97,7 @@ export const profile: Profile = {
     ],
   ],
   focus: 'Full-stack engineering, AI engineering and AI-native development.',
+  status: 'Available for freelance',
 }
 
 export interface SocialLink {

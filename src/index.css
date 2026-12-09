@@ -64,7 +64,21 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
   transition: background-color 0.5s, border-color 0.5s, color 0.5s, fill 0.5s, stroke 0.5s !important;
 }
 
+/* Profile photo: gentle fade-and-rise on first load */
+@keyframes portrait-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.portrait-in { animation: portrait-in 700ms cubic-bezier(.2, .7, .2, 1) both; }
+/* Status dot: slow soft pulse */
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0); }
+}
+.status-dot { animation: status-pulse 2.4s ease-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .status-dot { animation: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
