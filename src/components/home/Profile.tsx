@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { profile, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import Portrait from './Portrait'
 import { SocialLinks } from '../ui'
+import { AboutPanel, AboutToggle } from './AboutMore'
 
 const pill =
   'mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-chip px-3 py-1 align-middle font-semibold leading-none text-ink'
@@ -27,6 +29,7 @@ function Part({ part }: { part: IntroPart }) {
 }
 
 export default function Profile() {
+  const [aboutOpen, setAboutOpen] = useState(false)
   return (
     <section id="profile" aria-labelledby="profile-name" className="wrap pt-10 md:pt-20">
       <div className="grid items-center gap-8 md:grid-cols-[9fr_11fr] md:gap-14">
@@ -55,8 +58,10 @@ export default function Profile() {
             </p>
           )}
           <SocialLinks className="mt-6" />
+          <AboutToggle open={aboutOpen} onToggle={() => setAboutOpen((v) => !v)} />
         </div>
       </div>
+      <AboutPanel open={aboutOpen} />
     </section>
   )
 }

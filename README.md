@@ -35,6 +35,7 @@ npm run dev      # then open http://localhost:5173
 | What | Where |
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
+| "More about me" dropdown: story and photos | `src/content.ts` (`about`) and `public/about/` |
 | Profile photo and its background mask | `src/assets/portrait.jpg`, `portrait-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
@@ -50,6 +51,7 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 - LinkedIn link (commented out) and `resume.file` → `src/content.ts`
 - `public/resume-sample.pdf` → your real résumé
 - `public/demo/*.svg` → real project screenshots (update each project's `image`)
+- `public/about/photo-*.svg` → your own photos (update `about.photos` in `src/content.ts`)
 - Certifications and project details → `src/content.ts`
 - `og:url`, `og:image` and JSON-LD `url` → `index.html`
 
@@ -72,14 +74,14 @@ src/
 ├─ pages/                one file per page (Home, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
 │  ├─ layout/            Header (centred nav) and ThemeSwitch (System / Light / Dark)
-│  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
+│  ├─ home/              Home-only pieces: Profile, Portrait, AboutMore + PhotoStack, Highlights and the three previews
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
 │  └─ ui/                shared building blocks: SectionHeader, PageHeader, SocialLinks, Tags, ExternalLink
 ├─ hooks/                useTheme, useHeaderHeight
 ├─ lib/links.ts          URL checks for optional links
 ├─ lib/icons.tsx         Lucide + Simple Icons map behind <Icon name=… />
 └─ assets/               profile photo
-public/                  fonts, favicon, logos, demo screenshots, résumé
+public/                  fonts, favicon, logos, about photos, demo screenshots, résumé
 docs/                    planning documents: brief, design system, implementation prompt, QA checklist
 ```
 

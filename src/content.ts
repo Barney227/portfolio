@@ -100,6 +100,40 @@ export const profile: Profile = {
   status: 'Available for freelance',
 }
 
+export interface AboutPhoto {
+  /** Put the file in public/about/ and write its path here, e.g. '/about/hackathon.jpg'. */
+  src: string
+  /** Describe what is in the photo (read by screen readers). */
+  alt: string
+}
+
+export interface About {
+  /** Label of the dropdown button under the intro. */
+  toggleLabel: string
+  /** Photos fanned out in a stack; click the stack to shuffle. 3–8 works best. */
+  photos: AboutPhoto[]
+  /** Full story, one string per paragraph. */
+  paragraphs: string[]
+}
+
+/** "More about me" dropdown on Home. Edit the story and swap in your own photos. */
+export const about: About = {
+  toggleLabel: 'More about me',
+  // DEMO photos: replace with your own (portrait 4:5 works best, e.g. 800×1000).
+  photos: [
+    { src: '/about/photo-1.svg', alt: 'Placeholder photo 1' },
+    { src: '/about/photo-2.svg', alt: 'Placeholder photo 2' },
+    { src: '/about/photo-3.svg', alt: 'Placeholder photo 3' },
+    { src: '/about/photo-4.svg', alt: 'Placeholder photo 4' },
+    { src: '/about/photo-5.svg', alt: 'Placeholder photo 5' },
+  ],
+  paragraphs: [
+    'I’m Kurt, a 2nd-year IT student at Araullo University and a freelance web developer. I build full-stack web and mobile apps, and lately I’ve been going deep on AI engineering and AI-native development.',
+    'I started taking programming seriously in senior high, where I won first place in a programming competition in 2023. Since then I’ve built websites for clients and developed RescueReady end to end as its full-stack developer.',
+    'I learn best by building. I like taking a rough idea, figuring out what people actually need from it, and shipping something that works.',
+  ],
+}
+
 export interface SocialLink {
   id: string
   label: string
