@@ -51,7 +51,7 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 - LinkedIn link (commented out) and `resume.file` → `src/content.ts`
 - `public/resume-sample.pdf` → your real résumé
 - `public/demo/*.svg` → real project screenshots (update each project's `image`)
-- `public/about/photo-*.svg` → your own photos (update `about.photos` in `src/content.ts`)
+- About photos live in `public/about/` (listed in `about.photos` in `src/content.ts`)
 - Certifications and project details → `src/content.ts`
 - `og:url`, `og:image` and JSON-LD `url` → `index.html`
 

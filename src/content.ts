@@ -119,13 +119,16 @@ export interface About {
 /** "More about me" dropdown on Home. Edit the story and swap in your own photos. */
 export const about: About = {
   toggleLabel: 'More about me',
-  // DEMO photos: replace with your own (portrait 4:5 works best, e.g. 800×1000).
+  // First photo is in front when the stack opens. Portrait 4:5 works best (e.g. 800×1000).
   photos: [
-    { src: '/about/photo-1.svg', alt: 'Placeholder photo 1' },
-    { src: '/about/photo-2.svg', alt: 'Placeholder photo 2' },
-    { src: '/about/photo-3.svg', alt: 'Placeholder photo 3' },
-    { src: '/about/photo-4.svg', alt: 'Placeholder photo 4' },
-    { src: '/about/photo-5.svg', alt: 'Placeholder photo 5' },
+    { src: '/about/beach-sunset.jpg', alt: 'Kurt sitting on a driftwood log on a beach at sunset' },
+    { src: '/about/car-selfie.jpg', alt: 'Kurt taking a selfie in a car, wearing a blue UNTV polo' },
+    { src: '/about/night-out.jpg', alt: 'Kurt taking a selfie at night with a hand in his hair' },
+    { src: '/about/pout.jpg', alt: 'Kurt making a pouty face in a blue UNTV polo' },
+    { src: '/about/silly-face.jpg', alt: 'Kurt sticking his tongue out for a selfie' },
+    { src: '/about/untv-nar-sand.jpg', alt: '“UNTV NAR” written in the sand next to Kurt’s feet' },
+    { src: '/about/night-ride.jpg', alt: 'Kurt wearing a motorcycle helmet on a night ride' },
+    { src: '/about/with-a-friend.jpg', alt: 'Kurt taking a selfie with a friend' },
   ],
   paragraphs: [
     'I’m Kurt, a 2nd-year IT student at Araullo University and a freelance web developer. I build full-stack web and mobile apps, and lately I’ve been going deep on AI engineering and AI-native development.',
