@@ -273,3 +273,22 @@ body::after {
   opacity: 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s;
 }
 .ai-tool:hover .ai-tip { opacity: 1; translate: -50% 0; }
+.ai-tool:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* Click: the button squishes and bounces back, the logo does a quick spin and a ring
+   in the brand colour ripples out. Class added by AiTools.tsx on click. */
+.ai-tool::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid var(--brand, var(--text)); opacity: 0;
+}
+.ai-tool.is-popping { animation: ai-pop 0.5s cubic-bezier(.34, 1.56, .64, 1); color: var(--brand, var(--text)); }
+.ai-tool.is-popping .ai-logo { animation: ai-spin 0.55s cubic-bezier(.22, 1, .36, 1); }
+.ai-tool.is-popping::after { animation: ai-ring 0.6s cubic-bezier(.22, 1, .36, 1); }
+@keyframes ai-pop {
+  0% { transform: scale(1); }
+  25% { transform: scale(0.82); }
+  60% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+@keyframes ai-spin { from { transform: rotate(-180deg) scale(0.6); } }
+@keyframes ai-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
