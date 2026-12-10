@@ -1,38 +1,28 @@
 import { pageIntros, techStack } from '../content'
-import { Icon } from '../lib/icons'
 import { PageHeader } from '../components/ui'
 
-/** Tech stack: one row of logo cards per group, with a count badge on each heading. */
+/**
+ * Tech stack: two columns of groups, each a small muted label over a list of
+ * plain rows. Long lists scroll inside their box and fade out at the bottom.
+ */
 export default function TechStackPage() {
   return (
     <div className="wrap pb-20">
-      <PageHeader title="Tech Stack" intro={pageIntros.techStack} />
-      <div className="mt-12 space-y-12">
+      <PageHeader title="Stack" intro={pageIntros.techStack} />
+      <div className="mt-12 grid items-start gap-x-8 gap-y-10 md:grid-cols-2">
         {techStack.map((group) => (
-          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-h`}>
-            <h2
-              id={`${group.id}-h`}
-              className="!mb-5 flex items-center gap-3 font-mono !text-sm !font-normal uppercase tracking-[0.2em] text-ink"
-            >
+          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-h`} className="flex min-w-0 flex-col gap-4">
+            <h2 id={`${group.id}-h`} className="m-0 text-[14px] font-medium text-muted">
               {group.title}
-              <span
-                aria-hidden="true"
-                className="grid h-6 min-w-6 place-items-center rounded-full border border-rule px-1.5 text-xs tracking-normal text-muted"
-              >
-                {group.items.length}
-              </span>
-              <span className="sr-only">, {group.items.length} items</span>
             </h2>
-            <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 min-[480px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+            <ul
+              className="stack-list m-0 list-none p-0"
+              tabIndex={group.items.length > 5 ? 0 : undefined}
+              aria-label={group.items.length > 5 ? `${group.title}, ${group.items.length} items` : undefined}
+            >
               {group.items.map((item) => (
-                <li
-                  key={item.name}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-rule bg-surface px-3 py-5 text-center transition-colors duration-150 hover:border-muted"
-                >
-                  <span className="grid h-14 w-14 place-items-center rounded-xl bg-chip text-ink">
-                    <Icon name={item.icon} size={28} color />
-                  </span>
-                  <span className="text-[14px] leading-snug text-ink">{item.name}</span>
+                <li key={item.name} className="border-t border-rule py-3.5 text-[16px] font-medium leading-6 text-ink">
+                  {item.name}
                 </li>
               ))}
             </ul>

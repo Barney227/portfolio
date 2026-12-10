@@ -133,20 +133,28 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
 }
 .intro-fade.is-open { --fade: 0px; max-height: 40em; }
 
-/* ---- Avatar: colour first, then dithered; hover/tap shows colour again ---- */
+/* ---- Stack page: each group's list scrolls in a short box, fading at the bottom ---- */
+.stack-list {
+  max-height: 265px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider) transparent;
+  border-radius: 2px;
+}
+.stack-list:has(li:nth-child(6)) {
+  /* fade the text, but keep the scrollbar strip (right 12px) fully visible */
+  -webkit-mask: linear-gradient(#000 calc(100% - 72px), transparent calc(100% - 6px)),
+    linear-gradient(#000, #000) right / 12px 100% no-repeat;
+  mask: linear-gradient(#000 calc(100% - 72px), transparent calc(100% - 6px)),
+    linear-gradient(#000, #000) right / 12px 100% no-repeat;
+}
+.stack-list:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* ---- Avatar: soft circle behind the cut-out photo ---- */
 :root, [data-theme='dark'] { --avatar-bg: #222226; }
 [data-theme='light'] { --avatar-bg: #e4e4e2; }
 .avatar { background: var(--avatar-bg); }
-.avatar-color, .avatar-dither { transition: opacity 1s; }
-.avatar-dither { image-rendering: pixelated; }
-@keyframes avatar-color-out { from { opacity: 1; } }
-@keyframes avatar-dither-in { from { opacity: 0; } }
-.avatar .avatar-color { opacity: 0; animation: avatar-color-out 1s ease 3s backwards; }
-.avatar .avatar-dither { animation: avatar-dither-in 1s ease 3s backwards; }
-.avatar:hover .avatar-color, .avatar[data-color] .avatar-color { opacity: 1; }
-.avatar:hover .avatar-dither, .avatar[data-color] .avatar-dither { opacity: 0; }
-/* soften the dither on dark backgrounds */
-:root:not([data-theme='light']) .avatar-dither { filter: contrast(0.72) brightness(1.13); }
 
 /* Status dot: slow soft pulse */
 @keyframes status-pulse {
@@ -158,6 +166,5 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .status-dot { animation: none; }
-  .avatar .avatar-color, .avatar .avatar-dither { animation: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

@@ -2,7 +2,7 @@ import { ArrowDown } from 'lucide-react'
 import { about } from '../../content'
 import PhotoStack from './PhotoStack'
 
-const PANEL_ID = 'about-more'
+export const ABOUT_PANEL_ID = 'about-more'
 
 /** Quiet text button "↓ More about me"; the arrow flips up when open. */
 export function AboutToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
@@ -11,7 +11,7 @@ export function AboutToggle({ open, onToggle }: { open: boolean; onToggle: () =>
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      aria-controls={PANEL_ID}
+      aria-controls={ABOUT_PANEL_ID}
       className="group -ml-1 mt-3 inline-flex items-center gap-2.5 rounded-md px-1 py-1 text-[16px] text-muted transition-colors duration-150 hover:text-ink"
     >
       <ArrowDown
@@ -29,7 +29,7 @@ export function AboutToggle({ open, onToggle }: { open: boolean; onToggle: () =>
 export function AboutPanel({ open }: { open: boolean }) {
   return (
     <div
-      id={PANEL_ID}
+      id={ABOUT_PANEL_ID}
       role="region"
       aria-label="About me"
       inert={!open}

@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react'
 import { profile, resume, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import Portrait from './Portrait'
-import { AboutPanel, AboutToggle } from './AboutMore'
+import { ABOUT_PANEL_ID, AboutPanel, AboutToggle } from './AboutMore'
 
 const pill =
   'mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-chip px-2.5 py-[3px] align-middle text-[0.9em] font-medium leading-none text-ink'
@@ -37,6 +37,17 @@ const rise = (step: number) => ({ '--rise': step }) as CSSProperties
  */
 export default function Profile() {
   const [aboutOpen, setAboutOpen] = useState(false)
+
+  // Opening "More about me" also takes the visitor down to it.
+  const toggleAbout = () => {
+    const next = !aboutOpen
+    setAboutOpen(next)
+    if (!next) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    requestAnimationFrame(() =>
+      document.getElementById(ABOUT_PANEL_ID)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }),
+    )
+  }
   return (
     <section id="profile" aria-labelledby="profile-name" className="wrap pt-10 md:pt-20">
       <div className="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12 lg:gap-16">
@@ -81,7 +92,7 @@ export default function Profile() {
           </div>
 
           <div className="rise" style={rise(3)}>
-            <AboutToggle open={aboutOpen} onToggle={() => setAboutOpen((v) => !v)} />
+            <AboutToggle open={aboutOpen} onToggle={toggleAbout} />
           </div>
         </div>
       </div>
