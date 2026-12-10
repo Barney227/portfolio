@@ -15,7 +15,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
  */
 export default function CollabPage() {
   const [status, setStatus] = useState<Status>('idle')
-  const [error, setError] = useState('')
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -25,7 +24,7 @@ export default function CollabPage() {
     if (get('_honey')) return // a bot filled the hidden field
 
     setStatus('sending')
-    setError('')
+
     try {
       const res = await fetch(collab.formEndpoint, {
         method: 'POST',
@@ -47,7 +46,8 @@ export default function CollabPage() {
       form.reset()
       setStatus('sent')
     } catch (err) {
-      setError((err instanceof Error ? err.message : String(err)).replace(/\.$/, ''))
+      // Visitors see a plain message; the technical reason (e.g. "form needs activation") goes to the console.
+      console.warn('Collab form not sent:', err instanceof Error ? err.message : err)
       setStatus('error')
     }
   }
@@ -136,7 +136,7 @@ export default function CollabPage() {
             )}
             {status === 'error' && (
               <span className="text-muted">
-                Sorry, it didn’t go through{error ? ` (${error})` : ''}. You can email me directly at{' '}
+                Sorry, your message couldn’t be sent right now. Please email me directly at{' '}
                 <a href={`mailto:${collab.email}`} className="text-ink underline underline-offset-4">
                   {collab.email}
                 </a>
