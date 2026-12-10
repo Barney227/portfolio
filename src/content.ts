@@ -190,7 +190,13 @@ export const collab = {
    * from FormSubmit to that inbox: click its link once, then every message arrives.
    */
   formEndpoint: 'https://formsubmit.co/ajax/kurttimothyvaldez7@gmail.com',
-  /** Automatic reply the visitor gets after sending. Remove to turn it off. */
+  /**
+   * Web3Forms access key (free: enter your email at web3forms.com and the key is
+   * emailed to you; it's safe to keep in the site). When set, the form uses Web3Forms
+   * instead of FormSubmit, with no activation step. Leave '' to use FormSubmit.
+   */
+  web3formsKey: '',
+  /** Automatic reply the visitor gets after sending (FormSubmit only). Remove to turn it off. */
   autoReply: 'Thanks for reaching out! I got your message and will get back to you as soon as I can. — Kurt' as string | undefined,
   /** Shown as a tap-to-call link. Remove to hide. */
   phone: { label: '0938 826 8790', url: 'tel:+639388268790' } as { label: string; url: string } | undefined,

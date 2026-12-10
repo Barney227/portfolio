@@ -10,8 +10,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 /**
  * Collab: visitors leave their details and the message is delivered straight to
- * `collab.email` through `collab.formEndpoint` (FormSubmit). Nothing opens on the
- * visitor's side; they see a confirmation here, and get `collab.autoReply` by email.
+ * `collab.email` through Web3Forms (or FormSubmit as a fallback). Nothing opens on the
+ * visitor's side; they see a confirmation here.
  */
 export default function CollabPage() {
   const [status, setStatus] = useState<Status>('idle')
@@ -25,21 +25,36 @@ export default function CollabPage() {
 
     setStatus('sending')
 
+    const subject = `${get('type') || 'Collab'} — ${get('name')} (portfolio)`
+    const fields = {
+      name: get('name'),
+      email: get('email'),
+      organization: get('org') || '—',
+      about: get('type'),
+      message: get('message'),
+    }
+    // Web3Forms when an access key is set, otherwise FormSubmit (see `collab` in content.ts).
+    const request = collab.web3formsKey
+      ? {
+          url: 'https://api.web3forms.com/submit',
+          body: { access_key: collab.web3formsKey, subject, from_name: 'Portfolio · Collab form', ...fields },
+        }
+      : {
+          url: collab.formEndpoint,
+          body: {
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            ...(collab.autoReply ? { _autoresponse: collab.autoReply } : {}),
+            ...fields,
+          },
+        }
+
     try {
-      const res = await fetch(collab.formEndpoint, {
+      const res = await fetch(request.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `${get('type') || 'Collab'} — ${get('name')} (portfolio)`,
-          _template: 'table',
-          _captcha: 'false',
-          ...(collab.autoReply ? { _autoresponse: collab.autoReply } : {}),
-          name: get('name'),
-          email: get('email'),
-          organization: get('org') || '—',
-          about: get('type'),
-          message: get('message'),
-        }),
+        body: JSON.stringify(request.body),
       })
       const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `Request failed (${res.status})`)
@@ -126,7 +141,7 @@ export default function CollabPage() {
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
             <p id="collab-note" className="meta m-0">
-              Goes straight to my inbox. You’ll get a confirmation email.
+              Goes straight to my inbox.{collab.web3formsKey || !collab.autoReply ? '' : ' You’ll get a confirmation email.'}
             </p>
           </div>
 

@@ -92,5 +92,5 @@ docs/                    planning documents: brief, design system, implementatio
 
 - **Theme:** System / Light / Dark switch in the header's right corner, with a circular reveal animation.
   Reduced-motion users get an instant switch.
-- **Collab form:** sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
+- **Collab form:** if `collab.web3formsKey` is set, sends through Web3Forms (no activation). Otherwise it sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
 - **Routing:** uses `#/` URLs so it works on any static host without extra configuration.
