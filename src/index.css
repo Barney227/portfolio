@@ -175,10 +175,8 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 }
 .stack-list:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 
-/* ---- Avatar: soft circle behind the cut-out photo ---- */
-:root, [data-theme='dark'] { --avatar-bg: #222226; }
-[data-theme='light'] { --avatar-bg: #e4e4e2; }
-.avatar { background: var(--avatar-bg); }
+/* ---- Avatar: the photo keeps its own background, so it looks the same in both themes ---- */
+.avatar { box-shadow: 0 0 0 1px var(--divider); }
 
 /* Status dot: slow soft pulse */
 @keyframes status-pulse {
