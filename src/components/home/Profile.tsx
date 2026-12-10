@@ -4,6 +4,7 @@ import { about, profile, resume, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import { href } from '../../router'
 import Portrait from './Portrait'
+import AiTools from './AiTools'
 
 const pill =
   'mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-chip px-2.5 py-[3px] align-middle text-[0.9em] font-medium leading-none text-ink'
@@ -91,6 +92,8 @@ export default function Profile() {
               />
             </a>
           </div>
+
+          <AiTools style={rise(4)} />
         </div>
       </div>
     </section>

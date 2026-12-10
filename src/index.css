@@ -262,3 +262,14 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .click-burst { display: none; }
 }
+
+/* ---- AI tools row (AiTools.tsx): logo lifts and takes its brand colour on hover, name pops up ---- */
+.ai-tool { transition: color 0.18s, transform 0.18s cubic-bezier(.22, 1, .36, 1); }
+.ai-tool:hover { color: var(--brand, var(--text)); transform: translateY(-2px); }
+.ai-tip {
+  position: absolute; bottom: calc(100% + 7px); left: 50%; translate: -50% 4px;
+  white-space: nowrap; border-radius: 999px; padding: 3px 9px;
+  background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 500;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s;
+}
+.ai-tool:hover .ai-tip { opacity: 1; translate: -50% 0; }
