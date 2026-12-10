@@ -2,6 +2,7 @@ import type { CSSProperties, MouseEvent } from 'react'
 import claude from '../../assets/ai/claude.svg'
 import claudeCode from '../../assets/ai/claudecode.svg'
 import gemini from '../../assets/ai/gemini.svg'
+import openai from '../../assets/ai/openai.svg'
 
 /**
  * AI tools I build with, shown under "More about me" on the home page.
@@ -9,14 +10,13 @@ import gemini from '../../assets/ai/gemini.svg'
  * brand colour and shows its name; on click it squishes, bounces back and sends out
  * a ring (see "AI tools row" in index.css).
  * Logos: @lobehub/icons (MIT), drawn as masks so they take the text colour.
- * T3 Chat has no published icon, so it's a text mark.
  * To add one: drop a single-colour SVG in src/assets/ai/ and add an entry here.
  */
 const tools: { name: string; logo?: string; mark?: string; hover?: string }[] = [
   { name: 'Claude', logo: claude, hover: '#D97757' },
   { name: 'Claude Code', logo: claudeCode, hover: '#D97757' },
   { name: 'Gemini', logo: gemini, hover: '#3186FF' },
-  { name: 'T3 Chat', mark: 'T3' },
+  { name: 'OpenAI', logo: openai },
 ]
 
 /** Restarts the click animation (remove the class, force a reflow, add it back). */

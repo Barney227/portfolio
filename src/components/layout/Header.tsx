@@ -150,7 +150,6 @@ export default function Header({ pref, onThemeChange, route }: Props) {
           <div className="relative">
             <a href={href('')} className="block rounded-2xl px-4 pb-4 pt-3">
               <span className="block pr-7 text-[16px] font-semibold leading-tight text-ink">{profile.name}</span>
-              <span className="mt-1 block text-[13px] leading-snug text-muted">{profile.role}</span>
             </a>
             <button
               id="nav-hide"
