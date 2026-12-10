@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Header from './components/layout/Header'
+import ClickBurst from './components/fx/ClickBurst'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import TechStackPage from './pages/TechStackPage'
@@ -43,6 +44,7 @@ export default function App() {
 
   return (
     <div className="lg:flex lg:items-start">
+      <ClickBurst />
       <Header pref={pref} onThemeChange={setPref} route={route} />
       <main className="page-rise min-w-0 lg:flex-1">
         <Component />

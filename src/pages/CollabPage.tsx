@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { collab } from '../content'
 import { PageHeader, SocialLinks } from '../components/ui'
+import CopyEmail from '../components/fx/CopyEmail'
 
 const field =
   'mt-1.5 block w-full rounded-lg border border-rule bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-muted'
@@ -165,11 +166,14 @@ export default function CollabPage() {
           <h2 id="collab-other" className="!m-0 font-mono !text-sm !font-normal lowercase tracking-wide text-muted">
             other ways to reach me
           </h2>
+          <div className="mt-4">
+            <CopyEmail email={collab.email} />
+          </div>
           <a
             href={`mailto:${collab.email}`}
-            className="mt-4 inline-block break-all text-lg font-medium text-ink underline-offset-4 hover:underline"
+            className="mt-2 inline-block text-[14px] text-muted underline-offset-4 hover:text-ink hover:underline"
           >
-            {collab.email}
+            or open your email app →
           </a>
           {collab.phone && (
             <a

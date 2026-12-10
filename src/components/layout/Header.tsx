@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { navLinks, profile } from '../../content'
+import { certifications, experience, navLinks, profile, projects } from '../../content'
+import LocalTime from '../fx/LocalTime'
 import { useHeaderHeight } from '../../hooks/useHeaderHeight'
 import { href, type Route } from '../../router'
 import type { ThemePref } from '../../hooks/useTheme'
@@ -13,6 +14,13 @@ interface Props {
 }
 
 type Axis = 'x' | 'y'
+
+/** Item counts shown beside these links in the sidebar, zero-padded ("07"). */
+const counts: Partial<Record<Route, number>> = {
+  projects: projects.length,
+  experience: experience.length,
+  certifications: certifications.length,
+}
 
 /**
  * Nav links with a glass highlight that slides to the current page.
@@ -62,11 +70,16 @@ function NavLinks({ route, axis }: { route: Route; axis: Axis }) {
                 <a
                   href={href(l.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`block whitespace-nowrap rounded-full py-1.5 text-[14.5px] transition-colors duration-200 ${
+                  className={`flex items-center justify-between gap-3 whitespace-nowrap rounded-full py-1.5 text-[14.5px] transition-colors duration-200 ${
                     row ? 'px-3.5' : 'px-4 py-2 text-[15px]'
                   } ${active ? 'font-medium text-ink' : 'text-muted hover:text-ink'}`}
                 >
                   {l.label}
+                  {!row && counts[l.path] ? (
+                    <span className="nav-count font-mono text-[11.5px] tabular-nums text-muted/70" aria-hidden="true">
+                      {String(counts[l.path]).padStart(2, '0')}
+                    </span>
+                  ) : null}
                 </a>
               </li>
             )
@@ -140,7 +153,8 @@ export default function Header({ pref, onThemeChange, route }: Props) {
           <nav aria-label="Primary">
             <NavLinks route={route} axis="y" />
           </nav>
-          <div className="mt-auto flex items-center justify-between gap-2 px-1 pb-1">
+          <LocalTime className="mt-auto px-2 pb-3" />
+          <div className="flex items-center justify-between gap-2 px-1 pb-1">
             <ThemeSwitch pref={pref} onChange={onThemeChange} />
             <button
               id="nav-hide"

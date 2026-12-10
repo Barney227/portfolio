@@ -18,6 +18,10 @@ export interface Profile {
   role: string
   /** One array per paragraph: plain text strings mixed with pills. */
   intro: IntroPart[][]
+  /** Shown with the local time at the bottom of the sidebar, e.g. "Philippines". Remove to hide it. */
+  location?: string
+  /** IANA time zone for that clock, e.g. "Asia/Manila". */
+  timeZone?: string
   /** Small badge on the photo, e.g. "Available for freelance". Remove to hide it. */
   status?: string
 }
@@ -99,6 +103,8 @@ export const profile: Profile = {
     ],
   ],
   status: 'Available for freelance',
+  location: 'Philippines',
+  timeZone: 'Asia/Manila',
 }
 
 export interface AboutPhoto {
