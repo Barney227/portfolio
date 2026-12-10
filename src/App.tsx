@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Header from './components/layout/Header'
 import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
 import TechStackPage from './pages/TechStackPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ExperiencePage from './pages/ExperiencePage'
@@ -12,7 +13,8 @@ import { useTheme } from './hooks/useTheme'
 
 const pages: Record<Route, { title: string; Component: () => React.JSX.Element }> = {
   '': { title: '', Component: HomePage },
-  'tech-stack': { title: 'Tech Stack', Component: TechStackPage },
+  about: { title: 'About', Component: AboutPage },
+  'tech-stack': { title: 'Stack', Component: TechStackPage },
   projects: { title: 'Projects', Component: ProjectsPage },
   experience: { title: 'Experience', Component: ExperiencePage },
   certifications: { title: 'Certifications', Component: CertificationsPage },
@@ -40,11 +42,11 @@ export default function App() {
   }, [route, entryId, title])
 
   return (
-    <>
+    <div className="lg:flex lg:items-start">
       <Header pref={pref} onThemeChange={setPref} route={route} />
-      <main className="page-rise">
+      <main className="page-rise min-w-0 lg:flex-1">
         <Component />
       </main>
-    </>
+    </div>
   )
 }

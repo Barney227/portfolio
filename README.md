@@ -23,8 +23,9 @@ npm run dev      # then open http://localhost:5173
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `#/` | Round avatar, name, résumé button, fading intro with "More about me", highlights, previews of Projects, Experience and Certifications |
-| Stack | `#/tech-stack` | Technologies grouped by Frontend / Backend / Database |
+| Home | `#/` | Round avatar, name, résumé button, fading intro with a "More about me" link, highlights, previews of Projects, Experience and Certifications |
+| About | `#/about` | Fanned photo stack (click to shuffle) and the full story |
+| Stack | `#/tech-stack` | Two columns of groups, plain rows; long lists scroll and fade |
 | Projects | `#/projects` | Full project details; `#/projects/<id>` jumps to one project |
 | Experience | `#/experience` | Full timeline with details and skills |
 | Certifications | `#/certifications` | Credentials with description, ID and verify link |
@@ -35,7 +36,7 @@ npm run dev      # then open http://localhost:5173
 | What | Where |
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
-| "More about me" dropdown: story and photos | `src/content.ts` (`about`) and `public/about/` |
+| About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
 | Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
@@ -74,8 +75,9 @@ src/
 ├─ index.css             theme tokens and global styles
 ├─ pages/                one file per page (Home, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
-│  ├─ layout/            Header (floating glass nav with sliding highlight) and ThemeSwitch (System / Light / Dark)
-│  ├─ home/              Home-only pieces: Profile, Portrait, AboutMore + PhotoStack, Highlights and the three previews
+│  ├─ layout/            Header (glass sidebar on desktop, glass top bar on phones, sliding highlight) and ThemeSwitch (System / Light / Dark)
+│  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
+│  ├─ about/             PhotoStack (About page)
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
 │  └─ ui/                shared building blocks: SectionHeader, PageHeader, SocialLinks, Tags, ExternalLink
 ├─ hooks/                useTheme, useHeaderHeight

@@ -105,8 +105,8 @@ export interface AboutPhoto {
 }
 
 export interface About {
-  /** Label of the dropdown button under the intro. */
-  toggleLabel: string
+  /** Label of the link under the home intro that opens the About page. */
+  linkLabel: string
   /** Photos fanned out in a stack; click the stack to shuffle. 3–8 works best. */
   photos: AboutPhoto[]
   /** Full story, one string per paragraph. */
@@ -115,7 +115,7 @@ export interface About {
 
 /** "More about me" dropdown on Home. Edit the story and swap in your own photos. */
 export const about: About = {
-  toggleLabel: 'More about me',
+  linkLabel: 'More about me',
   // First photo is in front when the stack opens. Portrait 4:5 works best (e.g. 800×1000).
   photos: [
     { src: '/about/beach-sunset.jpg', alt: 'Kurt sitting on a driftwood log on a beach at sunset' },
@@ -278,6 +278,7 @@ export const techStack: StackGroup[] = [
 /** Navigation entries. `path` is the module page each link opens. */
 export const navLinks = [
   { path: '', label: 'Home' },
+  { path: 'about', label: 'About' },
   { path: 'tech-stack', label: 'Stack' },
   { path: 'projects', label: 'Projects' },
   { path: 'experience', label: 'Experience' },
@@ -287,6 +288,7 @@ export const navLinks = [
 
 /** Short intro line under each module page title. */
 export const pageIntros = {
+  about: 'Who I am, how I got into building things, and a few photos.',
   techStack: 'The tools and technologies I use across AI engineering and full-stack development.',
   projects: 'Coursework and personal builds, with what each one does and how it was made.',
   experience: 'School, freelance work and achievements, most recent first.',

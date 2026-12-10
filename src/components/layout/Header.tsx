@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { navLinks } from '../../content'
+import { navLinks, profile } from '../../content'
 import { useHeaderHeight } from '../../hooks/useHeaderHeight'
 import { href, type Route } from '../../router'
 import type { ThemePref } from '../../hooks/useTheme'
@@ -11,36 +11,82 @@ interface Props {
   route: Route
 }
 
+type Axis = 'x' | 'y'
+
 /**
- * Floating glass header: the links sit in a frosted pill centred on the page,
- * with a highlight that slides to the current page; the theme switch is its own
- * pill in the right corner. On phones the links scroll sideways if needed.
+ * Nav links with a glass highlight that slides to the current page.
+ * `x`: one row (scrolls sideways on narrow phones). `y`: one column.
  */
-export default function Header({ pref, onThemeChange, route }: Props) {
-  const ref = useRef<HTMLElement>(null)
+function NavLinks({ route, axis }: { route: Route; axis: Axis }) {
   const scroller = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
-  const [indicator, setIndicator] = useState<{ x: number; w: number } | null>(null)
-  const [scrolled, setScrolled] = useState(false)
-  useHeaderHeight(ref)
+  const [box, setBox] = useState<{ pos: number; size: number } | null>(null)
 
-  // Move the sliding highlight under the current link (and keep it in view on phones).
   useLayoutEffect(() => {
     const place = () => {
       const el = list.current?.querySelector<HTMLElement>('[aria-current="page"]')
-      setIndicator(el ? { x: el.offsetLeft, w: el.offsetWidth } : null)
-      const box = scroller.current
-      if (el && box && box.scrollWidth > box.clientWidth) {
-        box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' })
+      if (!el || !el.offsetParent) return setBox(null)
+      setBox(axis === 'x' ? { pos: el.offsetLeft, size: el.offsetWidth } : { pos: el.offsetTop, size: el.offsetHeight })
+      const s = scroller.current
+      if (axis === 'x' && s && s.scrollWidth > s.clientWidth) {
+        s.scrollTo({ left: el.offsetLeft - (s.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' })
       }
     }
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place)
     return () => window.removeEventListener('resize', place)
-  }, [route])
+  }, [route, axis])
 
-  // Stronger glass once the page is scrolled.
+  const row = axis === 'x'
+  return (
+    <div ref={scroller} className={row ? 'no-scrollbar overflow-x-auto rounded-full' : ''}>
+      <div className={`relative ${row ? 'mx-auto w-max' : ''}`}>
+        {box && (
+          <span
+            aria-hidden="true"
+            className={`nav-indicator pointer-events-none absolute left-0 top-0 rounded-full ${row ? 'h-full' : 'w-full'}`}
+            style={
+              row
+                ? { width: box.size, transform: `translateX(${box.pos}px)` }
+                : { height: box.size, transform: `translateY(${box.pos}px)` }
+            }
+          />
+        )}
+        <ul ref={list} className={`relative m-0 flex list-none gap-0.5 p-0 ${row ? 'items-center' : 'flex-col'}`}>
+          {navLinks.map((l) => {
+            const active = route === l.path
+            return (
+              <li key={l.path}>
+                <a
+                  href={href(l.path)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block whitespace-nowrap rounded-full py-1.5 text-[14.5px] transition-colors duration-200 ${
+                    row ? 'px-3.5' : 'px-4 py-2 text-[15px]'
+                  } ${active ? 'font-medium text-ink' : 'text-muted hover:text-ink'}`}
+                >
+                  {l.label}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Desktop (lg and up): a floating glass sidebar on the left with your name, the
+ * links in a column and the theme switch at the bottom.
+ * Phones and tablets: a glass bar along the top, links in a row.
+ */
+export default function Header({ pref, onThemeChange, route }: Props) {
+  const ref = useRef<HTMLElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+  useHeaderHeight(ref)
+
+  // Fade behind the top bar once the page is scrolled.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -49,44 +95,30 @@ export default function Header({ pref, onThemeChange, route }: Props) {
   }, [])
 
   return (
-    <header ref={ref} data-scrolled={scrolled || undefined} className="site-header sticky top-0 z-20">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-[var(--gutter)] py-3 md:grid-cols-[1fr_auto_1fr]">
-        <span aria-hidden="true" className="hidden md:block" />
-        <nav aria-label="Primary" className="glass min-w-0 justify-self-center rounded-full p-1 max-md:w-full md:w-auto">
-          <div ref={scroller} className="no-scrollbar overflow-x-auto rounded-full">
-            <div className="relative mx-auto w-max">
-              {indicator && (
-                <span
-                  aria-hidden="true"
-                  className="nav-indicator pointer-events-none absolute inset-y-0 left-0 rounded-full"
-                  style={{ width: indicator.w, transform: `translateX(${indicator.x}px)` }}
-                />
-              )}
-              <ul ref={list} className="relative m-0 flex list-none items-center gap-0.5 p-0">
-                {navLinks.map((l) => {
-                  const active = route === l.path
-                  return (
-                    <li key={l.path}>
-                      <a
-                        href={href(l.path)}
-                        aria-current={active ? 'page' : undefined}
-                        className={`block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14.5px] transition-colors duration-200 ${
-                          active ? 'font-medium text-ink' : 'text-muted hover:text-ink'
-                        }`}
-                      >
-                        {l.label}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-        </nav>
-        <div className="justify-self-end">
+    <>
+      <header ref={ref} data-scrolled={scrolled || undefined} className="site-header sticky top-0 z-20 lg:hidden">
+        <div className="flex items-center gap-2 px-[var(--gutter)] py-3">
+          <nav aria-label="Primary" className="glass min-w-0 flex-1 rounded-full p-1 md:flex-none md:mx-auto">
+            <NavLinks route={route} axis="x" />
+          </nav>
           <ThemeSwitch pref={pref} onChange={onThemeChange} />
         </div>
-      </div>
-    </header>
+      </header>
+
+      <aside className="sticky top-0 z-20 hidden h-dvh w-[232px] shrink-0 p-4 lg:block">
+        <div className="glass flex h-full flex-col rounded-[24px] p-3">
+          <a href={href('')} className="block rounded-2xl px-4 pb-5 pt-3">
+            <span className="block text-[16px] font-semibold leading-tight text-ink">{profile.name}</span>
+            <span className="mt-1 block text-[13px] leading-snug text-muted">{profile.role}</span>
+          </a>
+          <nav aria-label="Primary">
+            <NavLinks route={route} axis="y" />
+          </nav>
+          <div className="mt-auto px-1 pb-1">
+            <ThemeSwitch pref={pref} onChange={onThemeChange} />
+          </div>
+        </div>
+      </aside>
+    </>
   )
 }

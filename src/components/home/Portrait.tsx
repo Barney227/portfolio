@@ -13,7 +13,7 @@ export default function Portrait() {
 
   return (
     <div className="rise relative w-fit pb-5" style={{ '--rise': 0 } as CSSProperties}>
-      <div className="avatar relative aspect-square w-[220px] overflow-hidden rounded-full min-[420px]:w-[250px] md:w-[290px] lg:w-[340px]">
+      <div className="avatar relative aspect-square w-[220px] overflow-hidden rounded-full min-[420px]:w-[250px] md:w-[290px] lg:w-[300px] xl:w-[340px]">
         <img
           src={portrait.src}
           alt={portrait.alt}

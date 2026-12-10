@@ -121,17 +121,14 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
   transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), width 0.45s cubic-bezier(.22, 1, .36, 1);
 }
 
-/* ---- Hero intro: shows ~4 lines that fade out; opens fully with "More about me" ---- */
-@property --fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+/* ---- Hero intro: shows ~4 lines that fade out (full story is on the About page) ---- */
 .intro-fade {
   --fade: 3.4em;
   max-height: 7.6em;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
-  transition: max-height 0.6s cubic-bezier(.22, 1, .36, 1), --fade 0.6s ease;
 }
-.intro-fade.is-open { --fade: 0px; max-height: 40em; }
 
 /* ---- Stack page: each group's list scrolls in a short box, fading at the bottom ---- */
 .stack-list {

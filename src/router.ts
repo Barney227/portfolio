@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 
 /**
  * Tiny hash router (no dependency, works on any static host).
- * URLs: #/ (home), #/tech-stack, #/projects, #/experience, #/certifications, #/collab
+ * URLs: #/ (home), #/about, #/tech-stack, #/projects, #/experience, #/certifications, #/collab
  * An optional entry id jumps to that entry: #/projects/bmi-calculator
  */
-export type Route = '' | 'tech-stack' | 'projects' | 'experience' | 'certifications' | 'collab'
+export type Route = '' | 'about' | 'tech-stack' | 'projects' | 'experience' | 'certifications' | 'collab'
 
-const routes: Route[] = ['', 'tech-stack', 'projects', 'experience', 'certifications', 'collab']
+const routes: Route[] = ['', 'about', 'tech-stack', 'projects', 'experience', 'certifications', 'collab']
 
 export const href = (route: Route, entryId?: string) => `#/${route}${entryId ? `/${entryId}` : ''}`
 

@@ -53,8 +53,6 @@ export default function PhotoStack({ photos }: { photos: AboutPhoto[] }) {
               <img
                 src={photo.src}
                 alt=""
-                loading="lazy"
-                decoding="async"
                 draggable={false}
                 className="block h-full w-full object-cover"
               />
