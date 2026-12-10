@@ -81,6 +81,58 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
 .page-rise > :nth-child(4) { animation-delay: 0.3s; }
 .page-rise > :nth-child(n + 5) { animation-delay: 0.37s; }
 
+/* ---- Glass header ----
+   Frosted pills over the page; a soft fade behind the header appears once you
+   scroll so text doesn't collide with the pills. */
+:root, [data-theme='dark'] {
+  --glass-bg: color-mix(in oklab, var(--surface) 58%, transparent);
+  --glass-line: color-mix(in oklab, #fff 9%, transparent);
+  --glass-shine: color-mix(in oklab, #fff 6%, transparent);
+  --glass-shadow: 0 8px 28px -12px rgb(0 0 0 / 0.6);
+}
+[data-theme='light'] {
+  --glass-bg: color-mix(in oklab, #fff 62%, transparent);
+  --glass-line: color-mix(in oklab, #000 8%, transparent);
+  --glass-shine: color-mix(in oklab, #fff 80%, transparent);
+  --glass-shadow: 0 8px 28px -14px rgb(0 0 0 / 0.18);
+}
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+  transition: box-shadow 0.3s, background-color 0.3s;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -16px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--canvas) 35%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.site-header[data-scrolled]::before { opacity: 0.85; }
+.nav-indicator {
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), width 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---- Hero intro: shows ~4 lines that fade out; opens fully with "More about me" ---- */
+@property --fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.intro-fade {
+  --fade: 3.4em;
+  max-height: 7.6em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  transition: max-height 0.6s cubic-bezier(.22, 1, .36, 1), --fade 0.6s ease;
+}
+.intro-fade.is-open { --fade: 0px; max-height: 40em; }
+
 /* ---- Avatar: colour first, then dithered; hover/tap shows colour again ---- */
 :root, [data-theme='dark'] { --avatar-bg: #222226; }
 [data-theme='light'] { --avatar-bg: #e4e4e2; }

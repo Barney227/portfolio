@@ -67,7 +67,7 @@ export default function Portrait() {
   }
 
   return (
-    <div className="rise relative mx-auto w-fit pb-5" style={{ '--rise': 0 } as CSSProperties}>
+    <div className="rise relative w-fit pb-5" style={{ '--rise': 0 } as CSSProperties}>
       <div
         role="img"
         aria-label={portrait.alt}
@@ -75,7 +75,7 @@ export default function Portrait() {
         onPointerUp={(e) => {
           if (e.pointerType !== 'mouse') setColorOnTap((v) => !v)
         }}
-        className="avatar relative aspect-square w-[240px] overflow-hidden rounded-full min-[420px]:w-[280px] md:w-[300px] lg:w-[320px]"
+        className="avatar relative aspect-square w-[220px] overflow-hidden rounded-full min-[420px]:w-[250px] md:w-[290px] lg:w-[340px]"
       >
         <div className="absolute inset-0" style={mask}>
           <img

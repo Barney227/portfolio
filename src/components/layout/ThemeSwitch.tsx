@@ -16,7 +16,7 @@ export default function ThemeSwitch({
   onChange: (p: ThemePref, ev: React.MouseEvent<HTMLButtonElement>) => void
 }) {
   return (
-    <div role="group" aria-label="Theme" className="inline-flex items-center gap-px rounded-full border border-rule p-0.5">
+    <div role="group" aria-label="Theme" className="glass inline-flex items-center gap-px rounded-full p-1">
       {options.map(({ value, label, Icon }) => {
         const active = pref === value
         return (

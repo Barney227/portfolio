@@ -1,10 +1,10 @@
-import { ChevronDown } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { about } from '../../content'
 import PhotoStack from './PhotoStack'
 
 const PANEL_ID = 'about-more'
 
-/** The "More about me" button with an arrow that flips when open. */
+/** Quiet text button "↓ More about me"; the arrow flips up when open. */
 export function AboutToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
     <button
@@ -12,15 +12,15 @@ export function AboutToggle({ open, onToggle }: { open: boolean; onToggle: () =>
       onClick={onToggle}
       aria-expanded={open}
       aria-controls={PANEL_ID}
-      className="group mt-6 inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-4 py-2 text-[14px] font-medium text-ink transition-colors hover:bg-chip"
+      className="group -ml-1 mt-3 inline-flex items-center gap-2.5 rounded-md px-1 py-1 text-[16px] text-muted transition-colors duration-150 hover:text-ink"
     >
-      {about.toggleLabel}
-      <ChevronDown
-        size={16}
-        strokeWidth={2}
+      <ArrowDown
+        size={17}
+        strokeWidth={1.75}
         aria-hidden="true"
-        className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+        className={`transition-transform duration-300 group-hover:translate-y-0.5 ${open ? 'rotate-180' : ''}`}
       />
+      {open ? 'Show less' : about.toggleLabel}
     </button>
   )
 }

@@ -18,8 +18,6 @@ export interface Profile {
   role: string
   /** One array per paragraph: plain text strings mixed with pills. */
   intro: IntroPart[][]
-  /** Short line shown in a box under the intro. */
-  focus?: string
   /** Small badge on the photo, e.g. "Available for freelance". Remove to hide it. */
   status?: string
 }
@@ -96,7 +94,6 @@ export const profile: Profile = {
       ' into things people actually use.',
     ],
   ],
-  focus: 'Full-stack engineering, AI engineering and AI-native development.',
   status: 'Available for freelance',
 }
 

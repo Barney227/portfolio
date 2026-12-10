@@ -23,7 +23,7 @@ npm run dev      # then open http://localhost:5173
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `#/` | Portrait, intro, links, highlights, previews of Projects, Experience and Certifications |
+| Home | `#/` | Round avatar, name, résumé button, fading intro with "More about me", highlights, previews of Projects, Experience and Certifications |
 | Stack | `#/tech-stack` | Technologies grouped by Frontend / Backend / Database |
 | Projects | `#/projects` | Full project details; `#/projects/<id>` jumps to one project |
 | Experience | `#/experience` | Full timeline with details and skills |
@@ -75,7 +75,7 @@ src/
 ├─ index.css             theme tokens and global styles
 ├─ pages/                one file per page (Home, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
-│  ├─ layout/            Header (centred nav) and ThemeSwitch (System / Light / Dark)
+│  ├─ layout/            Header (floating glass nav with sliding highlight) and ThemeSwitch (System / Light / Dark)
 │  ├─ home/              Home-only pieces: Profile, Portrait, AboutMore + PhotoStack, Highlights and the three previews
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
 │  └─ ui/                shared building blocks: SectionHeader, PageHeader, SocialLinks, Tags, ExternalLink
