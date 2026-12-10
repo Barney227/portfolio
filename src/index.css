@@ -206,20 +206,12 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
   stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: center;
   animation: avatar-ring 1.1s cubic-bezier(.65, 0, .35, 1) 0.2s backwards;
 }
-.portrait .avatar { perspective: 700px; }
-/* Head follow: Portrait.tsx sets --hx / --hy (-1..1, smoothed) from the cursor position.
-   The cut-out turns and leans toward the cursor while the circle stays still. */
 .avatar-photo {
-  /* pivot on the bottom edge and never move up, so the shoulders always reach the circle's bottom */
   transform-origin: 50% 100%;
-  transform:
-    translate(calc(var(--hx, 0) * 3%), calc(max(var(--hy, 0), 0) * 2%))
-    rotateY(calc(var(--hx, 0) * 11deg)) rotateX(calc(var(--hy, 0) * -8deg))
-    rotateZ(calc(var(--hx, 0) * 1.5deg)) scale(1.04);
-  transition: scale 0.5s cubic-bezier(.22, 1, .36, 1);
+  transition: transform 0.5s cubic-bezier(.22, 1, .36, 1);
   animation: avatar-photo 0.95s cubic-bezier(.22, 1, .36, 1) 0.3s backwards;
 }
-.portrait:hover .avatar-photo { scale: 1.03; }
+.portrait:hover .avatar-photo { transform: translateY(-2.5%) scale(1.035); }
 .avatar-badge { animation: avatar-badge 0.55s cubic-bezier(.22, 1, .36, 1) 0.85s backwards; }
 @keyframes avatar-pop { from { opacity: 0; transform: scale(0.82); } }
 @keyframes avatar-ring { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } }
