@@ -29,14 +29,13 @@ npm run dev      # then open http://localhost:5173
 | Projects | `#/projects` | Full project details; `#/projects/<id>` jumps to one project |
 | Experience | `#/experience` | Full timeline with details and skills |
 | Certifications | `#/certifications` | Credentials with description, ID and verify link |
-| Collab | `#/collab` | Form for visitors; opens their email app with the message filled in |
+| Collab | `#/collab` | Form for visitors; sends the message straight to your inbox |
 
 ## Where to edit things
 
 | What | Where |
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
-| Contact button form (sidebar / top bar): where messages go | `src/content.ts` (`collab.email`) |
 | About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
 | Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
@@ -76,7 +75,7 @@ src/
 ├─ index.css             theme tokens and global styles
 ├─ pages/                one file per page (Home, About, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
-│  ├─ layout/            Header (glass sidebar on desktop that can be hidden, glass top bar on phones), ContactPanel (quick contact form) and ThemeSwitch
+│  ├─ layout/            Header (glass sidebar on desktop that slides away when hidden, glass top bar on phones) and ThemeSwitch
 │  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
 │  ├─ about/             PhotoStack (About page)
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
@@ -93,5 +92,5 @@ docs/                    planning documents: brief, design system, implementatio
 
 - **Theme:** System / Light / Dark switch in the header's right corner, with a circular reveal animation.
   Reduced-motion users get an instant switch.
-- **Collab form:** no server needed. To receive messages without the visitor's email app, connect a form service later.
+- **Collab form:** sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
 - **Routing:** uses `#/` URLs so it works on any static host without extra configuration.

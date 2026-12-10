@@ -124,15 +124,29 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
 /* glass buttons get a little brighter on hover */
 button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass-bg)); }
 
-/* Contact form pops in; the sidebar slides back in when shown again */
-@keyframes contact-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
-.contact-pop {
-  background: color-mix(in oklab, var(--surface) 90%, transparent);
-  animation: contact-pop 0.22s cubic-bezier(.22, 1, .36, 1);
-  transform-origin: top left;
+/* Sidebar hide/show: the column narrows (so the page widens smoothly) while the
+   glass panel slides out to the left; the "show" button fades in once it's gone. */
+.sidebar {
+  width: 232px;
+  transition: width 0.5s cubic-bezier(.65, 0, .35, 1);
 }
-@keyframes sidebar-in { from { opacity: 0; transform: translateX(-12px); } }
-.sidebar-in { animation: sidebar-in 0.3s cubic-bezier(.22, 1, .36, 1); }
+.sidebar-panel {
+  transition: transform 0.5s cubic-bezier(.65, 0, .35, 1), opacity 0.35s ease;
+}
+.sidebar[data-hidden] { width: 0; }
+.sidebar[data-hidden] .sidebar-panel { transform: translateX(calc(-100% - 24px)); opacity: 0; transition-delay: 0s, 0.1s; }
+.nav-fab {
+  opacity: 0;
+  transform: translateX(-8px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(.22, 1, .36, 1);
+}
+.nav-fab[data-visible] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.35s;
+}
 
 /* ---- Hero intro: shows ~4 lines that fade out (full story is on the About page) ---- */
 .intro-fade {

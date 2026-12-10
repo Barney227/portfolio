@@ -6,27 +6,50 @@ const field =
   'mt-1.5 block w-full rounded-lg border border-rule bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-muted'
 const label = 'block text-[15px] font-medium text-ink'
 
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+
 /**
- * Collab: visitors leave their details. Submitting opens their email app with
- * everything filled in and addressed to `collab.email` (no server needed).
+ * Collab: visitors leave their details and the message is delivered straight to
+ * `collab.email` through `collab.formEndpoint` (FormSubmit). Nothing opens on the
+ * visitor's side; they see a confirmation here, and get `collab.autoReply` by email.
  */
 export default function CollabPage() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const [error, setError] = useState('')
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const d = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const d = new FormData(form)
     const get = (k: string) => String(d.get(k) ?? '').trim()
-    const subject = `${get('type') || 'Collab'} — ${get('name')}`
-    const details = [
-      `Name: ${get('name')}`,
-      `Email: ${get('email')}`,
-      get('org') ? `Organization: ${get('org')}` : '',
-      `Type: ${get('type')}`,
-    ].filter(Boolean)
-    const body = `${details.join('\n')}\n\n${get('message')}`
-    window.location.href = `mailto:${collab.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    if (get('_honey')) return // a bot filled the hidden field
+
+    setStatus('sending')
+    setError('')
+    try {
+      const res = await fetch(collab.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `${get('type') || 'Collab'} — ${get('name')} (portfolio)`,
+          _template: 'table',
+          _captcha: 'false',
+          ...(collab.autoReply ? { _autoresponse: collab.autoReply } : {}),
+          name: get('name'),
+          email: get('email'),
+          organization: get('org') || '—',
+          about: get('type'),
+          message: get('message'),
+        }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `Request failed (${res.status})`)
+      form.reset()
+      setStatus('sent')
+    } catch (err) {
+      setError((err instanceof Error ? err.message : String(err)).replace(/\.$/, ''))
+      setStatus('error')
+    }
   }
 
   return (
@@ -91,27 +114,34 @@ export default function CollabPage() {
             />
           </div>
 
+          {/* Hidden from people; bots that fill it in are ignored. */}
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
             <button
               type="submit"
-              className="rounded-full bg-ink px-6 py-2.5 text-[15px] font-medium text-canvas transition-opacity duration-150 hover:opacity-85"
+              disabled={status === 'sending'}
+              className="rounded-full bg-ink px-6 py-2.5 text-[15px] font-medium text-canvas transition-opacity duration-150 hover:opacity-85 disabled:cursor-wait disabled:opacity-60"
             >
-              Send message
+              {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
             <p id="collab-note" className="meta m-0">
-              Opens your email app with your message ready to send.
+              Goes straight to my inbox. You’ll get a confirmation email.
             </p>
           </div>
 
-          <p role="status" className="m-0 min-h-[1.5em] text-[15px] text-muted">
-            {sent && (
-              <>
-                Your email app should open now. If it didn’t, email me directly at{' '}
+          <p role="status" className="m-0 min-h-[1.5em] text-[15px]">
+            {status === 'sent' && (
+              <span className="text-ink">Thanks! Your message was sent. I’ll get back to you soon.</span>
+            )}
+            {status === 'error' && (
+              <span className="text-muted">
+                Sorry, it didn’t go through{error ? ` (${error})` : ''}. You can email me directly at{' '}
                 <a href={`mailto:${collab.email}`} className="text-ink underline underline-offset-4">
                   {collab.email}
                 </a>
                 .
-              </>
+              </span>
             )}
           </p>
         </form>

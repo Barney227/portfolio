@@ -184,6 +184,14 @@ export const collab = {
   title: 'Let’s collab',
   intro: 'Have an internship, project or idea in mind? Leave your details and I’ll get back to you.',
   email: 'kurttimothyvaldez7@gmail.com',
+  /**
+   * Where the form is sent (FormSubmit.co, free, no server needed). It delivers the
+   * message straight to `email`. The very first message triggers an activation email
+   * from FormSubmit to that inbox: click its link once, then every message arrives.
+   */
+  formEndpoint: 'https://formsubmit.co/ajax/kurttimothyvaldez7@gmail.com',
+  /** Automatic reply the visitor gets after sending. Remove to turn it off. */
+  autoReply: 'Thanks for reaching out! I got your message and will get back to you as soon as I can. — Kurt' as string | undefined,
   /** Shown as a tap-to-call link. Remove to hide. */
   phone: { label: '0938 826 8790', url: 'tel:+639388268790' } as { label: string; url: string } | undefined,
   /** Options in the "What's this about?" dropdown. */
