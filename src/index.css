@@ -118,8 +118,21 @@ html.theme-fade, html.theme-fade *, html.theme-fade ::before, html.theme-fade ::
 .nav-indicator {
   background: color-mix(in oklab, var(--text) 10%, transparent);
   box-shadow: inset 0 1px 0 var(--glass-shine);
-  transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), width 0.45s cubic-bezier(.22, 1, .36, 1);
+  transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), width 0.45s cubic-bezier(.22, 1, .36, 1),
+    height 0.45s cubic-bezier(.22, 1, .36, 1);
 }
+/* glass buttons get a little brighter on hover */
+button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass-bg)); }
+
+/* Contact form pops in; the sidebar slides back in when shown again */
+@keyframes contact-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+.contact-pop {
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  animation: contact-pop 0.22s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: top left;
+}
+@keyframes sidebar-in { from { opacity: 0; transform: translateX(-12px); } }
+.sidebar-in { animation: sidebar-in 0.3s cubic-bezier(.22, 1, .36, 1); }
 
 /* ---- Hero intro: shows ~4 lines that fade out (full story is on the About page) ---- */
 .intro-fade {

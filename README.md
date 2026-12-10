@@ -36,6 +36,7 @@ npm run dev      # then open http://localhost:5173
 | What | Where |
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
+| Contact button form (sidebar / top bar): where messages go | `src/content.ts` (`collab.email`) |
 | About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
 | Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
@@ -75,7 +76,7 @@ src/
 ├─ index.css             theme tokens and global styles
 ├─ pages/                one file per page (Home, About, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
-│  ├─ layout/            Header (glass sidebar on desktop, glass top bar on phones, sliding highlight) and ThemeSwitch (System / Light / Dark)
+│  ├─ layout/            Header (glass sidebar on desktop that can be hidden, glass top bar on phones), ContactPanel (quick contact form) and ThemeSwitch
 │  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
 │  ├─ about/             PhotoStack (About page)
 │  ├─ experience/        Timeline and OrgLogo badge used on the Experience page
