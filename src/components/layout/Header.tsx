@@ -146,26 +146,29 @@ export default function Header({ pref, onThemeChange, route }: Props) {
 
       <aside data-hidden={navHidden || undefined} className="sidebar sticky top-0 z-20 hidden h-dvh shrink-0 lg:block">
         <div inert={navHidden} className="sidebar-panel glass absolute bottom-4 left-4 top-4 flex w-[200px] flex-col rounded-[24px] p-3">
-          <a href={href('')} className="block rounded-2xl px-4 pb-4 pt-3">
-            <span className="block text-[16px] font-semibold leading-tight text-ink">{profile.name}</span>
-            <span className="mt-1 block text-[13px] leading-snug text-muted">{profile.role}</span>
-          </a>
-          <nav aria-label="Primary">
-            <NavLinks route={route} axis="y" />
-          </nav>
-          <LocalTime className="mt-auto px-2 pb-3" />
-          <div className="flex items-center justify-between gap-2 px-1 pb-1">
-            <ThemeSwitch pref={pref} onChange={onThemeChange} />
+          {/* Name block; the hide button sits in its top-right corner, beside the name. */}
+          <div className="relative">
+            <a href={href('')} className="block rounded-2xl px-4 pb-4 pt-3">
+              <span className="block pr-7 text-[16px] font-semibold leading-tight text-ink">{profile.name}</span>
+              <span className="mt-1 block text-[13px] leading-snug text-muted">{profile.role}</span>
+            </a>
             <button
               id="nav-hide"
               type="button"
               onClick={() => setHidden(true)}
               aria-label="Hide sidebar"
               title="Hide sidebar"
-              className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-chip hover:text-ink"
+              className="absolute right-0 top-1.5 grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-chip hover:text-ink"
             >
               <PanelLeftClose size={17} strokeWidth={1.75} aria-hidden="true" />
             </button>
+          </div>
+          <nav aria-label="Primary">
+            <NavLinks route={route} axis="y" />
+          </nav>
+          <LocalTime className="mt-auto px-2 pb-3" />
+          <div className="px-1 pb-1">
+            <ThemeSwitch pref={pref} onChange={onThemeChange} />
           </div>
         </div>
       </aside>
