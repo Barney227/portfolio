@@ -73,7 +73,7 @@ src/
 ├─ router.ts             tiny hash router (#/projects, ...)
 ├─ App.tsx               page switching, title, scroll and focus
 ├─ index.css             theme tokens and global styles
-├─ pages/                one file per page (Home, TechStack, Projects, Experience, Certifications, Collab)
+├─ pages/                one file per page (Home, About, TechStack, Projects, Experience, Certifications, Collab)
 ├─ components/
 │  ├─ layout/            Header (glass sidebar on desktop, glass top bar on phones, sliding highlight) and ThemeSwitch (System / Light / Dark)
 │  ├─ home/              Home-only pieces: Profile, Portrait, Highlights and the three previews
