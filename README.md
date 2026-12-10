@@ -36,7 +36,7 @@ npm run dev      # then open http://localhost:5173
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
 | "More about me" dropdown: story and photos | `src/content.ts` (`about`) and `public/about/` |
-| Profile photo and its background mask | `src/assets/portrait.jpg`, `portrait-mask.png`, `src/portrait.config.ts` |
+| Profile avatar (photo, background mask, dither settings) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
 | Page title, SEO and link-preview tags | `index.html` |
@@ -57,9 +57,11 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 
 ### Replacing the portrait
 
-Replace `src/assets/portrait.jpg` with another head-and-shoulders photo (4:5 shape, e.g. 800×1000 JPEG under ~150 KB).
-`src/assets/portrait-mask.png` (same size, transparent where the background is) cuts the background out so the
-page colour shows through. Make a new mask for a new photo, or remove `mask` in the config to show a plain rectangle.
+The avatar is round: it shows the photo in colour, then fades into a dithered black-and-white version (made in
+the browser) after 3 seconds; hover or tap brings the colour back. Replace `src/assets/avatar.jpg` with a square
+head-and-shoulders photo (e.g. 640×640 JPEG).
+`src/assets/avatar-mask.png` (same size, transparent where the background is) cuts the background out so the
+circle colour shows through. A new photo needs a new mask.
 If the file name or size changes, update `src/portrait.config.ts`.
 
 ## Project structure

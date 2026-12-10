@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { profile, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import Portrait from './Portrait'
@@ -28,6 +28,9 @@ function Part({ part }: { part: IntroPart }) {
   )
 }
 
+/** Stagger step for the entrance animation (see .rise in index.css). */
+const rise = (step: number) => ({ '--rise': step }) as CSSProperties
+
 export default function Profile() {
   const [aboutOpen, setAboutOpen] = useState(false)
   return (
@@ -37,13 +40,15 @@ export default function Profile() {
         <div className="min-w-0">
           <h1
             id="profile-name"
-            className="m-0 font-pixel font-normal leading-[1.05] tracking-tight text-ink"
-            style={{ fontSize: 'clamp(36px, 5.6vw, 56px)', overflowWrap: 'anywhere' }}
+            className="rise m-0 font-pixel font-normal leading-[1.05] tracking-tight text-ink"
+            style={{ fontSize: 'clamp(36px, 5.6vw, 56px)', overflowWrap: 'anywhere', ...rise(1) }}
           >
             {profile.name}
           </h1>
-          <p className="meta mt-3">{profile.role}</p>
-          <div className="mt-6 max-w-[34rem] leading-[2.4] text-muted">
+          <p className="rise meta mt-3" style={rise(2)}>
+            {profile.role}
+          </p>
+          <div className="rise mt-6 max-w-[34rem] leading-[2.4] text-muted" style={rise(3)}>
             {profile.intro.map((para, i) => (
               <p key={i} className={i === 0 ? 'm-0' : 'mb-0 mt-6'}>
                 {para.map((part, j) => (
@@ -53,12 +58,14 @@ export default function Profile() {
             ))}
           </div>
           {profile.focus && (
-            <p className="mb-0 mt-6 max-w-[34rem] rounded-xl border border-rule bg-surface px-5 py-4 text-[15px] leading-snug text-muted">
+            <p style={rise(4)} className="rise mb-0 mt-6 max-w-[34rem] rounded-xl border border-rule bg-surface px-5 py-4 text-[15px] leading-snug text-muted">
               {profile.focus}
             </p>
           )}
-          <SocialLinks className="mt-6" />
-          <AboutToggle open={aboutOpen} onToggle={() => setAboutOpen((v) => !v)} />
+          <div className="rise" style={rise(5)}>
+            <SocialLinks className="mt-6" />
+            <AboutToggle open={aboutOpen} onToggle={() => setAboutOpen((v) => !v)} />
+          </div>
         </div>
       </div>
       <AboutPanel open={aboutOpen} />

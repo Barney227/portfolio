@@ -42,7 +42,7 @@ export default function App() {
   return (
     <>
       <Header pref={pref} onThemeChange={setPref} route={route} />
-      <main>
+      <main className="page-rise">
         <Component />
       </main>
     </>

@@ -1,18 +1,27 @@
 /**
  * PORTRAIT SETTINGS: swap the photo here.
  *
- * `src` is the photo (head and shoulders, 4:5, e.g. 800×1000 JPEG).
+ * `src` is a square head-and-shoulders photo (e.g. 640×640 JPEG).
  * `mask` is a same-size PNG whose transparency cuts out the photo's background,
- * so the page colour shows through in both themes. Remove `mask` to show the
- * photo as a plain rectangle.
+ * so the circle's own colour shows behind you.
+ *
+ * The page shows the photo in colour first, then after 3 seconds (timing in
+ * src/index.css, `.avatar`) fades it into a
+ * dithered (pixel-style) black-and-white version made in the browser from the
+ * same photo. Hover (or tap on a phone) brings the colour back.
  */
-import src from './assets/portrait.jpg'
-import mask from './assets/portrait-mask.png'
+import src from './assets/avatar.jpg'
+import mask from './assets/avatar-mask.png'
 
 export const portrait = {
   src,
   mask,
   alt: 'Portrait of Kurt Timothy Valdez',
-  width: 800,
-  height: 1000,
+  size: 640,
+  /** Grey levels used by the dithered version, darkest to lightest. */
+  ditherLevels: [17, 90, 170, 245],
+  /** Resolution of the dithered version (pixels across). Lower = chunkier pixels. */
+  ditherSize: 320,
+  /** Below 1 brightens the face and midtones before dithering; 1 = unchanged. */
+  ditherGamma: 0.8,
 }
