@@ -192,3 +192,8 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
   .status-dot { animation: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---- Certificate viewer (native <dialog>) ---- */
+.cert-dialog::backdrop { background: rgb(0 0 0 / 0.78); backdrop-filter: blur(4px); }
+.cert-dialog[open] { animation: cert-in 0.25s cubic-bezier(.22, 1, .36, 1); }
+@keyframes cert-in { from { opacity: 0; transform: scale(0.97); } }

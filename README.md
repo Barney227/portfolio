@@ -28,7 +28,7 @@ npm run dev      # then open http://localhost:5173
 | Stack | `#/tech-stack` | Two columns of groups, plain rows; long lists scroll and fade |
 | Projects | `#/projects` | Full project details; `#/projects/<id>` jumps to one project |
 | Experience | `#/experience` | Full timeline with details and skills |
-| Certifications | `#/certifications` | Credentials with description, ID and verify link |
+| Certifications | `#/certifications` | Certificate thumbnails (click to view full size) with details, ID and verify link |
 | Collab | `#/collab` | Form for visitors; sends the message straight to your inbox |
 
 ## Where to edit things
@@ -53,7 +53,7 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 - `public/resume-sample.pdf` → your real résumé
 - `public/demo/*.svg` → real project screenshots (update each project's `image`)
 - About photos live in `public/about/` (listed in `about.photos` in `src/content.ts`)
-- Certifications and project details → `src/content.ts`
+- Certifications and project details → `src/content.ts`; certificate pictures go in `public/certificates/` (set `image` on the entry)
 - `og:url`, `og:image` and JSON-LD `url` → `index.html`
 
 ### Replacing the portrait

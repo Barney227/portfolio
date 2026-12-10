@@ -62,6 +62,8 @@ export interface ExperienceEntry {
 export interface Certification {
   id: string
   title: string
+  /** Type printed on the certificate, e.g. "Certificate of Participation". */
+  kind?: string
   issuer?: string
   date?: string
   /** What the credential covered, shown on the Certifications page. */
@@ -69,6 +71,8 @@ export interface Certification {
   credentialId?: string
   /** Verification URL. Rendered only when a real http(s) URL is supplied. */
   link?: string
+  /** Picture of the certificate (in /public), shown as a thumbnail that opens full size. */
+  image?: string
 }
 
 /** How many entries each home-page summary shows before "View all". */
@@ -306,7 +310,7 @@ export const pageIntros = {
   techStack: 'The tools and technologies I use across AI engineering and full-stack development.',
   projects: 'Coursework and personal builds, with what each one does and how it was made.',
   experience: 'School, freelance work and achievements, most recent first.',
-  certifications: 'Credentials and courses completed.',
+  certifications: 'Trainings, webinars and courses I’ve completed. Click a certificate to see it full size.',
 }
 
 // DEMO: project details below are sample text — replace with your own.
@@ -385,23 +389,46 @@ export const experience: ExperienceEntry[] = [
   },
 ]
 
-// DEMO: sample content — replace with real credentials.
+// Most recent first. Pictures live in public/certificates/.
 export const certifications: Certification[] = [
   {
-    id: 'cert-1',
-    title: 'Sample certification title',
-    issuer: 'Sample issuer',
-    date: 'Sample date',
-    description: 'Sample description of what this certification covered.',
-    credentialId: 'SAMPLE-ID',
-    link: 'https://example.com/verify/sample-1',
+    id: 'intro-to-sql',
+    title: 'Introduction to SQL',
+    kind: 'Certificate of Completion',
+    issuer: 'Simplilearn SkillUp',
+    date: 'October 5, 2026',
+    description: 'Online course covering the basics of SQL for working with relational databases.',
+    credentialId: '10838776',
+    image: '/certificates/simplilearn-intro-to-sql.jpg',
   },
   {
-    id: 'cert-2',
-    title: 'Another sample certification',
-    issuer: 'Sample issuer',
-    date: 'Sample date',
-    description: 'Sample description of what this certification covered.',
+    id: 'javascript-essentials',
+    title: 'JavaScript Essentials: Build Interactive Websites',
+    kind: 'Certificate of Participation',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'October 2, 2026',
+    description: '1-hour online webinar via Google Meet on using JavaScript to build interactive websites.',
+    image: '/certificates/ethel-javascript-essentials.jpg',
   },
-  { id: 'cert-3', title: 'Third sample certification', issuer: 'Sample issuer' },
+  {
+    id: 'canva-graphic-design',
+    title: 'Graphic Design Using AI-Powered Canva',
+    kind: 'Certificate of Attendance',
+    issuer: 'DICT · ICT Literacy and Competency Development Bureau',
+    date: 'October 1, 2026',
+    description: '4-hour training via Zoom on graphic design with Canva’s AI-powered tools.',
+    credentialId: '2026_3418',
+    image: '/certificates/dict-canva-graphic-design.jpg',
+  },
+  {
+    id: 'prompt-engineering',
+    title: 'Prompt Engineering: Working Smarter with AI Tools',
+    kind: 'Certificate of Participation',
+    issuer: 'DICT Region 3 · ICT Literacy and Competency Development Bureau',
+    date: 'August 24, 2026',
+    description:
+      '3-hour training program conducted through DICT Nueva Ecija, held at PHINMA-Araullo University, Cabanatuan City.',
+    credentialId: '2026-08-NUE-DL-01-FF-008',
+    image: '/certificates/dict-prompt-engineering.jpg',
+  },
 ]
