@@ -197,3 +197,30 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .cert-dialog::backdrop { background: rgb(0 0 0 / 0.78); backdrop-filter: blur(4px); }
 .cert-dialog[open] { animation: cert-in 0.25s cubic-bezier(.22, 1, .36, 1); }
 @keyframes cert-in { from { opacity: 0; transform: scale(0.97); } }
+
+/* ---- Avatar entrance ----
+   1. circle pops in   2. thin ring draws around it   3. photo rises into the circle
+   4. status badge slides up. Hover: the photo lifts a little. */
+.portrait .avatar { animation: avatar-pop 0.75s cubic-bezier(.34, 1.4, .64, 1) backwards; }
+.avatar-ring circle {
+  stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: center;
+  animation: avatar-ring 1.1s cubic-bezier(.65, 0, .35, 1) 0.2s backwards;
+}
+.avatar-photo {
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(.22, 1, .36, 1);
+  animation: avatar-photo 0.95s cubic-bezier(.22, 1, .36, 1) 0.3s backwards;
+}
+.portrait:hover .avatar-photo { transform: translateY(-2.5%) scale(1.035); }
+.avatar-badge { animation: avatar-badge 0.55s cubic-bezier(.22, 1, .36, 1) 0.85s backwards; }
+@keyframes avatar-pop { from { opacity: 0; transform: scale(0.82); } }
+@keyframes avatar-ring { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } }
+@keyframes avatar-photo { from { opacity: 0; transform: translateY(26%) scale(0.96); } 40% { opacity: 1; } }
+@keyframes avatar-badge { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
+
+/* ---- Theme toggle: icon spins in on every switch ---- */
+.theme-toggle { transition: transform 0.2s cubic-bezier(.22, 1, .36, 1); }
+.theme-toggle:hover .theme-icon { transform: rotate(-14deg); }
+.theme-toggle:active { transform: scale(0.88); }
+.theme-icon { transition: transform 0.3s cubic-bezier(.22, 1, .36, 1); animation: theme-icon-in 0.55s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes theme-icon-in { from { opacity: 0; transform: rotate(-120deg) scale(0.3); } }

@@ -11,11 +11,18 @@ const mask: CSSProperties = {
 
 /**
  * Round avatar: the cut-out photo on a soft circle that follows the theme
- * (light grey in light mode, dark grey in dark mode). The status badge sits under it.
+ * (light grey in light mode, dark grey in dark mode).
+ *
+ * Opening animation (see "Avatar entrance" in index.css): the circle pops in,
+ * a thin ring draws around it, the photo rises up into the circle, then the
+ * status badge slides in. On hover the photo lifts a little.
  */
 export default function Portrait() {
   return (
-    <div className="rise relative w-fit pb-5" style={{ '--rise': 0 } as CSSProperties}>
+    <div className="portrait relative w-fit pb-5">
+      <svg className="avatar-ring pointer-events-none absolute -inset-[7px] bottom-[13px] h-[calc(100%-6px)] w-[calc(100%+14px)] text-rule" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="49.5" fill="none" stroke="currentColor" strokeWidth="0.6" pathLength={1} vectorEffect="non-scaling-stroke" />
+      </svg>
       <div className="avatar relative aspect-square w-[220px] overflow-hidden rounded-full min-[420px]:w-[250px] md:w-[290px] lg:w-[300px] xl:w-[340px]">
         <img
           src={portrait.src}
@@ -24,12 +31,12 @@ export default function Portrait() {
           height={portrait.size}
           decoding="async"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full"
+          className="avatar-photo absolute inset-0 h-full w-full"
           style={mask}
         />
       </div>
       {profile.status && (
-        <p className="absolute bottom-0 left-1/2 m-0 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-sm">
+        <p className="avatar-badge absolute bottom-0 left-1/2 m-0 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-sm">
           <span className="status-dot h-2 w-2 shrink-0 rounded-full bg-green-500" aria-hidden="true" />
           {profile.status}
         </p>

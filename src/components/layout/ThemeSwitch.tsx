@@ -1,13 +1,13 @@
-import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import type { ThemePref } from '../../hooks/useTheme'
 
-const options: { value: ThemePref; label: string; Icon: LucideIcon }[] = [
-  { value: 'system', label: 'System theme', Icon: Monitor },
-  { value: 'light', label: 'Light theme', Icon: Sun },
-  { value: 'dark', label: 'Dark theme', Icon: Moon },
-]
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
-/** Three-way theme control: System / Light / Dark. */
+/**
+ * Small round light/dark toggle. The icon spins and swaps (sun ↔ moon) when
+ * the theme changes; the page itself does the circular reveal (useTheme).
+ * Until the visitor clicks, the site follows the device setting.
+ */
 export default function ThemeSwitch({
   pref,
   onChange,
@@ -15,26 +15,19 @@ export default function ThemeSwitch({
   pref: ThemePref
   onChange: (p: ThemePref, ev: React.MouseEvent<HTMLButtonElement>) => void
 }) {
+  const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches)
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  const Icon = dark ? Moon : Sun
   return (
-    <div role="group" aria-label="Theme" className="glass inline-flex items-center gap-px rounded-full p-1">
-      {options.map(({ value, label, Icon }) => {
-        const active = pref === value
-        return (
-          <button
-            key={value}
-            type="button"
-            aria-label={label}
-            aria-pressed={active}
-            title={label}
-            onClick={(ev) => onChange(value, ev)}
-            className={`grid h-7 w-7 place-items-center rounded-full transition-colors duration-150 ${
-              active ? 'bg-chip text-ink' : 'text-muted hover:text-ink'
-            }`}
-          >
-            <Icon size={14} aria-hidden="true" />
-          </button>
-        )
-      })}
-    </div>
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={(ev) => onChange(dark ? 'light' : 'dark', ev)}
+      className="theme-toggle glass grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full text-ink"
+    >
+      {/* key: remount on change so the swap animation plays */}
+      <Icon key={dark ? 'moon' : 'sun'} size={15} strokeWidth={1.9} aria-hidden="true" className="theme-icon" />
+    </button>
   )
 }
