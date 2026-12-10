@@ -37,7 +37,7 @@ npm run dev      # then open http://localhost:5173
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
 | About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
-| Profile avatar (photo) | `src/assets/avatar.jpg`, `src/portrait.config.ts` |
+| Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
 | Page title, SEO and link-preview tags | `index.html` |
@@ -59,8 +59,8 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 ### Replacing the portrait
 
 The avatar is a round, colour photo. Replace `src/assets/avatar.jpg` with a square head-and-shoulders photo
-(e.g. 760×760 JPEG). It keeps its own background and is simply cropped to a circle, so it looks the same in
-light and dark mode.
+(e.g. 760×760 JPEG). `src/assets/avatar-mask.png` (same size, transparent where the background is) cuts the
+background out so the circle colour shows through: light grey in light mode, dark grey in dark mode. A new photo needs a new mask.
 If the file name or size changes, update `src/portrait.config.ts`.
 
 ## Project structure
