@@ -5,7 +5,7 @@ const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
 /**
  * Small round light/dark toggle. The icon spins and swaps (sun ↔ moon) when
- * the theme changes; the page itself does the circular reveal (useTheme).
+ * the theme changes; the page itself does the dither reveal (useTheme).
  * Until the visitor clicks, the site follows the device setting.
  */
 export default function ThemeSwitch({

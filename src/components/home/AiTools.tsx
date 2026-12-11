@@ -2,7 +2,6 @@ import type { CSSProperties, MouseEvent } from 'react'
 import claude from '../../assets/ai/claude.svg'
 import claudeCode from '../../assets/ai/claudecode.svg'
 import gemini from '../../assets/ai/gemini.svg'
-import openai from '../../assets/ai/openai.svg'
 
 /**
  * AI tools I build with, shown under "More about me" on the home page.
@@ -16,7 +15,6 @@ const tools: { name: string; logo?: string; mark?: string; hover?: string }[] = 
   { name: 'Claude', logo: claude, hover: '#D97757' },
   { name: 'Claude Code', logo: claudeCode, hover: '#D97757' },
   { name: 'Gemini', logo: gemini, hover: '#3186FF' },
-  { name: 'OpenAI', logo: openai },
 ]
 
 /** Restarts the click animation (remove the class, force a reflow, add it back). */
