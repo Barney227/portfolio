@@ -91,19 +91,7 @@ export const profile: Profile = {
   role: 'Software Developer',
   intro: [
     [
-      'I’m a ',
-      { pill: 'software developer', icon: 'code' },
-      ' who builds ',
-      { pill: 'web systems', icon: 'globe' },
-      ' & ',
-      { pill: 'desktop apps', icon: 'app-window' },
-      ', from the database to the screens people use. These days I’m focused on ',
-      { icons: ['sparkle', 'anthropic', 'claude', 'copilot'], label: 'AI tools' },
-      ' generative AI. Right now I work ',
-      { pill: 'freelance', icon: 'rocket' },
-      ' and turn ',
-      { pill: 'rough ideas', icon: 'lightbulb' },
-      ' into things people actually use.',
+      'I’m currently a freelance software developer who builds web systems and desktop apps, from the database to the screens people use. I’m also a volunteer responder, cameraman and editor for UNTV News & Rescue in Nueva Ecija.',
     ],
   ],
   location: 'Philippines',
@@ -141,11 +129,9 @@ export const about: About = {
     { src: '/about/night-ride.jpg', alt: 'Kurt wearing a motorcycle helmet on a night ride' },
   ],
   paragraphs: [
-    'I’m Kurt, a software developer and 2nd-year IT student (and Dean’s Lister) at Araullo University. I build web systems and desktop apps for people and teams who need something that simply works, and I build them on my own, from the database and backend to the screens people use every day.',
-    'Outside of code, I’m a volunteer responder with the UNTV News & Rescue Team, on standby and roving duty at events and behind the camera as the team’s cameraman and editor. Being on duty taught me to stay calm under pressure, show up when I said I would, and care about the people on the other end. I bring the same habits to every project I take on.',
-    'It’s also where my biggest project came from. I saw how much of the team’s schedules, duty commitments and supplies lived in chat messages and scattered notes, so I designed and built RescueReady, a role-based system that keeps the team’s activities, people and equipment in one place.',
-    'I started taking programming seriously in senior high, where I won first place in a Java programming competition in 2023. Today I work freelance, and I use modern AI tools to move fast without cutting corners.',
-    'If you have an idea, a manual process that eats up your team’s time, or a website your business needs, I’d love to hear about it. I’ll listen first, ask the right questions, and build something you’ll actually use.',
+    'I’m Kurt, a BSIT student and Dean’s Lister at Araullo University. I build web systems and desktop apps on my own, from planning to a finished, working system.',
+    'As a volunteer responder with UNTV News & Rescue, I saw our team juggling duties and supplies through chat messages, so I built RescueReady to keep it all in one place.',
+    'Have an idea, or a process that needs a system? Let’s talk.',
   ],
 }
 
