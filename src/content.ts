@@ -91,7 +91,7 @@ export const profile: Profile = {
   role: 'Software Developer',
   intro: [
     [
-      'I’m currently a freelance software developer who builds web systems and desktop apps, from the database to the screens people use. I’m also a volunteer responder, cameraman and editor for UNTV News & Rescue in Nueva Ecija.',
+      'I’m currently a freelance AI-native software developer who builds web systems and desktop apps. I’m also a BSIT student at Araullo University, and I build every project on my own, from the database to the screens people use.',
     ],
   ],
   location: 'Philippines',
@@ -130,7 +130,7 @@ export const about: About = {
   ],
   paragraphs: [
     'I’m Kurt, a BSIT student and Dean’s Lister at Araullo University. I build web systems and desktop apps on my own, from planning to a finished, working system.',
-    'As a volunteer responder with UNTV News & Rescue, I saw our team juggling duties and supplies through chat messages, so I built RescueReady to keep it all in one place.',
+    'Outside of coding, I’m a volunteer responder, cameraman and editor for UNTV News & Rescue in Nueva Ecija. On duty, I saw our team juggling duties and supplies through chat messages, so I built RescueReady to keep it all in one place.',
     'Have an idea, or a process that needs a system? Let’s talk.',
   ],
 }
