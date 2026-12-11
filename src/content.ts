@@ -325,7 +325,7 @@ export const pageIntros = {
 }
 
 // Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
-// Still to add when available: years, a BMI Calculator screenshot (in /public/projects/), and source links.
+// Still to add when available: the Grading System year and source links.
 export const projects: Project[] = [
   {
     id: 'rescueready',
@@ -374,12 +374,19 @@ export const projects: Project[] = [
   {
     id: 'bmi-calculator',
     title: 'BMI Calculator',
-    summary: 'Calculate BMI from user input.',
-    image: '/demo/project-bmi.svg',
+    summary: 'Calculate BMI and get health tips for your weight category.',
+    image: '/projects/bmi-calculator.jpg',
     description: [
-      'A Windows desktop app that calculates and displays Body Mass Index (BMI) from the height and weight the user enters.',
+      'A Windows desktop app that calculates Body Mass Index (BMI) from the height and weight the user enters, shows which category it falls in, and gives health recommendations for that category.',
     ],
-    tech: ['C#', 'Windows Forms', '.NET'],
+    highlights: [
+      'Height (meters) and weight (kg) inputs with checks for missing, non-numeric and out-of-range values',
+      'BMI result with its category: Underweight, Healthy Weight, Overweight or Obese',
+      'Color-coded category guide',
+      'Health recommendations window with tips for each category',
+      'Feet-to-meters conversion chart for users who don’t know their height in meters',
+    ],
+    tech: ['Visual Basic .NET', 'Windows Forms', '.NET 8'],
     year: '2025',
   },
   {
