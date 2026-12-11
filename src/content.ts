@@ -129,7 +129,7 @@ export const about: About = {
     { src: '/about/untv-selfie.jpg', alt: 'Kurt in a blue UNTV News & Rescue polo riding in the team vehicle' },
     { src: '/about/night-out.jpg', alt: 'Kurt taking a selfie at night with a hand in his hair' },
     { src: '/about/untv-nar-sand.jpg', alt: '“UNTV NAR” written in the sand next to Kurt’s feet' },
-    { src: '/about/campus-walk.jpg', alt: 'Kurt’s white sneakers on a paved campus walkway, seen from above' },
+    { src: '/about/campus-walk.jpg', alt: 'Kurt’s white sneakers on a paved campus walkway, with his student ID, seen from above' },
     { src: '/about/night-ride.jpg', alt: 'Kurt wearing a motorcycle helmet on a night ride' },
   ],
   paragraphs: [
