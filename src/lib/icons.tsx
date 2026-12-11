@@ -4,14 +4,17 @@
  * To add one: import it below and add a name → icon entry.
  */
 import {
+  AppWindow,
   Braces,
   BrainCircuit,
   Briefcase,
   Code,
   Database,
   DatabaseSearch,
+  Globe,
   GraduationCap,
   Layers,
+  LifeBuoy,
   LayoutGrid,
   Lightbulb,
   List,
@@ -74,6 +77,9 @@ const lines = {
   graduation: GraduationCap,
   trophy: Trophy,
   briefcase: Briefcase,
+  globe: Globe,
+  'app-window': AppWindow,
+  lifebuoy: LifeBuoy,
 } satisfies Record<string, LucideIcon>
 
 const brands = {

@@ -83,7 +83,7 @@ export default function ProjectsPage() {
                   <h2 id={`${p.id}-h`} className="!m-0 !text-2xl !font-medium leading-snug" style={{ overflowWrap: 'anywhere' }}>
                     {p.title}
                   </h2>
-                  {p.year && <span className="meta">{p.year}</span>}
+                  {(p.credit || p.year) && <span className="meta">{[p.credit, p.year].filter(Boolean).join(' · ')}</span>}
                 </div>
                 <p className="mb-0 mt-2 text-ink">{p.summary}</p>
                 {p.description?.map((d, i) => (

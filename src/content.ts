@@ -42,6 +42,8 @@ export interface Project {
   image?: string
   /** Extra screenshots, shown as thumbnails under the main image on the Projects page. */
   screenshots?: { src: string; caption: string }[]
+  /** Who built it, shown next to the year, e.g. 'Solo project'. */
+  credit?: string
   /** Rendered only when a real http(s) URL is supplied. */
   link?: string
   /** Source code URL. Rendered only when a real http(s) URL is supplied. */
@@ -86,16 +88,16 @@ export const homeLimits = { projects: 3, experience: 4, certifications: 3 }
 
 export const profile: Profile = {
   name: 'Kurt Timothy Valdez',
-  role: 'Full-Stack Developer | IT Student',
+  role: 'Software Developer',
   intro: [
     [
       'I’m a ',
-      { pill: 'full-stack', icon: 'code' },
-      ' engineer. I build modern ',
-      { pill: 'web', icon: 'monitor' },
+      { pill: 'software developer', icon: 'code' },
+      ' who builds ',
+      { pill: 'web systems', icon: 'globe' },
       ' & ',
-      { pill: 'mobile apps', icon: 'smartphone' },
-      ', and these days I’m focused on ',
+      { pill: 'desktop apps', icon: 'app-window' },
+      ', from the database to the screens people use. These days I’m focused on ',
       { icons: ['sparkle', 'anthropic', 'claude', 'copilot'], label: 'AI tools' },
       ' generative AI. Right now I work ',
       { pill: 'freelance', icon: 'rocket' },
@@ -104,7 +106,6 @@ export const profile: Profile = {
       ' into things people actually use.',
     ],
   ],
-  status: 'Available for freelance',
   location: 'Philippines',
   timeZone: 'Asia/Manila',
 }
@@ -140,9 +141,11 @@ export const about: About = {
     { src: '/about/night-ride.jpg', alt: 'Kurt wearing a motorcycle helmet on a night ride' },
   ],
   paragraphs: [
-    'I’m Kurt, a 2nd-year IT student at Araullo University and a freelance web developer. I build full-stack web and mobile apps, and lately I’ve been going deep on AI engineering and AI-native development.',
-    'I started taking programming seriously in senior high, where I won first place in a programming competition in 2023. Since then I’ve built websites for clients and developed RescueReady end to end as its full-stack developer.',
-    'I learn best by building. I like taking a rough idea, figuring out what people actually need from it, and shipping something that works.',
+    'I’m Kurt, a software developer and 2nd-year IT student at Araullo University. I build web systems and desktop apps for people and teams who need something that simply works, and I build them on my own, from the database and backend to the screens people use every day.',
+    'Outside of code, I’m a volunteer responder with the UNTV News & Rescue Team. Being on duty taught me to stay calm under pressure, show up when I said I would, and care about the people on the other end. I bring the same habits to every project I take on.',
+    'It’s also where my biggest project came from. I saw how much of the team’s schedules, duty commitments and supplies lived in chat messages and scattered notes, so I designed and built RescueReady, a role-based system that keeps the team’s activities, people and equipment in one place.',
+    'I started taking programming seriously in senior high, where I won first place in a programming competition in 2023. Today I work freelance, and I use modern AI tools to move fast without cutting corners.',
+    'If you have an idea, a manual process that eats up your team’s time, or a website your business needs, I’d love to hear about it. I’ll listen first, ask the right questions, and build something you’ll actually use.',
   ],
 }
 
@@ -187,7 +190,8 @@ export interface Highlight {
 export const highlights: Highlight[] = [
   { id: 'school', title: 'Araullo University', label: 'IT student · 2nd year' },
   { id: 'award', title: '1st Place', label: 'Programming competition · SHS' },
-  { id: 'freelance', title: 'Freelance', label: 'Web developer' },
+  { id: 'freelance', title: 'Freelance', label: 'Software developer' },
+  { id: 'untv', title: 'UNTV News & Rescue', label: 'Volunteer responder' },
 ]
 
 /**
@@ -318,8 +322,8 @@ export const navLinks = [
 /** Short intro line under each module page title. */
 export const pageIntros = {
   about: 'Who I am, how I got into building things, and a few photos.',
-  techStack: 'The tools and technologies I use across AI engineering and full-stack development.',
-  projects: 'Coursework and personal builds, with what each one does and how it was made.',
+  techStack: 'The tools and technologies I use across AI engineering and web and software development.',
+  projects: 'Systems and apps I designed and built on my own, with what each one does and how it was made.',
   experience: 'School, freelance work and achievements, most recent first.',
   certifications: 'Trainings, webinars and courses I’ve completed. Click a certificate to see it full size.',
 }
@@ -340,7 +344,7 @@ export const projects: Project[] = [
     description: [
       'A role-based web system that helps the UNTV News & Rescue Team (Nueva Ecija) plan activities, track who commits to each duty, and keep supplies, equipment and the rescue vehicle ready.',
       'The team used to track schedules, duty commitments and resources through chat messages and separate notes, so nobody had one place to see who would show up for an activity or whether the supplies and vehicle were ready. RescueReady brings it all into one system.',
-      'My role: I built RescueReady end to end as its full-stack developer.',
+      'My role: I built RescueReady on my own as its only developer, from the database and backend to the interface, reports and security.',
       'Security was built in from the start: permissions are checked on the server for every page and action, with CSRF protection, login throttling, password hashing, hashed and rotating remember-me tokens, an audit log for account actions, and password confirmation for risky actions.',
     ],
     highlights: [
@@ -354,6 +358,7 @@ export const projects: Project[] = [
       'Mobile-friendly, with light and dark mode',
     ],
     tech: ['PHP 8.2', 'MySQL / MariaDB', 'JavaScript', 'HTML', 'CSS', 'PhpSpreadsheet', 'Apache (XAMPP)'],
+    credit: 'Solo project',
     year: '2026',
   },
   {
@@ -370,6 +375,7 @@ export const projects: Project[] = [
       'Ranked table with each student’s average and GPA',
     ],
     tech: ['Java', 'Swing GUI'],
+    credit: 'Solo project',
   },
   {
     id: 'bmi-calculator',
@@ -387,6 +393,7 @@ export const projects: Project[] = [
       'Feet-to-meters conversion chart for users who don’t know their height in meters',
     ],
     tech: ['Visual Basic .NET', 'Windows Forms', '.NET 8'],
+    credit: 'Solo project',
     year: '2025',
   },
 ]
@@ -410,12 +417,19 @@ export const experience: ExperienceEntry[] = [
     summary: 'Built websites and other solutions for clients based on what they needed.',
   },
   {
+    id: 'untv-volunteer',
+    role: 'Volunteer Responder',
+    organization: 'UNTV News & Rescue',
+    icon: 'lifebuoy',
+    summary: 'Volunteer responder with the UNTV News & Rescue Team in Nueva Ecija, joining the team’s duties, from standby medic support to community service.',
+  },
+  {
     id: 'rescueready',
     period: '2026',
-    role: 'Full-Stack Developer',
+    role: 'Software Developer',
     organization: 'RescueReady',
     icon: 'code',
-    summary: 'Built RescueReady end to end as its full-stack developer.',
+    summary: 'Designed and built RescueReady on my own for the UNTV News & Rescue Team (Nueva Ecija).',
   },
   {
     id: 'shs-programming-competition',

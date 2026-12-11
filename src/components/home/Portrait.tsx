@@ -19,7 +19,7 @@ const mask: CSSProperties = {
  */
 export default function Portrait() {
   return (
-    <div className="portrait relative w-fit pb-5">
+    <div className={`portrait relative w-fit ${profile.status ? 'pb-5' : ''}`}>
       <svg className="avatar-ring pointer-events-none absolute -inset-[7px] bottom-[13px] h-[calc(100%-6px)] w-[calc(100%+14px)] text-rule" viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="49.5" fill="none" stroke="currentColor" strokeWidth="0.6" pathLength={1} vectorEffect="non-scaling-stroke" />
       </svg>
