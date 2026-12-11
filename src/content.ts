@@ -487,4 +487,14 @@ export const certifications: Certification[] = [
     credentialId: '2026-08-NUE-DL-01-FF-008',
     image: '/certificates/dict-prompt-engineering.jpg',
   },
+  {
+    id: 'untv-rescue-summit-2026',
+    title: 'Rescue Summit 2026',
+    kind: 'Certificate of Appreciation',
+    issuer: 'UNTV News & Rescue',
+    date: 'July 28, 2026',
+    description:
+      'For participation and commitment during the Rescue Summit 2026 at KDR Adventure Camp (KDRAC), Orani, Bataan.',
+    image: '/certificates/untv-rescue-summit-2026.jpg',
+  },
 ]
