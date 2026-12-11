@@ -19,6 +19,9 @@ export default function ExperiencePreview({ index }: { index: number }) {
                     {e.role}
                   </span>
                   <span className="text-[15px] text-muted"> · {e.organization}</span>
+                  {e.orgMark && (
+                  <img src={e.orgMark} alt="" aria-hidden="true" loading="lazy" className="ml-1.5 inline-block h-[1em] w-auto -translate-y-[0.08em] rounded-[3px] align-middle ring-1 ring-rule" />
+                )}
                 </span>
                 {e.period && <span className="meta sm:text-right">{e.period}</span>}
               </span>

@@ -59,6 +59,8 @@ export interface ExperienceEntry {
   location?: string
   /** Logo image in /public, e.g. '/logos/school.png'. Falls back to `icon`. */
   logo?: string
+  /** Small wordmark shown right after the organization name, e.g. '/logos/brand-wordmark.jpg'. */
+  orgMark?: string
   icon?: IconName
   /** One or two sentences, shown on the home page and the Experience page. */
   summary: string
@@ -411,6 +413,8 @@ export const experience: ExperienceEntry[] = [
     period: 'Nov 2024 – Present',
     role: 'Volunteer Responder, Cameraman & Editor',
     organization: 'UNTV News & Rescue',
+    logo: '/logos/untv-news-rescue-badge.jpg',
+    orgMark: '/logos/untv-news-rescue-wordmark.jpg',
     icon: 'lifebuoy',
     summary: 'Volunteer responder with the UNTV News & Rescue Team in Nueva Ecija, on standby and roving duty at events, and the team’s cameraman and video editor.',
     details: [

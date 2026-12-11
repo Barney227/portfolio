@@ -18,6 +18,9 @@ export default function Timeline({ entries, full = false }: { entries: Experienc
               <h3 className="m-0 text-xl font-medium leading-snug" style={{ overflowWrap: 'anywhere' }}>
                 {e.role}
                 {e.organization && <span className="text-muted"> · {e.organization}</span>}
+                {e.orgMark && (
+                  <img src={e.orgMark} alt="" aria-hidden="true" loading="lazy" className="ml-2 inline-block h-[1.05em] w-auto -translate-y-[0.08em] rounded-[3px] align-middle ring-1 ring-rule" />
+                )}
               </h3>
               {meta.length > 0 && <p className="meta m-0 mt-1">{meta.join(' · ')}</p>}
               {e.summary && <p className="mb-0 mt-2 max-w-[40rem] text-muted">{e.summary}</p>}
