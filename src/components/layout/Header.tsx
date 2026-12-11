@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { certifications, experience, navLinks, profile, projects } from '../../content'
 import LocalTime from '../fx/LocalTime'
+import Poke from '../fx/Poke'
 import { useHeaderHeight } from '../../hooks/useHeaderHeight'
 import { href, type Route } from '../../router'
 import type { ThemePref } from '../../hooks/useTheme'
@@ -165,7 +166,8 @@ export default function Header({ pref, onThemeChange, route }: Props) {
           <nav aria-label="Primary">
             <NavLinks route={route} axis="y" />
           </nav>
-          <LocalTime className="mt-auto px-2 pb-3" />
+          <Poke className="mt-auto px-2 pb-3" />
+          <LocalTime className="px-2 pb-3" />
           <div className="px-1 pb-1">
             <ThemeSwitch pref={pref} onChange={onThemeChange} />
           </div>

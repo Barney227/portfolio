@@ -96,6 +96,7 @@ docs/                    planning documents: brief, design system, implementatio
 - **GitHub graph:** section 04 on the home page shows your contributions for the last 12 months in greys (public data via github-contributions-api.jogruber.de, cached for an hour per visitor). Set the username in `github` in `src/content.ts`. Commits count when they are pushed to the default branch with an email that is verified on your GitHub account.
   Reduced-motion users get an instant switch.
 - **Collab form:** if `collab.web3formsKey` is set, sends through Web3Forms (no activation). Otherwise it sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
+- **Poke:** a "Pokes this month" counter with a 👉 button, in the sidebar on desktop and on the Collab page on smaller screens. The shared count lives on [Abacus](https://abacus.jasoncameron.dev) (free, no account), one key per month; see `src/components/fx/Poke.tsx`.
 - **Routing:** uses `#/` URLs so it works on any static host without extra configuration.
 
 ## Deployment

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { collab } from '../content'
 import { PageHeader, SocialLinks } from '../components/ui'
 import CopyEmail from '../components/fx/CopyEmail'
+import Poke from '../components/fx/Poke'
 
 const field =
   'mt-1.5 block w-full rounded-lg border border-rule bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-muted'
@@ -184,6 +185,7 @@ export default function CollabPage() {
             </a>
           )}
           <SocialLinks className="mt-5" />
+          <Poke className="mt-8 max-w-[260px] border-t border-rule pt-5 lg:hidden" />
         </aside>
       </div>
     </div>
