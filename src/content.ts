@@ -323,14 +323,21 @@ export const pageIntros = {
 }
 
 // Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
-// Still to add when available: year, screenshots (in /public/projects/) and links for the first two.
+// Still to add when available: years, a BMI Calculator screenshot (in /public/projects/) and source links.
 export const projects: Project[] = [
   {
     id: 'student-grading-system',
     title: 'Student Grading System',
-    summary: 'Enter and display student grades and information.',
-    image: '/demo/project-grading.svg',
-    description: ['A simple desktop system that lets users input and display student grades and information.'],
+    summary: 'Record student grades and rank students by average and GPA.',
+    image: '/projects/grading-system.jpg',
+    description: [
+      'A Java desktop app for recording student grades. Enter a student’s name with their prelim, midterm and finals grades, and the table lists every student with their rank, average and GPA.',
+    ],
+    highlights: [
+      'Name, prelim, midterm and finals inputs',
+      'Add, clear and delete students',
+      'Ranked table with each student’s average and GPA',
+    ],
     tech: ['Java', 'Swing GUI'],
   },
   {
