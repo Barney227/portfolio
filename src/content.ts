@@ -126,7 +126,7 @@ export const about: About = {
     { src: '/about/beach-sunset.jpg', alt: 'Kurt sitting on a driftwood log on a beach at sunset' },
     { src: '/about/bp-check.jpg', alt: 'Kurt in a UNTV News & Rescue shirt taking an elderly man’s blood pressure' },
     { src: '/about/silly-face.jpg', alt: 'Kurt sticking his tongue out for a selfie' },
-    { src: '/about/untv-selfie.jpg', alt: 'Kurt taking a selfie in a blue UNTV polo' },
+    { src: '/about/untv-selfie.jpg', alt: 'Kurt in a blue UNTV News & Rescue polo riding in the team vehicle' },
     { src: '/about/night-out.jpg', alt: 'Kurt taking a selfie at night with a hand in his hair' },
     { src: '/about/untv-nar-sand.jpg', alt: '“UNTV NAR” written in the sand next to Kurt’s feet' },
     { src: '/about/campus-walk.jpg', alt: 'Kurt’s white sneakers on a paved campus walkway, seen from above' },
