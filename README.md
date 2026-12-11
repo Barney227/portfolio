@@ -97,3 +97,10 @@ docs/                    planning documents: brief, design system, implementatio
   Reduced-motion users get an instant switch.
 - **Collab form:** if `collab.web3formsKey` is set, sends through Web3Forms (no activation). Otherwise it sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
 - **Routing:** uses `#/` URLs so it works on any static host without extra configuration.
+
+## Deployment
+
+The site is hosted on Vercel (project `portfolio-v1-0`, live at https://portfolio-v1-0-topaz.vercel.app),
+connected to the GitHub repo [Barney227/portfolio](https://github.com/Barney227/portfolio).
+Every push to `main` builds and deploys automatically (`npm run build`, output `dist/`), and each pushed
+commit also counts toward the GitHub contribution graph. To deploy by hand instead: `npx vercel deploy --prod`.
