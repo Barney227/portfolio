@@ -448,6 +448,16 @@ export const experience: ExperienceEntry[] = [
 // Most recent first. Pictures live in public/certificates/.
 export const certifications: Certification[] = [
   {
+    id: 'untv-rescue-summit-2026',
+    title: 'Rescue Summit 2026',
+    kind: 'Certificate of Appreciation',
+    issuer: 'UNTV News & Rescue',
+    date: 'July 28, 2026',
+    description:
+      'For participation and commitment during the Rescue Summit 2026 at KDR Adventure Camp (KDRAC), Orani, Bataan.',
+    image: '/certificates/untv-rescue-summit-2026.jpg',
+  },
+  {
     id: 'intro-to-sql',
     title: 'Introduction to SQL',
     kind: 'Certificate of Completion',
@@ -486,15 +496,5 @@ export const certifications: Certification[] = [
       '3-hour training program conducted through DICT Nueva Ecija, held at PHINMA-Araullo University, Cabanatuan City.',
     credentialId: '2026-08-NUE-DL-01-FF-008',
     image: '/certificates/dict-prompt-engineering.jpg',
-  },
-  {
-    id: 'untv-rescue-summit-2026',
-    title: 'Rescue Summit 2026',
-    kind: 'Certificate of Appreciation',
-    issuer: 'UNTV News & Rescue',
-    date: 'July 28, 2026',
-    description:
-      'For participation and commitment during the Rescue Summit 2026 at KDR Adventure Camp (KDRAC), Orani, Bataan.',
-    image: '/certificates/untv-rescue-summit-2026.jpg',
   },
 ]
