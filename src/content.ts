@@ -322,31 +322,24 @@ export const pageIntros = {
   certifications: 'Trainings, webinars and courses I’ve completed. Click a certificate to see it full size.',
 }
 
-// DEMO: project details below are sample text — replace with your own.
+// Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
+// Still to add when available: year, screenshots (in /public/projects/) and links for the first two.
 export const projects: Project[] = [
   {
     id: 'student-grading-system',
     title: 'Student Grading System',
-    summary: 'Enter and display student grades.',
+    summary: 'Enter and display student grades and information.',
     image: '/demo/project-grading.svg',
-    description: [
-      'Sample description: a simple system for recording student grades per subject and showing them in a clear table.',
-    ],
-    highlights: ['Sample feature: add and edit grades', 'Sample feature: compute averages'],
-    tech: ['Sample language'],
-    year: 'Sample year',
+    description: ['A simple desktop system that lets users input and display student grades and information.'],
+    tech: ['Java', 'Swing GUI'],
   },
   {
     id: 'bmi-calculator',
     title: 'BMI Calculator',
     summary: 'Calculate BMI from user input.',
     image: '/demo/project-bmi.svg',
-    description: [
-      'Sample description: takes height and weight from the user, calculates the Body Mass Index and shows the matching category.',
-    ],
-    highlights: ['Sample feature: input validation', 'Sample feature: BMI category result'],
-    tech: ['Sample language'],
-    year: 'Sample year',
+    description: ['A simple console application that calculates and displays Body Mass Index (BMI) based on user input.'],
+    tech: ['Python', 'Console app'],
   },
   {
     id: 'personal-website',
@@ -355,10 +348,13 @@ export const projects: Project[] = [
     image: '/demo/project-website.svg',
     description: [
       'This portfolio: a responsive site with light and dark themes and separate pages for stack, projects, experience, certifications and collaboration.',
+      'It started as a plain HTML, CSS and JavaScript site and was rebuilt with React and TypeScript. Every change is pushed to GitHub and deployed automatically on Vercel.',
     ],
-    highlights: ['Responsive layout', 'System, light and dark themes', 'Separate page per section'],
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    highlights: ['Responsive layout', 'Light and dark themes', 'Separate page per section', 'Live GitHub contribution graph'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
     year: '2026',
+    link: 'https://portfolio-v1-0-topaz.vercel.app',
+    repo: 'https://github.com/Barney227/portfolio',
   },
 ]
 
