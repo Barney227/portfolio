@@ -338,8 +338,11 @@ export const projects: Project[] = [
     title: 'BMI Calculator',
     summary: 'Calculate BMI from user input.',
     image: '/demo/project-bmi.svg',
-    description: ['A simple console application that calculates and displays Body Mass Index (BMI) based on user input.'],
-    tech: ['Python', 'Console app'],
+    description: [
+      'A Windows desktop app that calculates and displays Body Mass Index (BMI) from the height and weight the user enters.',
+    ],
+    tech: ['C#', 'Windows Forms', '.NET'],
+    year: '2025',
   },
   {
     id: 'personal-website',
