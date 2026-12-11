@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { DITHER_MS, ditherMaskFrames, warmDitherFrames } from '../lib/dither'
 
 /** What the visitor picked. 'system' follows the device setting. */
 export type ThemePref = 'system' | 'light' | 'dark'
 /** What is actually shown. */
 export type Theme = 'light' | 'dark'
 
-/** Theme-switch animation settings (circular reveal from the clicked control). */
-const REVEAL_MS = 540
-const REVEAL_EASING = 'cubic-bezier(.32,.08,.24,1)'
+/** Fallback crossfade when view transitions are unsupported. */
 const FADE_MS = 500
 const KEY = 'theme'
 
@@ -31,19 +30,8 @@ function readPref(): ThemePref {
 
 type ClickLike = { clientX: number; clientY: number; currentTarget: EventTarget | null }
 
-/** Where the reveal circle starts: the pointer, or the control's centre for keyboard use. */
-function origin(ev?: ClickLike) {
-  if (ev && (ev.clientX || ev.clientY)) return { x: ev.clientX, y: ev.clientY }
-  const el = ev?.currentTarget instanceof Element ? ev.currentTarget : null
-  if (el) {
-    const r = el.getBoundingClientRect()
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-  }
-  return { x: innerWidth, y: 0 }
-}
-
 /** Switches the page to `next`, animating when the colours actually change. */
-function paint(next: Theme, commit: () => void, ev?: ClickLike) {
+function paint(next: Theme, commit: () => void) {
   const apply = () => {
     root.dataset.theme = next
     flushSync(commit)
@@ -58,17 +46,13 @@ function paint(next: Theme, commit: () => void, ev?: ClickLike) {
     return
   }
 
-  // Circular wipe from the click point, covering the farthest corner.
-  const { x, y } = origin(ev)
-  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  // Dither: the new theme appears dot by dot from the top down (see lib/dither.ts).
+  const frames = ditherMaskFrames()
   root.classList.add('theme-switching')
   const vt = document.startViewTransition(apply)
   vt.ready
     .then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: REVEAL_MS, easing: REVEAL_EASING, pseudoElement: '::view-transition-new(root)' },
-      )
+      root.animate(frames, { duration: DITHER_MS, pseudoElement: '::view-transition-new(root)' })
     })
     .catch(() => {})
   vt.finished.finally(() => root.classList.remove('theme-switching'))
@@ -76,6 +60,20 @@ function paint(next: Theme, commit: () => void, ev?: ClickLike) {
 
 export function useTheme() {
   const [pref, setPrefState] = useState<ThemePref>(readPref)
+
+  // Keep the theme-switch frames ready for the current screen size.
+  useEffect(() => {
+    let t = 0
+    const onResize = () => {
+      clearTimeout(t)
+      t = window.setTimeout(warmDitherFrames, 400)
+    }
+    window.addEventListener('resize', onResize)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
 
   // Persist the choice.
   useEffect(() => {
@@ -95,8 +93,8 @@ export function useTheme() {
     return () => darkQuery.removeEventListener('change', onChange)
   }, [pref])
 
-  const setPref = useCallback((p: ThemePref, ev?: ClickLike) => {
-    paint(resolve(p), () => setPrefState(p), ev)
+  const setPref = useCallback((p: ThemePref, _ev?: ClickLike) => {
+    paint(resolve(p), () => setPrefState(p))
   }, [])
 
   return { pref, setPref }
