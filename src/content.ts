@@ -61,6 +61,8 @@ export interface ExperienceEntry {
   logo?: string
   /** Small wordmark shown right after the organization name, e.g. '/logos/brand-wordmark.jpg'. */
   orgMark?: string
+  /** Organization website; makes the name, wordmark and logo on the Experience page link there (new tab). */
+  orgUrl?: string
   icon?: IconName
   /** One or two sentences, shown on the home page and the Experience page. */
   summary: string
@@ -415,6 +417,7 @@ export const experience: ExperienceEntry[] = [
     organization: 'UNTV News & Rescue',
     logo: '/logos/untv-news-rescue-badge.jpg',
     orgMark: '/logos/untv-news-rescue-wordmark.jpg',
+    orgUrl: 'https://www.untvnews.com/',
     icon: 'lifebuoy',
     summary: 'Volunteer responder with the UNTV News & Rescue Team in Nueva Ecija, on standby and roving duty at events, and the team’s cameraman and video editor.',
     details: [
