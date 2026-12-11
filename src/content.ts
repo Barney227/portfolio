@@ -40,6 +40,8 @@ export interface Project {
   year?: string
   /** Screenshot or thumbnail, e.g. '/projects/my-app.png' (file in /public). */
   image?: string
+  /** Extra screenshots, shown as thumbnails under the main image on the Projects page. */
+  screenshots?: { src: string; caption: string }[]
   /** Rendered only when a real http(s) URL is supplied. */
   link?: string
   /** Source code URL. Rendered only when a real http(s) URL is supplied. */
@@ -323,13 +325,18 @@ export const pageIntros = {
 }
 
 // Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
-// Still to add when available: years, screenshots for BMI Calculator and RescueReady (in /public/projects/), and source links.
+// Still to add when available: years, a BMI Calculator screenshot (in /public/projects/), and source links.
 export const projects: Project[] = [
   {
     id: 'rescueready',
     title: 'RescueReady',
     summary: 'Role-based system that keeps a rescue team’s duties, supplies and vehicle ready.',
-    image: '/projects/rescueready.svg',
+    image: '/projects/rescueready-dashboard.jpg',
+    screenshots: [
+      { src: '/projects/rescueready-dashboard.jpg', caption: 'Dashboard: team readiness and upcoming activities' },
+      { src: '/projects/rescueready-availability.jpg', caption: 'Activity availability: who committed to a duty' },
+      { src: '/projects/rescueready-supply.jpg', caption: 'Supply inventory with low-stock and critical flags' },
+    ],
     description: [
       'A role-based web system that helps the UNTV News & Rescue Team (Nueva Ecija) plan activities, track who commits to each duty, and keep supplies, equipment and the rescue vehicle ready.',
       'The team used to track schedules, duty commitments and resources through chat messages and separate notes, so nobody had one place to see who would show up for an activity or whether the supplies and vehicle were ready. RescueReady brings it all into one system.',
