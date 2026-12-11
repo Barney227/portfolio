@@ -71,6 +71,7 @@
       #boot .b-bar span { flex: 1; background: var(--b-rule); }
       #boot .b-bar span::after { content: ''; display: block; height: 100%; background: var(--b-ink); opacity: 0; animation: b-seg 0.01s steps(1) forwards; animation-delay: calc(0.3s + var(--i) * 70ms); }
       #boot .b-meta { margin: 0; font: 400 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--b-mut); }
+      #boot.b-leave .b-in { opacity: 0; transform: scale(0.97); transition: opacity 0.25s ease, transform 0.25s ease; }
       #boot.b-out { opacity: 0; visibility: hidden; pointer-events: none; }
       #boot.b-out .b-in { transform: translateY(-10px) scale(0.98); filter: blur(2px); }
       @keyframes b-type { to { max-width: 1em; } }
