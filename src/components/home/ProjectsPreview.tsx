@@ -1,6 +1,7 @@
 import { homeLimits, projects } from '../../content'
 import { href } from '../../router'
 import { SectionHeader } from '../ui'
+import { srcSet } from '../../lib/images'
 
 /** Home-page summary: thumbnail, title and one-line summary per project. */
 export default function ProjectsPreview({ index }: { index: number }) {
@@ -16,7 +17,14 @@ export default function ProjectsPreview({ index }: { index: number }) {
             >
               {p.image && (
                 <div className="aspect-[16/10] border-b border-rule bg-canvas">
-                  <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={p.image}
+                    srcSet={srcSet(p.image)}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               )}
               <div className="p-5">

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { pageIntros, projects } from '../content'
 import { ExternalLink, isUrl, PageHeader, Tags } from '../components/ui'
+import { small, srcSet } from '../lib/images'
 
 type Shot = { src: string; caption: string }
 
@@ -47,13 +48,15 @@ export default function ProjectsPage() {
                     >
                       <img
                         src={p.image}
+                        srcSet={srcSet(p.image)}
+                        sizes="(min-width: 1024px) 860px, 100vw"
                         alt=""
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </button>
                   ) : (
-                    <img src={p.image} alt={`Preview of ${p.title}`} loading="lazy" className="h-full w-full object-cover" />
+                    <img src={p.image} srcSet={srcSet(p.image)} sizes="(min-width: 1024px) 860px, 100vw" alt={`Preview of ${p.title}`} loading="lazy" className="h-full w-full object-cover" />
                   )}
                 </div>
               )}
@@ -68,7 +71,7 @@ export default function ProjectsPage() {
                         className="group block w-[132px] overflow-hidden rounded-md border border-rule bg-canvas transition-colors hover:border-muted sm:w-[160px]"
                       >
                         <img
-                          src={s.src}
+                          src={small(s.src)}
                           alt=""
                           loading="lazy"
                           className="block aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"

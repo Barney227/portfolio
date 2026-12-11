@@ -20,11 +20,14 @@ import {
   List,
   MessageSquare,
   Monitor,
+  Palette,
   MousePointer2,
   Rocket,
+  ShieldCheck,
   Smartphone,
   Sparkle,
   Trophy,
+  Video,
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
@@ -33,9 +36,13 @@ import {
   siClaude,
   siCss,
   siDjango,
+  siDotnet,
   siExpress,
   siFastapi,
+  siGit,
+  siGithub,
   siGithubcopilot,
+  siGooglegemini,
   siHtml5,
   siJavascript,
   siLangchain,
@@ -53,7 +60,9 @@ import {
   siTailwindcss,
   siTypescript,
   siVercel,
+  siVite,
   siVuedotjs,
+  siXampp,
   type SimpleIcon,
 } from 'simple-icons'
 
@@ -80,6 +89,9 @@ const lines = {
   globe: Globe,
   'app-window': AppWindow,
   lifebuoy: LifeBuoy,
+  palette: Palette,
+  shield: ShieldCheck,
+  video: Video,
 } satisfies Record<string, LucideIcon>
 
 const brands = {
@@ -108,6 +120,12 @@ const brands = {
   claude: siClaude,
   langchain: siLangchain,
   vercel: siVercel,
+  vite: siVite,
+  git: siGit,
+  github: siGithub,
+  gemini: siGooglegemini,
+  dotnet: siDotnet,
+  xampp: siXampp,
 } satisfies Record<string, SimpleIcon>
 
 export type IconName = keyof typeof lines | keyof typeof brands

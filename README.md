@@ -47,14 +47,13 @@ npm run dev      # then open http://localhost:5173
 
 Optional fields (links, dates, issuers, images...) can simply be removed from `src/content.ts`; the page hides them cleanly.
 
-### Replace before publishing
+### Where things live
 
-- LinkedIn link (commented out) and `resume.file` → `src/content.ts`
+- Text, projects, experience, certifications, stack and links → `src/content.ts` (LinkedIn is there, commented out, ready to add)
 - Résumé: edit `resume/resume.html`, then rebuild `public/resume.pdf` (command at the top of the file)
-- Project screenshots live in `public/projects/` (set `image`, and optional `screenshots`, on the entry)
-- About photos live in `public/about/` (listed in `about.photos` in `src/content.ts`)
-- Certifications and project details → `src/content.ts`; certificate pictures go in `public/certificates/` (set `image` on the entry)
-- `og:url`, `og:image` and JSON-LD `url` → `index.html`
+- Project screenshots → `public/projects/`: save each as `name.jpg` (1600px wide) plus `name-800.jpg` (800px) for cards and thumbnails, then set `image` (and optional `screenshots`) on the entry
+- About photos → `public/about/` (listed in `about.photos`); certificate pictures → `public/certificates/`
+- Link preview: `public/og-image.png` (1200×630); the site URL in `og:url`, `og:image`, `canonical` and the JSON-LD in `index.html` must change if the domain changes
 
 ### Replacing the portrait
 
