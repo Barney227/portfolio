@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  Résumé source. Edit this file, then rebuild the PDF (public/resume.pdf):
+    & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="public\resume.pdf" "file:///<full path>/resume/resume.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kurt Timothy Valdez · Résumé</title>
+<style>
+  @font-face { font-family: 'Geist'; src: url('../public/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Geist Mono'; src: url('../public/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Geist', 'Segoe UI', sans-serif; color: #1c1c1f; font-size: 9.6pt; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 13mm 14mm 10mm; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 4.5mm; border-bottom: 1.4px solid #1c1c1f; }
+  h1 { margin: 0; font-size: 25pt; font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
+  .title { margin: 1.6mm 0 0; font-size: 11.5pt; color: #55555c; font-weight: 450; }
+  .contact { margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.6pt; color: #3a3a40; line-height: 1.6; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+  .summary { margin: 4.5mm 0 0; color: #34343a; font-size: 9.8pt; }
+
+  .cols { display: grid; grid-template-columns: 1fr 64mm; gap: 8mm; margin-top: 5mm; }
+  section { margin-bottom: 4.6mm; }
+  h2 {
+    margin: 0 0 2.4mm; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.8pt; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #8a8a92;
+  }
+  .item { margin-bottom: 3.4mm; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  h3 { margin: 0; font-size: 10.4pt; font-weight: 600; }
+  .when { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.9pt; color: #6a6a72; white-space: nowrap; }
+  .sub { margin: 0.4mm 0 0; color: #55555c; font-size: 9pt; }
+  ul.points { margin: 1.2mm 0 0; padding-left: 4.2mm; }
+  ul.points li { margin: 0.5mm 0; }
+  ul.points li::marker { color: #a5a5ad; }
+  .tags { margin: 1.4mm 0 0; font-size: 8.2pt; color: #6a6a72; }
+
+  aside section { margin-bottom: 4.2mm; }
+  .block { margin-bottom: 2mm; }
+  .block b { display: block; font-weight: 600; font-size: 9.4pt; }
+  .block span { color: #55555c; font-size: 8.8pt; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.1mm; }
+  .chips span { border: 1px solid #dedee2; background: #f4f4f5; border-radius: 99px; padding: 0.3mm 2mm; font-size: 8pt; }
+  .label { margin: 2.4mm 0 1.2mm; font-size: 8.4pt; font-weight: 600; color: #3a3a40; }
+  .label:first-of-type { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Kurt Timothy Valdez</h1>
+      <p class="title">Software Developer · BS Information Technology Student</p>
+    </div>
+    <ul class="contact">
+      <li>Cabanatuan City, Nueva Ecija</li>
+      <li>0938 826 8790</li>
+      <li>kurttimothyvaldez7@gmail.com</li>
+      <li class="mono">github.com/Barney227</li>
+      <li class="mono">portfolio-v1-0-topaz.vercel.app</li>
+    </ul>
+  </header>
+
+  <p class="summary">
+    Software developer and Dean’s Lister who builds web systems and desktop apps independently, from the database and
+    backend to the interface people use. Built RescueReady, a role-based operations system for the UNTV News &amp; Rescue
+    Team in Nueva Ecija, while serving the same team as a volunteer responder, cameraman and editor. Calm under pressure,
+    dependable on duty, and focused on building things people actually use.
+  </p>
+
+  <div class="cols">
+    <main>
+      <section>
+        <h2>Projects · all built solo</h2>
+
+        <div class="item">
+          <div class="row"><h3>RescueReady</h3><span class="when">2026</span></div>
+          <p class="sub">Role-based web system for the UNTV News &amp; Rescue Team (Nueva Ecija)</p>
+          <ul class="points">
+            <li>Calendar of activities, duty commitments and a ready-to-copy group chat reminder of who committed.</li>
+            <li>Supply, equipment, medicine and vehicle tracking with history logs, low-stock and needs-repair flags, and a team readiness dashboard.</li>
+            <li>Role-based Excel reports and account management for six roles, each seeing only what its job needs.</li>
+            <li>Server-side permission checks, CSRF protection, login throttling, password hashing, rotating remember-me tokens and an audit log.</li>
+          </ul>
+          <p class="tags">PHP 8.2 · MySQL / MariaDB · JavaScript · HTML · CSS · PhpSpreadsheet · Apache (XAMPP)</p>
+        </div>
+
+        <div class="item">
+          <div class="row"><h3>Student Grading System</h3><span class="when">2025</span></div>
+          <p class="sub">Desktop app for recording student grades</p>
+          <ul class="points">
+            <li>Prelim, midterm and finals inputs; add, clear and delete students; a ranked table with each student’s average and GPA.</li>
+          </ul>
+          <p class="tags">Java · Swing GUI</p>
+        </div>
+
+        <div class="item">
+          <div class="row"><h3>BMI Calculator</h3><span class="when">2025</span></div>
+          <p class="sub">Windows desktop app for BMI and health recommendations</p>
+          <ul class="points">
+            <li>Input validation, BMI category result, a color-coded guide, health tips per category and a feet-to-meters chart.</li>
+          </ul>
+          <p class="tags">Visual Basic .NET · Windows Forms · .NET 8</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="item">
+          <div class="row"><h3>Volunteer Responder, Cameraman &amp; Editor</h3><span class="when">Nov 2024 – Present</span></div>
+          <p class="sub">UNTV News &amp; Rescue · Nueva Ecija</p>
+          <ul class="points">
+            <li>Standby and roving duty at events.</li>
+            <li>Shoots and edits video coverage of the team’s duties.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="row"><h3>Freelance Software Developer</h3><span class="when">2025 – Present</span></div>
+          <p class="sub">Self-employed</p>
+          <ul class="points">
+            <li>Builds custom systems and websites for student clients, from planning to a finished, working output.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Education</h2>
+        <div class="block">
+          <b>BS Information Technology</b>
+          <span>Araullo University · 2025 – 2028 (expected)</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Awards</h2>
+        <div class="block"><b>Dean’s Lister</b><span>1st year · GWA 1.30</span></div>
+        <div class="block"><b>1st Place, Java Programming Competition</b><span>School programming event · 2023</span></div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <p class="label">Languages</p>
+        <div class="chips"><span>PHP</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>VB.NET</span><span>SQL</span><span>HTML</span><span>CSS</span></div>
+        <p class="label">Tools &amp; frameworks</p>
+        <div class="chips"><span>React</span><span>Tailwind CSS</span><span>Vite</span><span>MySQL</span><span>Git &amp; GitHub</span><span>Vercel</span><span>XAMPP</span></div>
+        <p class="label">AI</p>
+        <div class="chips"><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>Prompt engineering</span></div>
+        <p class="label">Media</p>
+        <div class="chips"><span>Video shooting</span><span>Video editing</span><span>Canva</span></div>
+      </section>
+
+      <section>
+        <h2>Training &amp; Certificates</h2>
+        <div class="block"><b>Advanced Basic Life Support (BLS) · Basic First Aid</b><span>Responder training</span></div>
+        <div class="block"><b>Introduction to SQL</b><span>Simplilearn SkillUp · 2026</span></div>
+        <div class="block"><b>JavaScript Essentials</b><span>Ethel Programming · 2026</span></div>
+        <div class="block"><b>Prompt Engineering: Working Smarter with AI Tools</b><span>DICT Region 3 · 2026</span></div>
+        <div class="block"><b>Graphic Design Using AI-Powered Canva</b><span>DICT · 2026</span></div>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

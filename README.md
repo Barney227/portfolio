@@ -50,7 +50,7 @@ Optional fields (links, dates, issuers, images...) can simply be removed from `s
 ### Replace before publishing
 
 - LinkedIn link (commented out) and `resume.file` → `src/content.ts`
-- `public/resume-sample.pdf` → your real résumé
+- Résumé: edit `resume/resume.html`, then rebuild `public/resume.pdf` (command at the top of the file)
 - Project screenshots live in `public/projects/` (set `image`, and optional `screenshots`, on the entry)
 - About photos live in `public/about/` (listed in `about.photos` in `src/content.ts`)
 - Certifications and project details → `src/content.ts`; certificate pictures go in `public/certificates/` (set `image` on the entry)

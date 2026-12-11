@@ -141,10 +141,10 @@ export const about: About = {
     { src: '/about/night-ride.jpg', alt: 'Kurt wearing a motorcycle helmet on a night ride' },
   ],
   paragraphs: [
-    'I’m Kurt, a software developer and 2nd-year IT student at Araullo University. I build web systems and desktop apps for people and teams who need something that simply works, and I build them on my own, from the database and backend to the screens people use every day.',
-    'Outside of code, I’m a volunteer responder with the UNTV News & Rescue Team. Being on duty taught me to stay calm under pressure, show up when I said I would, and care about the people on the other end. I bring the same habits to every project I take on.',
+    'I’m Kurt, a software developer and 2nd-year IT student (and Dean’s Lister) at Araullo University. I build web systems and desktop apps for people and teams who need something that simply works, and I build them on my own, from the database and backend to the screens people use every day.',
+    'Outside of code, I’m a volunteer responder with the UNTV News & Rescue Team, on standby and roving duty at events and behind the camera as the team’s cameraman and editor. Being on duty taught me to stay calm under pressure, show up when I said I would, and care about the people on the other end. I bring the same habits to every project I take on.',
     'It’s also where my biggest project came from. I saw how much of the team’s schedules, duty commitments and supplies lived in chat messages and scattered notes, so I designed and built RescueReady, a role-based system that keeps the team’s activities, people and equipment in one place.',
-    'I started taking programming seriously in senior high, where I won first place in a programming competition in 2023. Today I work freelance, and I use modern AI tools to move fast without cutting corners.',
+    'I started taking programming seriously in senior high, where I won first place in a Java programming competition in 2023. Today I work freelance, and I use modern AI tools to move fast without cutting corners.',
     'If you have an idea, a manual process that eats up your team’s time, or a website your business needs, I’d love to hear about it. I’ll listen first, ask the right questions, and build something you’ll actually use.',
   ],
 }
@@ -170,12 +170,12 @@ export const socials: SocialLink[] = [
 ]
 
 /**
- * Résumé / CV download. DEMO FILE: put your real PDF in /public and point `file` at it,
- * or set `resume` to undefined to hide the link.
+ * Résumé / CV download. The PDF is built from resume/resume.html (see the command at the
+ * top of that file). Set `resume` to undefined to hide the link.
  */
 export const resume: { label: string; file: string } | undefined = {
   label: 'résumé',
-  file: '/resume-sample.pdf',
+  file: '/resume.pdf',
 }
 
 export interface Highlight {
@@ -188,8 +188,8 @@ export interface Highlight {
 
 /** Strip of quick facts under the profile. Use real facts only. */
 export const highlights: Highlight[] = [
-  { id: 'school', title: 'Araullo University', label: 'IT student · 2nd year' },
-  { id: 'award', title: '1st Place', label: 'Programming competition · SHS' },
+  { id: 'school', title: 'Araullo University', label: 'BSIT · Dean’s Lister' },
+  { id: 'award', title: '1st Place', label: 'Java programming competition' },
   { id: 'freelance', title: 'Freelance', label: 'Software developer' },
   { id: 'untv', title: 'UNTV News & Rescue', label: 'Volunteer responder' },
 ]
@@ -329,7 +329,7 @@ export const pageIntros = {
 }
 
 // Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
-// Still to add when available: the Grading System year and source links.
+// Still to add when available: source links.
 export const projects: Project[] = [
   {
     id: 'rescueready',
@@ -376,6 +376,7 @@ export const projects: Project[] = [
     ],
     tech: ['Java', 'Swing GUI'],
     credit: 'Solo project',
+    year: '2025',
   },
   {
     id: 'bmi-calculator',
@@ -403,25 +404,31 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'araullo-university',
     period: '2025 – Present',
-    role: 'IT Student',
+    role: 'BS Information Technology',
     organization: 'Araullo University',
     logo: '/logos/araullo-university.jpg',
-    summary: 'Currently in my 2nd year of college, studying information technology.',
+    summary: 'In my 2nd year and set to graduate in 2028. Dean’s Lister in my first year with a GWA of 1.30.',
   },
   {
     id: 'freelance',
     period: '2025 – Present',
-    role: 'Freelance Web Developer',
+    role: 'Freelance Software Developer',
     organization: 'Self-employed',
     icon: 'briefcase',
-    summary: 'Built websites and other solutions for clients based on what they needed.',
+    summary: 'Building custom systems and websites for student clients, from planning to a finished, working output.',
   },
   {
     id: 'untv-volunteer',
-    role: 'Volunteer Responder',
+    period: 'Nov 2024 – Present',
+    role: 'Volunteer Responder, Cameraman & Editor',
     organization: 'UNTV News & Rescue',
     icon: 'lifebuoy',
-    summary: 'Volunteer responder with the UNTV News & Rescue Team in Nueva Ecija, joining the team’s duties, from standby medic support to community service.',
+    summary: 'Volunteer responder with the UNTV News & Rescue Team in Nueva Ecija, on standby and roving duty at events, and the team’s cameraman and video editor.',
+    details: [
+      'Standby and roving duty at events',
+      'Shoots and edits video coverage of the team’s duties',
+      'Trained in Advanced Basic Life Support (BLS) and Basic First Aid',
+    ],
   },
   {
     id: 'rescueready',
@@ -434,10 +441,10 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'shs-programming-competition',
     period: '2023',
-    role: '1st Place, Programming Competition',
-    organization: 'Senior High School',
+    role: '1st Place, Java Programming Competition',
+    organization: 'School programming event',
     icon: 'trophy',
-    summary: 'Won first place in a programming competition during senior high school.',
+    summary: 'Won first place in a school programming competition, solving problems in Java.',
   },
 ]
 
