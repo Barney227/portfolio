@@ -1,6 +1,7 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { portrait } from '../../portrait.config'
 import { profile } from '../../content'
+import PixelReveal, { pixelRevealPending } from './PixelReveal'
 
 const mask: CSSProperties = {
   WebkitMaskImage: `url(${portrait.mask})`,
@@ -13,11 +14,12 @@ const mask: CSSProperties = {
  * Round avatar: the cut-out photo on a soft circle that follows the theme
  * (light grey in light mode, dark grey in dark mode).
  *
- * Opening animation (see "Avatar entrance" in index.css): the circle pops in,
- * a thin ring draws around it, the photo rises up into the circle, then the
- * status badge slides in. On hover the photo lifts a little.
+ * Opening animation: the circle fades in and a thin ring draws around it (see
+ * "Avatar entrance" in index.css), then the photo builds up from big pixels that
+ * sharpen into the real image (PixelReveal). On hover the photo lifts a little.
  */
 export default function Portrait() {
+  const [shown, setShown] = useState(() => !pixelRevealPending())
   return (
     <div className={`portrait relative w-fit ${profile.status ? 'pb-5' : ''}`}>
       <svg className="avatar-ring pointer-events-none absolute -inset-[7px] bottom-[13px] h-[calc(100%-6px)] w-[calc(100%+14px)] text-rule" viewBox="0 0 100 100" aria-hidden="true">
@@ -31,9 +33,10 @@ export default function Portrait() {
           height={portrait.size}
           decoding="async"
           fetchPriority="high"
-          className="avatar-photo absolute inset-0 h-full w-full"
+          className={`avatar-photo absolute inset-0 h-full w-full ${shown ? '' : 'opacity-0'}`}
           style={mask}
         />
+        <PixelReveal src={portrait.src} mask={portrait.mask} onDone={() => setShown(true)} />
       </div>
       {profile.status && (
         <p className="avatar-badge absolute bottom-0 left-1/2 m-0 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-sm">

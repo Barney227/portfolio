@@ -38,6 +38,7 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Apply the saved theme (or the device setting) before first paint to avoid a flash.
       try {
@@ -46,9 +47,53 @@
         var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}
+      // Loading screen: the app removes #boot once it is ready (see src/boot.ts).
+      document.documentElement.classList.add('is-booting');
+      window.__bootStart = Date.now();
     </script>
+    <style>
+      /* ---- Loading screen (kurt.dev). Inline so it paints before the app's CSS and JS. ---- */
+      @font-face { font-family: 'Geist Pixel'; src: url('/fonts/GeistPixel-Square.woff2') format('woff2'); font-display: block; }
+      @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+      #boot {
+        --b-bg: #111111; --b-ink: #f4f4f4; --b-mut: #8f8f8f; --b-rule: #2c2c2c;
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: var(--b-bg); color: var(--b-ink);
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+      [data-theme='light'] #boot { --b-bg: #fafafa; --b-ink: #171717; --b-mut: #6b6b6b; --b-rule: #dedede; }
+      #boot .b-in { display: grid; justify-items: center; gap: 22px; transition: transform 0.45s cubic-bezier(.65, 0, .35, 1), filter 0.45s ease; }
+      #boot .b-word { margin: 0; font: 400 clamp(44px, 9vw, 76px)/1 'Geist Pixel', 'Geist Mono', monospace; letter-spacing: 0.02em; display: flex; align-items: center; }
+      #boot .b-word i { font-style: normal; display: inline-block; max-width: 0; overflow: hidden; animation: b-type 0s steps(1) forwards; animation-delay: calc(0.2s + var(--i) * 75ms); }
+      #boot .b-word .b-dim { color: var(--b-mut); }
+      #boot .b-cursor { width: 0.5em; height: 0.82em; margin-left: 0.08em; background: var(--b-ink); animation: b-blink 0.9s steps(1) infinite; }
+      #boot .b-bar { width: 176px; height: 6px; display: flex; gap: 2px; }
+      #boot .b-bar span { flex: 1; background: var(--b-rule); }
+      #boot .b-bar span::after { content: ''; display: block; height: 100%; background: var(--b-ink); opacity: 0; animation: b-seg 0.01s steps(1) forwards; animation-delay: calc(0.3s + var(--i) * 70ms); }
+      #boot .b-meta { margin: 0; font: 400 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--b-mut); }
+      #boot.b-out { opacity: 0; visibility: hidden; pointer-events: none; }
+      #boot.b-out .b-in { transform: translateY(-10px) scale(0.98); filter: blur(2px); }
+      @keyframes b-type { to { max-width: 1em; } }
+      @keyframes b-blink { 50% { opacity: 0; } }
+      @keyframes b-seg { to { opacity: 1; } }
+      /* While booting, the page's own entrance animations wait. */
+      html.is-booting #root * { animation-play-state: paused !important; }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .b-word i { animation: none; max-width: 1em; }
+        #boot .b-bar span::after { animation: none; opacity: 1; }
+        #boot .b-cursor { animation: none; }
+        #boot, #boot .b-in { transition-duration: 0.15s; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Loading">
+      <div class="b-in">
+        <p class="b-word" aria-hidden="true"><i style="--i:0">k</i><i style="--i:1">u</i><i style="--i:2">r</i><i style="--i:3">t</i><i class="b-dim" style="--i:4">.</i><i class="b-dim" style="--i:5">d</i><i class="b-dim" style="--i:6">e</i><i class="b-dim" style="--i:7">v</i><span class="b-cursor"></span></p>
+        <div class="b-bar" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span></div>
+        <p class="b-meta" aria-hidden="true">loading portfolio</p>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
