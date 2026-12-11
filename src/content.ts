@@ -389,21 +389,6 @@ export const projects: Project[] = [
     tech: ['Visual Basic .NET', 'Windows Forms', '.NET 8'],
     year: '2025',
   },
-  {
-    id: 'personal-website',
-    title: 'Personal Website',
-    summary: 'Present profile and project work.',
-    image: '/demo/project-website.svg',
-    description: [
-      'This portfolio: a responsive site with light and dark themes and separate pages for stack, projects, experience, certifications and collaboration.',
-      'It started as a plain HTML, CSS and JavaScript site and was rebuilt with React and TypeScript. Every change is pushed to GitHub and deployed automatically on Vercel.',
-    ],
-    highlights: ['Responsive layout', 'Light and dark themes', 'Separate page per section', 'Live GitHub contribution graph'],
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
-    year: '2026',
-    link: 'https://portfolio-v1-0-topaz.vercel.app',
-    repo: 'https://github.com/Barney227/portfolio',
-  },
 ]
 
 /** Ongoing first, then most recent. */

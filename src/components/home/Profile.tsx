@@ -50,7 +50,6 @@ export default function Profile() {
               >
                 {profile.name}
               </h1>
-              <p className="m-0 mt-1 text-[17px] text-muted md:text-[19px]">{profile.role}</p>
             </div>
             {resume && (
               <a
