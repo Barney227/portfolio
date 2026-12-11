@@ -431,6 +431,7 @@ export const experience: ExperienceEntry[] = [
     period: '2026',
     role: 'Software Developer',
     organization: 'RescueReady',
+    logo: '/logos/rescueready.svg',
     icon: 'code',
     summary: 'Designed and built RescueReady on my own for the UNTV News & Rescue Team (Nueva Ecija).',
   },
