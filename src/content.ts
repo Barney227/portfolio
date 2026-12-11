@@ -323,8 +323,32 @@ export const pageIntros = {
 }
 
 // Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
-// Still to add when available: years, a BMI Calculator screenshot (in /public/projects/) and source links.
+// Still to add when available: years, screenshots for BMI Calculator and RescueReady (in /public/projects/), and source links.
 export const projects: Project[] = [
+  {
+    id: 'rescueready',
+    title: 'RescueReady',
+    summary: 'Role-based system that keeps a rescue team’s duties, supplies and vehicle ready.',
+    image: '/projects/rescueready.svg',
+    description: [
+      'A role-based web system that helps the UNTV News & Rescue Team (Nueva Ecija) plan activities, track who commits to each duty, and keep supplies, equipment and the rescue vehicle ready.',
+      'The team used to track schedules, duty commitments and resources through chat messages and separate notes, so nobody had one place to see who would show up for an activity or whether the supplies and vehicle were ready. RescueReady brings it all into one system.',
+      'My role: I built RescueReady end to end as its full-stack developer.',
+      'Security was built in from the start: permissions are checked on the server for every page and action, with CSRF protection, login throttling, password hashing, hashed and rotating remember-me tokens, an audit log for account actions, and password confirmation for risky actions.',
+    ],
+    highlights: [
+      'Calendar of activities with call time and venue, each marked Accomplished or Not Accomplished',
+      'Duty commitments, plus a ready-to-copy group chat reminder listing only the members who committed',
+      'Supply, equipment, medicine and vehicle tracking with history logs and low-stock and needs-repair flags',
+      'Team readiness dashboard for supplies, equipment and the vehicle',
+      'Role-based Excel reports: monthly calendar, commitment report, monthly changes and personnel master list',
+      'Account management with bulk creation, temporary passwords, forced password change and 15-day “keep me signed in”',
+      'Six roles (Admin, Team Leader, Operation, Custodian, Personnel, Minder), each seeing only what its job needs',
+      'Mobile-friendly, with light and dark mode',
+    ],
+    tech: ['PHP 8.2', 'MySQL / MariaDB', 'JavaScript', 'HTML', 'CSS', 'PhpSpreadsheet', 'Apache (XAMPP)'],
+    year: '2026',
+  },
   {
     id: 'student-grading-system',
     title: 'Student Grading System',

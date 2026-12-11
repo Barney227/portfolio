@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" stroke="#8c8c8c" font-family="ui-monospace, monospace">
+  <!-- Illustration (not a screenshot): calendar of activities + team readiness bars -->
+  <rect x="40" y="40" width="560" height="320" rx="14" stroke-width="2"/>
+  <path d="M40 76h560" stroke-width="2"/>
+  <circle cx="64" cy="58" r="5"/><circle cx="82" cy="58" r="5"/><circle cx="100" cy="58" r="5"/>
+  <g stroke-width="1.5">
+    <rect x="70" y="100" width="290" height="220" rx="8"/>
+    <path d="M70 130h290M70 168h290M70 206h290M70 244h290M70 282h290M111 130v190M153 130v190M194 130v190M236 130v190M277 130v190M319 130v190"/>
+    <rect x="157" y="172" width="33" height="30" rx="4" fill="#8c8c8c" fill-opacity=".35"/>
+    <rect x="240" y="210" width="33" height="30" rx="4" fill="#8c8c8c" fill-opacity=".35"/>
+    <rect x="115" y="248" width="33" height="30" rx="4" fill="#8c8c8c" fill-opacity=".35"/>
+    <rect x="390" y="100" width="180" height="220" rx="8"/>
+    <rect x="410" y="150" width="140" height="12" rx="6"/><rect x="410" y="150" width="120" height="12" rx="6" fill="#8c8c8c" fill-opacity=".45"/>
+    <rect x="410" y="200" width="140" height="12" rx="6"/><rect x="410" y="200" width="84" height="12" rx="6" fill="#8c8c8c" fill-opacity=".45"/>
+    <rect x="410" y="250" width="140" height="12" rx="6"/><rect x="410" y="250" width="132" height="12" rx="6" fill="#8c8c8c" fill-opacity=".45"/>
+  </g>
+  <g fill="#8c8c8c" stroke="none" font-size="12">
+    <text x="215" y="120" text-anchor="middle">CALENDAR OF ACTIVITIES</text>
+    <text x="480" y="125" text-anchor="middle">TEAM READINESS</text>
+    <text x="410" y="143">Supplies</text><text x="410" y="193">Equipment</text><text x="410" y="243">Vehicle</text>
+  </g>
+</svg>

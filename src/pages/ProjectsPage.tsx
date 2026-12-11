@@ -16,7 +16,7 @@ export default function ProjectsPage() {
           >
             {p.image && (
               <div className="aspect-[16/9] border-b border-rule bg-canvas">
-                <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" className="h-full w-full object-cover" />
+                <img src={p.image} alt={`Preview of ${p.title}`} loading="lazy" className="h-full w-full object-cover" />
               </div>
             )}
             <article aria-labelledby={`${p.id}-h`} className="p-5 sm:p-6">
