@@ -198,7 +198,7 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .cert-dialog[open] { animation: cert-in 0.25s cubic-bezier(.22, 1, .36, 1); }
 @keyframes cert-in { from { opacity: 0; transform: scale(0.97); } }
 
-/* ---- Portrait: fade to black and white and back after the page reveal. ---- */
+/* ---- Portrait: a soft monochrome highlight passes from head to shoulders. ---- */
 .avatar {
   --window-light: rgb(255 248 234 / 0.17);
   --shade: rgb(8 10 18 / 0.24);
@@ -220,8 +220,21 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .avatar-photo { transform-origin: 50% 46%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait[data-enter] .avatar-photo {
-    animation: portrait-shade 2s ease-in-out .75s;
+  /* Both layers share the cut-out. Only the light and the mask move, keeping
+     the grayscale copy aligned with the original as the colour returns. */
+  .portrait[data-enter] .avatar-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(transparent 34%, rgb(255 255 255 / .26) 40%, transparent 48%) center / 100% 300% no-repeat,
+      var(--portrait-src) center / 100% 100% no-repeat;
+    filter: grayscale(1);
+    mask: linear-gradient(transparent 33.34%, black 40% 55%, transparent 66.66%) center / 100% 300% no-repeat;
+    opacity: 0;
+    animation: portrait-shade 2.25s cubic-bezier(.36, 0, .64, 1) .65s;
+    animation-play-state: inherit; /* Pause with the portrait while #boot is visible. */
   }
   .avatar-badge { animation: avatar-badge .55s cubic-bezier(.22, 1, .36, 1) 1.25s backwards; }
 }
@@ -233,8 +246,8 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
   .portrait:hover .avatar::before { translate: 12% 0; }
 }
 @keyframes portrait-shade {
-  0%, 100% { filter: grayscale(0); }
-  40%, 55% { filter: grayscale(1); }
+  from { opacity: 1; mask-position: center bottom; background-position: center bottom, center; }
+  to { opacity: 1; mask-position: center top; background-position: center top, center; }
 }
 @keyframes avatar-badge { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
 
