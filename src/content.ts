@@ -467,6 +467,15 @@ export const experience: ExperienceEntry[] = [
 // Most recent first. Pictures live in public/certificates/.
 export const certifications: Certification[] = [
   {
+    id: 'super-agent-with-claude',
+    title: 'Get 8x More Done: Build Your Super Agent with Claude',
+    kind: 'Certificate of Participation',
+    issuer: 'Simplilearn',
+    date: 'October 24, 2026',
+    description: 'Participated in a workshop on building an AI agent with Claude.',
+    image: '/certificates/simplilearn-super-agent-with-claude.jpg',
+  },
+  {
     id: 'untv-rescue-summit-2026',
     title: 'Rescue Summit 2026',
     kind: 'Certificate of Appreciation',

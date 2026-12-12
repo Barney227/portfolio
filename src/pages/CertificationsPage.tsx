@@ -36,7 +36,7 @@ export default function CertificationsPage() {
                     src={c.image}
                     alt=""
                     loading="lazy"
-                    className="block aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="block aspect-[auto_3/2] w-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </button>
               )}
