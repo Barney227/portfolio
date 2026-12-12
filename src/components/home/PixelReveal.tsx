@@ -1,140 +1,147 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { bootDone } from '../../boot'
 
-/**
- * Pixel fade-in for the portrait. Draws the cut-out photo on a canvas as big square
- * pixels that pop in one by one in random order, then the pixels get smaller step by
- * step until the photo is sharp, and the real <img> takes over.
- *
- * Runs once per page load, after the loading screen. Skipped with reduced motion.
- */
-const START = 14 // pixels across in the first, coarsest stage
-const STEPS = [20, 30, 44, 64, 96, 140] // finer stages after the dissolve
-const DISSOLVE_MS = 520
-const STEP_MS = 75
+const GRID = 72
+const ORBIT_MS = 860
+const COLOR_MS = 620
+let played = false
 
-let played = false // only on the first visit to Home in this page load
-
-/** True when the reveal is still going to play, so the real photo should start hidden. */
 export const pixelRevealPending = () =>
   !played && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const load = (src: string) =>
-  new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
+async function load(src: string) {
+  const img = new Image()
+  img.src = src
+  await img.decode()
+  return img
+}
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n))
+
+/** Sample the masked photo just once. One square per cell, sized by brightness
+ * like a halftone print. All coordinates below are in grid cells. */
+function prepare(photo: HTMLImageElement, cut: HTMLImageElement) {
+  const full = document.createElement('canvas')
+  full.width = full.height = photo.naturalWidth
+  const f = full.getContext('2d')!
+  f.drawImage(photo, 0, 0)
+  f.globalCompositeOperation = 'destination-in'
+  f.drawImage(cut, 0, 0, full.width, full.height)
+
+  const sample = document.createElement('canvas')
+  sample.width = sample.height = GRID
+  const g = sample.getContext('2d')!
+  g.imageSmoothingQuality = 'high'
+  g.drawImage(full, 0, 0, GRID, GRID)
+  const pixels = g.getImageData(0, 0, GRID, GRID).data
+  const dots = []
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3] < 100) continue
+    const x = (i / 4) % GRID + 0.5
+    const y = Math.floor(i / 4 / GRID) + 0.5
+    const luma = (pixels[i] * 0.3 + pixels[i + 1] * 0.6 + pixels[i + 2] * 0.1) / 255
+    const radius = Math.hypot(x - GRID / 2, y - GRID / 2)
+    dots.push({
+      x, y, radius,
+      angle: Math.atan2(y - GRID / 2, x - GRID / 2),
+      luma,
+      delay: 0.26 * radius / GRID + Math.random() * 0.2,
+      spin: 1.6 + Math.random() * 2,
+    })
+  }
+  return { full, dots }
+}
+
+function animate(canvas: HTMLCanvasElement, portrait: ReturnType<typeof prepare>, done: () => void) {
+  const { full, dots } = portrait
+  const ctx = canvas.getContext('2d')!
+  const scale = canvas.width / GRID
+  ctx.scale(scale, scale)
+  let theme: string | undefined
+  const start = performance.now() + 360
+  let raf = 0
+
+  function frame(now: number) {
+    const ms = now - start
+    if (ms >= ORBIT_MS + COLOR_MS) return done()
+    raf = requestAnimationFrame(frame)
+    if (ms < 0) return
+
+    if (theme !== document.documentElement.dataset.theme) {
+      theme = document.documentElement.dataset.theme
+      ctx.fillStyle = getComputedStyle(canvas).color
+    }
+    ctx.clearRect(0, 0, GRID, GRID)
+    // Pull the squares in from the rim. The centre settles before the shoulders.
+    const orbit = clamp(ms / ORBIT_MS)
+    const color = clamp((ms - ORBIT_MS) / COLOR_MS)
+    const front = (color * color * (3 - 2 * color) * 2.15 - 0.05) * GRID
+    for (const dot of dots) {
+      if (dot.x + dot.y < front) continue
+      const t = clamp((orbit - dot.delay) / 0.65)
+      if (!t) continue
+      const remaining = (1 - t) ** 3
+      const r = dot.radius + (GRID / 2 - dot.radius) * remaining
+      const a = dot.angle - dot.spin * remaining
+      const x = GRID / 2 + Math.cos(a) * r
+      const y = GRID / 2 + Math.sin(a) * r
+      const ink = theme === 'light' ? 1 - dot.luma : dot.luma
+      const size = (0.22 + 0.78 * ink) * Math.min(1, t * 4)
+      ctx.fillRect(x - size / 2, y - size / 2, size, size)
+    }
+
+    // A stair-stepped diagonal replaces the halftone with the original cut-out.
+    if (color > 0) {
+      ctx.save()
+      ctx.beginPath()
+      for (let row = 0; row < GRID; row++) {
+        const width = Math.floor(front - row)
+        if (width > 0) ctx.rect(0, row, width, 1)
+      }
+      ctx.clip()
+      ctx.drawImage(full, 0, 0, GRID, GRID)
+      ctx.restore()
+    }
+  }
+  raf = requestAnimationFrame(frame)
+  return () => cancelAnimationFrame(raf)
+}
 
 export default function PixelReveal({ src, mask, onDone }: { src: string; mask: string; onDone: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [state, setState] = useState<'run' | 'fade' | 'gone'>(() => (played ? 'gone' : 'run'))
-
   useEffect(() => {
-    if (state !== 'run') {
-      onDone()
-      return
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      played = true
-      setState('gone')
-      return
-    }
     let cancelled = false
-    let raf = 0
-    const timers: number[] = []
+    let stop: (() => void) | undefined
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finish = () => {
+      if (cancelled) return
+      played = true
+      onDone()
+    }
 
-    ;(async () => {
-      try {
-        const [photo, cut] = await Promise.all([load(src), load(mask)])
-        await bootDone
-        if (cancelled || !canvas.current) return
-        played = true
-
-        // full-size cut-out: the photo kept only where the mask is opaque
-        const size = Math.min(photo.naturalWidth, photo.naturalHeight)
-        const full = document.createElement('canvas')
-        full.width = full.height = size
-        const f = full.getContext('2d')!
-        f.drawImage(photo, 0, 0, size, size)
-        f.globalCompositeOperation = 'destination-in'
-        f.drawImage(cut, 0, 0, size, size)
-
-        // the cut-out shrunk to n×n: one canvas pixel per big on-screen pixel
-        const shrink = (n: number) => {
-          const c = document.createElement('canvas')
-          c.width = c.height = n
-          const g = c.getContext('2d')!
-          g.imageSmoothingQuality = 'high'
-          g.drawImage(full, 0, 0, n, n)
-          return c
-        }
-
-        const out = canvas.current
-        const ctx = out.getContext('2d')!
-        ctx.imageSmoothingEnabled = false
-
-        // 1) dissolve: coarse pixels appear in random order
-        out.width = out.height = START
-        const coarse = shrink(START)
-        const cells = Array.from({ length: START * START }, (_, i) => i).sort(() => Math.random() - 0.5)
-        const t0 = performance.now()
-        let shown = 0
-        await new Promise<void>((resolve) => {
-          const frame = (t: number) => {
-            if (cancelled) return resolve()
-            const want = Math.min(cells.length, Math.ceil(((t - t0) / DISSOLVE_MS) * cells.length))
-            for (; shown < want; shown++) {
-              const x = cells[shown] % START
-              const y = Math.floor(cells[shown] / START)
-              ctx.drawImage(coarse, x, y, 1, 1, x, y, 1, 1)
-            }
-            if (shown < cells.length) raf = requestAnimationFrame(frame)
-            else resolve()
-          }
-          raf = requestAnimationFrame(frame)
-        })
-
-        // 2) sharpen: smaller and smaller pixels
-        for (const n of STEPS) {
-          await new Promise((r) => timers.push(window.setTimeout(r, STEP_MS)))
-          if (cancelled) return
-          out.width = out.height = n
-          ctx.imageSmoothingEnabled = false
-          ctx.drawImage(shrink(n), 0, 0)
-        }
-        await new Promise((r) => timers.push(window.setTimeout(r, STEP_MS)))
-        if (cancelled) return
-
-        // 3) hand over to the real image
-        onDone()
-        setState('fade')
-        timers.push(window.setTimeout(() => !cancelled && setState('gone'), 260))
-      } catch {
-        if (!cancelled) {
-          played = true
-          setState('gone')
-        }
-      }
-    })()
-
+    async function start() {
+      const [photo, cut] = await Promise.all([load(src), load(mask), bootDone])
+      if (cancelled || !canvas.current) return
+      if (motion.matches) return finish()
+      played = true
+      stop = animate(canvas.current, prepare(photo, cut), finish)
+    }
+    motion.addEventListener('change', finish)
+    start().catch(finish)
     return () => {
       cancelled = true
-      cancelAnimationFrame(raf)
-      timers.forEach(clearTimeout)
+      stop?.()
+      motion.removeEventListener('change', finish)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [src, mask, onDone])
 
-  if (state === 'gone') return null
   return (
     <canvas
       ref={canvas}
       aria-hidden="true"
-      width={1}
-      height={1}
-      className={`pixel-reveal absolute inset-0 h-full w-full ${state === 'fade' ? 'opacity-0' : ''}`}
+      width={GRID * 10}
+      height={GRID * 10}
+      className="pointer-events-none absolute inset-0 h-full w-full text-ink"
     />
   )
 }

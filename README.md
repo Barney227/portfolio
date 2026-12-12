@@ -90,7 +90,8 @@ docs/                    planning documents: brief, design system, implementatio
 
 ## Notes
 
-- **Home background:** `src/assets/world-pixels.png` is a 288×120 repeating tile made from [Natural Earth land outlines](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). The `.world-map` rules in `src/index.css` control size, theme and speed. Each 128-second loop moves one map width. Reduced motion keeps the map still.
+- **Home background:** Two pixel cloud layers (`src/assets/clouds-far.png` and `clouds-near.png`) drift at different speeds. The `.clouds` rules in `src/index.css` control size, opacity and speed. Reduced motion keeps both layers still.
+- **Portrait entrance:** `PixelReveal.tsx` samples the masked portrait into dots that spiral into place before a diagonal sweep reveals the original photo. It plays once per load and skips directly to the photo with reduced motion.
 - **Theme:** a small round light/dark toggle (sun ↔ moon icon that spins on change); follows the device until clicked, with a 3px dither transition (`src/lib/dither.ts`).
 - **Small touches:** a spark burst on every mouse click, a faint film-grain layer, zero-padded item counts in the sidebar, your location and live local time at the bottom of the sidebar (`profile.location` / `profile.timeZone` in `src/content.ts`), and a copy-email button with a toast on the Collab page. Animations are off with reduced motion.
 - **AI tools row:** under "More about me" on the home page: Claude, Claude Code and Gemini as small buttons with a squish-and-ring click animation (they don't navigate anywhere). Logos from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT) in `src/assets/ai/`; edit the list in `src/components/home/AiTools.tsx`.

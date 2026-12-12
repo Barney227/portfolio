@@ -198,23 +198,32 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .cert-dialog[open] { animation: cert-in 0.25s cubic-bezier(.22, 1, .36, 1); }
 @keyframes cert-in { from { opacity: 0; transform: scale(0.97); } }
 
-/* ---- Avatar entrance ----
-   1. circle fades in   2. thin ring draws around it   3. the photo builds up from big
-   pixels (PixelReveal.tsx)   4. status badge slides up. Hover: the photo lifts a little. */
+/* ---- Avatar entrance: two arcs follow the orbiting pixels, then fade out. ---- */
 .portrait .avatar { animation: avatar-pop 0.6s cubic-bezier(.22, 1, .36, 1) backwards; }
-.avatar-ring circle {
-  stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: center;
-  animation: avatar-ring 1.1s cubic-bezier(.65, 0, .35, 1) 0.2s backwards;
+.avatar-ring {
+  position: absolute;
+  inset: -7px -7px auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(transparent 0 80deg, var(--muted) 175deg 180deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), black calc(100% - 1px));
+  pointer-events: none;
+  animation: avatar-ring 1.45s cubic-bezier(.3, .65, .35, 1) 0.35s both;
 }
 .avatar-photo {
   transform-origin: 50% 100%;
-  transition: transform 0.5s cubic-bezier(.22, 1, .36, 1), opacity 0.25s ease;
+  transition: transform 0.5s cubic-bezier(.22, 1, .36, 1);
 }
-.pixel-reveal { image-rendering: pixelated; pointer-events: none; transition: opacity 0.25s ease; }
-.portrait:hover .avatar-photo { transform: translateY(-2.5%) scale(1.035); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover .avatar-photo:only-child { transform: translateY(-2.5%) scale(1.035); }
+}
 .avatar-badge { animation: avatar-badge 0.55s cubic-bezier(.22, 1, .36, 1) 0.85s backwards; }
 @keyframes avatar-pop { from { opacity: 0; transform: scale(0.96); } }
-@keyframes avatar-ring { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } }
+@keyframes avatar-ring {
+  0% { opacity: 0; transform: rotate(-270deg) scale(1.06); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: rotate(135deg); }
+}
 @keyframes avatar-badge { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
 
 /* ---- Theme toggle: icon spins in on every switch ---- */
@@ -250,45 +259,39 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .toast { translate: -50% 0; animation: toast-in 0.32s cubic-bezier(.22, 1, .36, 1); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
 
-/* Home backdrop. The 288 × 120 tile uses Natural Earth land outlines, dithered offline.
-   Move one full tile to the left so the first and last frames line up. */
-.world-map {
-  --map-size: min(100svh, 126vw, 1152px);
-  --map-width: var(--map-size);
-  --map-center: 0px;
+/* Home backdrop: two 384 x 96 pixel strips. Each moves by one full tile. */
+.clouds {
+  --cloud-size: min(152svh, 210vw, 1536px);
+  --tile: var(--cloud-size);
   position: fixed;
   inset: auto 0 0;
-  height: calc(var(--map-width) * 5 / 12);
+  height: calc(var(--tile) / 4);
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  mask-image: linear-gradient(transparent, black 22%);
+  mask-image: linear-gradient(transparent, black 40%);
+  opacity: 0.7;
 }
-/* Use whole pixels for the repeating background and its travel distance. */
 @supports (width: round(nearest, 1px, 1px)) {
-  .world-map { --map-width: round(nearest, var(--map-size), 24px); }
+  .clouds { --tile: round(nearest, var(--cloud-size), 4px); }
 }
-@media (min-width: 1024px) {
-  .world-map { --map-center: 116px; } /* Half the sidebar width */
-}
-.world-map::before {
+.clouds::before, .clouds::after {
   content: '';
   position: absolute;
-  inset: 0 calc(-1 * var(--map-width)) 0 0;
-  background: url('./assets/world-pixels.png') repeat-x;
-  background-size: var(--map-width) 100%;
-  background-position: calc(50% - var(--map-width) / 2 + var(--map-center)) bottom;
+  inset: 0 calc(-1 * var(--tile)) 0 0;
+  background-repeat: repeat-x;
+  background-size: var(--tile) 100%;
   image-rendering: pixelated;
 }
-[data-theme='light'] .world-map::before {
-  background-color: #0c0c0c;
-  filter: invert(1);
-}
+.clouds::before { background-image: url('./assets/clouds-far.png'); }
+.clouds::after { background-image: url('./assets/clouds-near.png'); }
+[data-theme='light'] .clouds { background: #101010; filter: invert(1); }
 @media (prefers-reduced-motion: no-preference) {
-  .world-map::before { animation: map-drift 128s linear infinite; }
+  .clouds::before { animation: cloud-drift 240s linear infinite; }
+  .clouds::after { animation: cloud-drift 138s linear infinite; }
 }
-@keyframes map-drift {
-  to { transform: translate3d(calc(-1 * var(--map-width)), 0, 0); }
+@keyframes cloud-drift {
+  to { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
 }
 
 /* ---- Film grain: a very faint noise layer over the whole page ---- */

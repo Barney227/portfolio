@@ -44,7 +44,7 @@ export default function App() {
 
   return (
     <div className="isolate lg:flex lg:items-start">
-      {route === '' && <div className="world-map" aria-hidden="true" />}
+      {route === '' && <div className="clouds" aria-hidden="true" />}
       <ClickBurst />
       <Header pref={pref} onThemeChange={setPref} route={route} />
       <main className="page-rise min-w-0 lg:flex-1">
