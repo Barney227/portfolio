@@ -91,7 +91,7 @@ docs/                    planning documents: brief, design system, implementatio
 ## Notes
 
 - **Home background:** Two pixel cloud layers (`src/assets/clouds-far.png` and `clouds-near.png`) drift at different speeds. The `.clouds` rules in `src/index.css` control size, opacity and speed. Reduced motion keeps both layers still.
-- **Portrait entrance:** `Portrait.tsx` and the portrait keyframes in `src/index.css` open the crop and bring the photo into focus and full colour once per load. Reduced motion shows the finished photo immediately.
+- **Portrait entrance:** `Portrait.tsx` and `portrait-shade` in `src/index.css` fade the photo to black and white and back to full colour once per load. Reduced motion keeps the photo in colour.
 - **Coding cloud:** Click the pixel cloud beside the AI tools to toggle the laptop animation. The SVG lives in `src/components/home/CodingCloud.tsx`. The two poses also work with reduced motion.
 - **Theme:** a small round light/dark toggle (sun ↔ moon icon that spins on change); follows the device until clicked, with a 3px dither transition (`src/lib/dither.ts`).
 - **Small touches:** a spark burst on every mouse click, a faint film-grain layer, zero-padded item counts in the sidebar, your location and live local time at the bottom of the sidebar (`profile.location` / `profile.timeZone` in `src/content.ts`), and a copy-email button with a toast on the Collab page. Animations are off with reduced motion.

@@ -198,7 +198,7 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .cert-dialog[open] { animation: cert-in 0.25s cubic-bezier(.22, 1, .36, 1); }
 @keyframes cert-in { from { opacity: 0; transform: scale(0.97); } }
 
-/* ---- Portrait: a narrow crop opens while the photo pulls into focus. ---- */
+/* ---- Portrait: fade to black and white and back after the page reveal. ---- */
 .avatar {
   --window-light: rgb(255 248 234 / 0.17);
   --shade: rgb(8 10 18 / 0.24);
@@ -220,14 +220,8 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .avatar-photo { transform-origin: 50% 46%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait[data-enter] .avatar {
-    animation: portrait-open 1.24s cubic-bezier(.38, 0, .14, 1) .36s backwards;
-  }
   .portrait[data-enter] .avatar-photo {
-    animation: portrait-focus 1.52s cubic-bezier(.33, 0, .16, 1) .36s backwards;
-  }
-  .portrait[data-enter] .avatar::before {
-    animation: portrait-light 1.65s cubic-bezier(.36, 0, .16, 1) .36s backwards;
+    animation: portrait-shade 2s ease-in-out .75s;
   }
   .avatar-badge { animation: avatar-badge .55s cubic-bezier(.22, 1, .36, 1) 1.25s backwards; }
 }
@@ -238,20 +232,9 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
   .portrait:hover .avatar-photo { scale: 1.035; }
   .portrait:hover .avatar::before { translate: 12% 0; }
 }
-@keyframes portrait-open {
-  0% { clip-path: inset(19% 40% round 999px); opacity: 0; }
-  40% { opacity: 1; }
-  100% { clip-path: inset(0 round 999px); }
-}
-@keyframes portrait-focus {
-  0% { transform: scale(1.28); filter: grayscale(1) blur(7px); }
-  45% { filter: grayscale(.85) blur(0); }
-  100% { transform: scale(1); filter: grayscale(0) blur(0); }
-}
-@keyframes portrait-light {
-  0% { transform: translateX(-42%); opacity: 0; }
-  52% { opacity: 1; }
-  100% { transform: translateX(0); opacity: .6; }
+@keyframes portrait-shade {
+  0%, 100% { filter: grayscale(0); }
+  40%, 55% { filter: grayscale(1); }
 }
 @keyframes avatar-badge { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
 

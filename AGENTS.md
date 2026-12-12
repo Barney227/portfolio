@@ -86,7 +86,7 @@ npm run preview
 | Loading screen "kurt.dev" | `index.html` (`#boot` markup and inline CSS), `src/boot.ts` | Stays up while fonts load (at least 1.25s, at most 4s). Exports `bootDone`; page animations are paused while `html.is-booting` is set |
 | Dither page reveal | `src/lib/dither.ts` (`ditherReveal`) | 3px dots clear from the top down over 1s, eased |
 | Dither theme switch | `src/hooks/useTheme.ts`, `src/lib/dither.ts` (`ditherMaskFrames`, `warmDitherFrames`) | View Transition with mask-image keyframes. Frames are pre-built in idle time and cached per viewport size |
-| Portrait entrance | `src/components/home/Portrait.tsx`, CSS "Portrait" | The crop opens and the photo comes into focus and full colour once per page load |
+| Portrait entrance | `src/components/home/Portrait.tsx`, CSS "Portrait" | The photo fades to black and white and back to full colour once per page load |
 | Coding cloud | `src/components/home/CodingCloud.tsx`, CSS "Coding cloud" | Click or press Enter or Space to toggle typing beside the AI tools |
 | Home clouds | `src/assets/clouds-far.png`, `src/assets/clouds-near.png`, `.clouds` in `src/index.css` | Two subtle pixel layers drift along the bottom. Static with reduced motion |
 | Guided tour ("Kurt" cursor) | `src/components/fx/GuideTour.tsx`, CSS "Guided tour" | Desktop only (fine pointer, motion allowed). Once per session (`sessionStorage` `tour-seen`); a replay pill can be dismissed (`localStorage` `tour-prompt`). Steps are in `STEPS` |
