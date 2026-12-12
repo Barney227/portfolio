@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { ChevronDown, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { certifications, experience, navLinks, profile, projects } from '../../content'
 import LocalTime from '../fx/LocalTime'
 import Poke from '../fx/Poke'
@@ -91,6 +91,60 @@ function NavLinks({ route, axis }: { route: Route; axis: Axis }) {
   )
 }
 
+const primary: Route[] = ['', 'projects', 'collab']
+
+function MobileNav({ route }: { route: Route }) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const item = (active: boolean) =>
+    `flex min-h-10 items-center justify-center gap-1 rounded-full transition-colors ${active ? 'bg-chip font-medium text-ink' : 'text-muted hover:text-ink'}`
+
+  useEffect(() => {
+    if (!open) return
+    const dismiss = (e: Event) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [open])
+
+  return (
+    <div ref={root} className="relative grid grid-cols-[1fr_1.2fr_1fr_1fr] text-[clamp(12px,3.6vw,15px)] md:hidden"
+      onKeyDown={(e) => {
+        if (open && e.key === 'Escape') {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}>
+      {navLinks.filter(l => primary.includes(l.path)).map(l => (
+        <a key={l.path} href={href(l.path)} onClick={() => setOpen(false)}
+          className={item(route === l.path)} aria-current={route === l.path ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <button type="button" ref={toggle} className={item(open || !primary.includes(route))}
+        aria-expanded={open} aria-controls="more-links" onClick={() => setOpen(!open)}>
+        More <ChevronDown size={13} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+      </button>
+      {open && (
+        <div id="more-links" className="glass more-panel absolute right-0 top-full mt-3 w-52 rounded-2xl p-2 text-[15px]">
+          {navLinks.filter(l => !primary.includes(l.path)).map(l => (
+            <a key={l.path} href={href(l.path)} onClick={() => setOpen(false)}
+              className={`${item(route === l.path)} !justify-between px-4 py-2.5`}
+              aria-current={route === l.path ? 'page' : undefined}>
+              {l.label}
+              {counts[l.path] && <span className="meta" aria-hidden="true">{String(counts[l.path]).padStart(2, '0')}</span>}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 const NAV_HIDDEN_KEY = 'nav-hidden'
 
 /**
@@ -126,7 +180,8 @@ export default function Header({ pref, onThemeChange, route }: Props) {
       <header ref={ref} data-scrolled={scrolled || undefined} className="site-header sticky top-0 z-20 lg:hidden">
         <div className="flex items-center gap-2 px-[var(--gutter)] py-3">
           <nav aria-label="Primary" className="glass min-w-0 flex-1 rounded-full p-1 md:flex-none md:mx-auto">
-            <NavLinks route={route} axis="x" />
+            <MobileNav key={route} route={route} />
+            <div className="hidden md:block"><NavLinks route={route} axis="x" /></div>
           </nav>
           <ThemeSwitch pref={pref} onChange={onThemeChange} />
         </div>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { collab, services } from '../content'
+import { collab, processSteps, services } from '../content'
 import { PageHeader, SocialLinks } from '../components/ui'
 import CopyEmail from '../components/fx/CopyEmail'
 import Poke from '../components/fx/Poke'
@@ -186,6 +186,20 @@ export default function CollabPage({ entryId }: { entryId?: string }) {
             </a>
           )}
           <SocialLinks className="mt-5" />
+          <section className="mt-10 border-t border-rule pt-6">
+            <h2 className="meta lowercase">How I work</h2>
+            <ol className="mt-5 space-y-5">
+              {processSteps.map(([step, detail], i) => (
+                <li key={step} className="flex gap-3">
+                  <span className="meta pt-0.5" aria-hidden="true">0{i + 1}</span>
+                  <div className="text-base">
+                    <h3 className="font-medium">{step}</h3>
+                    <p className="mt-1 text-muted">{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
           <Poke className="mt-8 max-w-[260px] border-t border-rule pt-5 lg:hidden" />
         </aside>
       </div>

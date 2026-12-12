@@ -91,7 +91,7 @@ export default function GithubActivity({ index }: { index: number }) {
   })
 
   return (
-    <section aria-labelledby="github-h" className="wrap section pb-20">
+    <section aria-labelledby="github-h" className="wrap section">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-rule pb-3">
         <h2 id="github-h" className="!m-0 font-mono !text-sm !font-normal lowercase tracking-wide text-muted">
           <span aria-hidden="true">{String(index).padStart(2, '0')} — </span>

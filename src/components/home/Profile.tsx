@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ArrowRight, FileText } from 'lucide-react'
-import { about, profile, resume, type IntroPart } from '../../content'
+import { about, home, profile, resume, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import { href } from '../../router'
 import Portrait from './Portrait'
@@ -33,10 +33,7 @@ function Part({ part }: { part: IntroPart }) {
 /** Stagger step for the entrance animation (see .rise in index.css). */
 const rise = (step: number) => ({ '--rise': step }) as CSSProperties
 
-/**
- * Hero: round avatar, name + role + résumé button, and a short intro that fades
- * out at the bottom, then a "More about me" link to the About page.
- */
+/** Hero, résumé and direct paths to work and inquiries. */
 export default function Profile() {
   return (
     <section id="profile" aria-labelledby="profile-name" className="wrap pt-10 md:pt-20">
@@ -47,7 +44,8 @@ export default function Profile() {
             <div className="min-w-0">
               <h1
                 id="profile-name"
-                className="m-0 text-[28px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[32px]"
+                tabIndex={-1}
+                className="m-0 text-[clamp(23px,7vw,28px)] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[32px]"
               >
                 {profile.name}
               </h1>
@@ -67,7 +65,7 @@ export default function Profile() {
           </div>
 
           <div
-            className="intro-fade rise mt-6 max-w-[34rem] text-[17px] leading-[1.9] text-muted md:text-[19px]"
+            className="rise mt-6 max-w-[34rem] text-[17px] leading-[1.9] text-muted md:text-[19px]"
             style={rise(2)}
           >
             {profile.intro.map((para, i) => (
@@ -79,18 +77,14 @@ export default function Profile() {
             ))}
           </div>
 
-          <div className="rise" style={rise(3)}>
+          <div className="rise mt-5 flex flex-wrap items-center gap-x-5 gap-y-2" style={rise(3)}>
+            <a href={href('projects')} className="action-pill">{home.projects} <ArrowRight size={16} aria-hidden="true" /></a>
+            <a href={href('collab')} className="action-link">{home.contact} ↗</a>
             <a
               href={href('about')}
-              className="group -ml-1 mt-3 inline-flex items-center gap-2.5 rounded-md px-1 py-1 text-[16px] text-muted transition-colors duration-150 hover:text-ink"
+              className="hidden rounded-md py-2 text-[14px] text-muted transition-colors duration-150 hover:text-ink min-[430px]:inline-flex"
             >
               {about.linkLabel}
-              <ArrowRight
-                size={17}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-              />
             </a>
           </div>
 

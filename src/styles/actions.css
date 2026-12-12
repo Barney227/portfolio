@@ -1,0 +1,35 @@
+/* Shared actions keep the projects, profile and footer visually related. */
+.action-pill, .action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.action-pill {
+  padding: 0 19px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--canvas);
+  transition: opacity 180ms;
+}
+.action-pill:hover { opacity: .85; }
+.action-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .action-pill svg { transition: transform 240ms ease; }
+  .action-pill:hover svg { transform: translateX(3px); }
+  .more-panel { animation: more-in .2s ease-out; }
+  @keyframes more-in {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+}
+.glass.more-panel {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  max-height: calc(100dvh - var(--header-h) - 16px);
+  overflow-y: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise, .page-rise > * { animation-delay: 0s !important; }
+}

@@ -18,7 +18,7 @@ export default function Services({ index }: { index: number }) {
             >
               <div className="mb-4 flex items-center justify-between">
                 <Icon name={icon} size={24} />
-                <ArrowUpRight size={18} aria-hidden="true" className="text-muted group-hover:text-ink" />
+                <ArrowUpRight size={18} aria-hidden="true" className="text-muted transition-transform group-hover:text-ink motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </div>
               <h3 className="text-xl font-medium leading-snug md:max-xl:text-lg">{title}</h3>
               <p className="mt-2 text-base text-muted">{summary}</p>

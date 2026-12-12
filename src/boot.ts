@@ -25,15 +25,21 @@ export const bootDone: Promise<void> = new Promise((resolve) => {
     return
   }
   const started = window.__bootStart ?? Date.now()
-  const min = reduced() ? 350 : MIN_MS
+  let returning = false
+  try {
+    returning = localStorage.getItem('portfolio-visited') === '1'
+    localStorage.setItem('portfolio-visited', '1')
+  } catch { /* Storage is optional. */ }
+  const min = returning || reduced() ? 0 : MIN_MS
   let done = false
   const finish = () => {
     if (done) return
     done = true
-    if (reduced()) {
+    if (reduced() || returning) {
       el.classList.add('b-out')
       document.documentElement.classList.remove('is-booting')
       resolve()
+      if (returning && !reduced()) warmDitherFrames()
       window.setTimeout(() => el.remove(), 600)
       return
     }

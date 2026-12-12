@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './styles/actions.css';
 
 @font-face { font-family: 'Geist'; src: url('/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -53,8 +54,8 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ---- Theme switch animation ----
-   Circular reveal: the browser's default cross-fade is turned off and the new
-   theme is clipped open from the toggle (see src/hooks/useTheme.ts). */
+   Dither reveal: the browser's default cross-fade is turned off and the new
+   theme is revealed with a dither mask (see src/hooks/useTheme.ts). */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Freeze ordinary transitions while the reveal runs so the new theme appears fully formed. */
@@ -146,15 +147,6 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
   transform: none;
   pointer-events: auto;
   transition-delay: 0.35s;
-}
-
-/* ---- Hero intro: shows ~4 lines that fade out (full story is on the About page) ---- */
-.intro-fade {
-  --fade: 3.4em;
-  max-height: 7.6em;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
 }
 
 /* ---- Stack page: each group's list scrolls in a short box, fading at the bottom ---- */
@@ -481,4 +473,5 @@ body::after {
 .guide-prompt button:hover { color: var(--text); background: var(--chip); }
 .gp-replay { padding: 6px 12px; }
 .gp-close { padding: 7px; }
+.guide-prompt .gp-close[hidden] { display: none; }
 @keyframes gp-in { from { opacity: 0; transform: translateY(8px); } }

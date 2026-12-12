@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { RotateCcw, X } from 'lucide-react'
-import { bootDone } from '../../boot'
+import { href, type Route } from '../../routes'
 
 /**
  * Guided tour on the home page: a "Kurt" cursor, like a teammate's cursor in a shared
@@ -8,8 +8,7 @@ import { bootDone } from '../../boot'
  * note beside each one, then leaves. Purely decorative (aria-hidden, no pointer events);
  * the page stays fully usable while it runs.
  *
- * Desktop only (wide screen, mouse, motion allowed). Plays once per browser session;
- * afterwards a small "take the tour again" pill can replay it.
+ * Desktop only (wide screen, mouse, motion allowed). Starts on request.
  */
 
 type At = 'above' | 'below' | 'right'
@@ -23,7 +22,7 @@ type Step = {
 }
 
 const all = (sel: string) => () => Array.from(document.querySelectorAll(sel))
-const nav = (route: string) => all(`aside.sidebar a[href="#/${route}"]`)
+const nav = (route: Route) => all(`aside.sidebar a[href="${href(route)}"]`)
 
 const STEPS: Step[] = [
   { find: all('#profile-name'), at: 'above', text: 'Hi! I’m Kurt, welcome to my portfolio! 👋' },
@@ -264,24 +263,22 @@ export default function GuideTour() {
     })
   }
 
-  // First visit this session: start once the loading screen and the photo reveal are done.
+  function skip() {
+    stop.current?.()
+    stop.current = null
+    setRunning(false)
+    setPrompt(true)
+  }
+
   useEffect(() => {
-    if (!desktop) return
-    if (store(sessionStorage, SEEN)) {
+    if (!running) {
       setPrompt(store(localStorage, PROMPT) !== 'off')
       return
     }
-    let t = 0
-    let live = true
-    bootDone.then(() => {
-      if (live) t = window.setTimeout(start, 1800)
-    })
-    return () => {
-      live = false
-      clearTimeout(t)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [desktop])
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') skip() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [desktop, running])
 
   // Leaving Home (or the screen getting small) ends the tour.
   useEffect(
@@ -311,14 +308,15 @@ export default function GuideTour() {
           <span className="gt-text" />
         </div>
       </div>
-      {prompt && !running && (
+      {(running || prompt) && (
         <div className="guide-prompt glass">
-          <button type="button" onClick={start} className="gp-replay">
-            <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
-            Take the tour again
+          <button type="button" onClick={running ? skip : start} className="gp-replay">
+            {running ? <X size={14} aria-hidden="true" /> : <RotateCcw size={14} aria-hidden="true" />}
+            {running ? 'Skip tour' : store(sessionStorage, SEEN) ? 'Take the tour again' : 'Take the tour'}
           </button>
           <button
             type="button"
+            hidden={running}
             aria-label="Dismiss"
             className="gp-close"
             onClick={() => {

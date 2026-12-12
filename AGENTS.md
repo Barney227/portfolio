@@ -69,10 +69,10 @@ npm run preview
 - `src/content.ts` is the **single source of truth for all text**: profile, about, highlights, techStack,
   projects, experience, certifications, collab settings, nav and page intros. Most content requests are
   edits here plus files in `public/`.
-- `src/router.ts` is a hash router. The routes are `''`, `about`, `tech-stack`, `projects`, `experience`,
-  `certifications` and `collab`; `#/projects/<id>` deep-links to one entry.
+- `src/router.ts` handles browser history and legacy hash links. `src/routes.ts` defines URLs and metadata. The routes are `''`, `about`, `tech-stack`, `projects`, `experience`,
+  `certifications` and `collab`; `/projects/<id>/` opens a dedicated case study.
 - `src/pages/*` holds one component per page. `src/components/home/*` holds the home sections.
-- `src/components/layout/Header.tsx` is the top pill nav on mobile and tablet, and a sidebar on desktop
+- `src/components/layout/Header.tsx` is the top pill nav with a More dropdown on phones, a full row on tablets, and a sidebar on desktop
   (≥1024px) with Poke, local time and the theme switch.
 - `src/index.css` holds the design tokens (CSS variables for dark and light) and all animation CSS, grouped
   in commented sections.
@@ -83,17 +83,17 @@ npm run preview
 
 | Feature | Files | Notes |
 |---|---|---|
-| Loading screen "kurt.dev" | `index.html` (`#boot` markup and inline CSS), `src/boot.ts` | Stays up while fonts load (at least 1.25s, at most 4s). Exports `bootDone`; page animations are paused while `html.is-booting` is set |
+| Loading screen "kurt.dev" | `index.html` (`#boot` markup and inline CSS), `src/boot.ts` | Stays up while fonts load (first visit minimum 1.25s, no minimum on repeat visits or reduced motion, at most 4s). Exports `bootDone`; page animations are paused while `html.is-booting` is set |
 | Dither page reveal | `src/lib/dither.ts` (`ditherReveal`) | 3px dots clear from the top down over 1s, eased |
 | Dither theme switch | `src/hooks/useTheme.ts`, `src/lib/dither.ts` (`ditherMaskFrames`, `warmDitherFrames`) | View Transition with mask-image keyframes. Frames are pre-built in idle time and cached per viewport size |
 | Portrait entrance | `src/components/home/Portrait.tsx`, CSS "Portrait" | A monochrome highlight sweeps down the portrait once per page load, restoring colour as it passes |
 | Coding cloud | `src/components/home/CodingCloud.tsx`, CSS "Coding cloud" | Click or press Enter or Space to toggle typing beside the AI tools |
 | Home clouds | `src/assets/clouds-far.png`, `src/assets/clouds-near.png`, `.clouds` in `src/index.css` | Two subtle pixel layers drift along the bottom. Static with reduced motion |
-| Guided tour ("Kurt" cursor) | `src/components/fx/GuideTour.tsx`, CSS "Guided tour" | Desktop only (fine pointer, motion allowed). Once per session (`sessionStorage` `tour-seen`); a replay pill can be dismissed (`localStorage` `tour-prompt`). Steps are in `STEPS` |
+| Guided tour ("Kurt" cursor) | `src/components/fx/GuideTour.tsx`, CSS "Guided tour" | Desktop only (fine pointer, motion allowed). Opt-in with Skip and Escape. The replay pill can be dismissed (`localStorage` `tour-prompt`). Steps are in `STEPS` |
 | Poke counter | `src/components/fx/Poke.tsx` | Abacus API (`abacus.jasoncameron.dev`), namespace `kv-portfolio-7f3a`, key `pokes-YYYY-MM`. Uses `/info` to read (no 404) and `/hit` to add |
 | Collab form | `src/pages/CollabPage.tsx`, `collab` in `content.ts` | FormSubmit to his Gmail (already activated). Web3Forms is used instead if `web3formsKey` is set |
 | Projects gallery | `src/pages/ProjectsPage.tsx` | `screenshots[]` adds thumbnails and a `<dialog>` viewer. Images use `src/lib/images.ts` (`-800.jpg` for small sizes) |
-| Services | `src/components/home/Services.tsx`, `services` in `content.ts` | Each service links to `#/collab/<id>` with the matching inquiry selected |
+| Services | `src/components/home/Services.tsx`, `services` in `content.ts` | Each service links to `/collab/<id>/` with the matching inquiry selected |
 | Experience logos and links | `src/components/experience/OrgLogo.tsx`, `Timeline.tsx` | Entry fields: `logo`, `orgMark` (a wordmark after the name) and `orgUrl` (makes name, wordmark and logo link out) |
 | Certificates | `src/pages/CertificationsPage.tsx` | Click to open full size. Order in `content.ts` = display order; the home page shows the first 3 |
 
@@ -128,7 +128,7 @@ npm run preview
 - `vercel.json` 308-redirects every path on `portfolio-v1-0-topaz.vercel.app` to the same path on
   `www.kurttimothy.com`. It needs two rules (`/` and `/:path+`), because `/:path*` does not match the root.
 - `index.html` canonical, `og:url`, `og:image` and the JSON-LD all use `https://www.kurttimothy.com/`.
-  `public/robots.txt` and `public/sitemap.xml` exist.
+  `public/robots.txt` is static. `vite.config.ts` generates `dist/sitemap.xml` and route-specific HTML.
 - **Google Search Console**: Domain property `kurttimothy.com` is verified and the sitemap has been
   submitted. Bing Webmaster Tools has not been set up yet (it can import from Search Console).
 

@@ -31,8 +31,13 @@ export interface Project {
   title: string
   /** One short line, shown on the home page. */
   summary: string
-  /** Full description paragraphs, shown on the Projects page. */
-  description?: string[]
+  /** A short case study based on the actual workflow. */
+  problem: string
+  solution: string
+  decision: string
+  outcome: string
+  service: string
+  featured?: boolean
   /** Key features or what you learned, shown as a list on the Projects page. */
   highlights?: string[]
   /** Tools and languages used. */
@@ -88,14 +93,34 @@ export interface Certification {
 }
 
 /** How many entries each home-page summary shows before "View all". */
-export const homeLimits = { projects: 3, experience: 4, certifications: 3 }
+export const homeLimits = { projects: 3, experience: 3, certifications: 3 }
+
+export const home = {
+  projects: 'View projects',
+  contact: 'Let’s talk',
+  selected: 'Selected projects',
+  featured: 'Featured project',
+  read: 'View case study',
+  closing: 'Get in touch',
+  question: 'Have a project in mind?',
+  invitation: 'Let’s build something together.',
+  email: 'Send an email',
+  top: 'Back to top',
+}
+
+export const processSteps = [
+  ['Discuss', 'What do you need, and who will use it?'],
+  ['Plan', 'Agree on the features, scope and timeline.'],
+  ['Build', 'Develop the screens and test the main workflows.'],
+  ['Deliver', 'Review the finished work together and hand it over.'],
+]
 
 export const profile: Profile = {
   name: 'Kurt Timothy Valdez',
   role: 'Software Developer',
   intro: [
     [
-      'I’m currently a freelance AI-native software developer who builds web systems and desktop apps. I’m also a BSIT student at Araullo University, and I build every project on my own, from the database to the screens people use.',
+      'I’m a freelance AI-native software developer. I build web systems and desktop apps, from the database to the screens people use.',
     ],
   ],
   location: 'Cabanatuan, PH',
@@ -186,7 +211,7 @@ export const highlights: Highlight[] = [
   { id: 'untv', title: 'UNTV News & Rescue', label: 'Volunteer responder' },
 ]
 
-/** Home services. Each id also opens the matching inquiry in #/collab/<id>. */
+/** Home services. Each id also opens the matching inquiry in /collab/<id>. */
 export const services = [
   {
     id: 'website',
@@ -348,28 +373,24 @@ export const projects: Project[] = [
   {
     id: 'rescueready',
     title: 'RescueReady',
-    summary: 'Role-based system that keeps a rescue team’s duties, supplies and vehicle ready.',
+    summary: 'A dashboard for coordinating rescue duties, tracking supplies and checking vehicle readiness.',
+    featured: true,
+    service: 'web-system',
     image: '/projects/rescueready-dashboard.jpg',
     screenshots: [
       { src: '/projects/rescueready-dashboard.jpg', caption: 'Dashboard: team readiness and upcoming activities' },
       { src: '/projects/rescueready-availability.jpg', caption: 'Activity availability: who committed to a duty' },
       { src: '/projects/rescueready-supply.jpg', caption: 'Supply inventory with low-stock and critical flags' },
     ],
-    description: [
-      'A role-based web system that helps the UNTV News & Rescue Team (Nueva Ecija) plan activities, track who commits to each duty, and keep supplies, equipment and the rescue vehicle ready.',
-      'The team used to track schedules, duty commitments and resources through chat messages and separate notes, so nobody had one place to see who would show up for an activity or whether the supplies and vehicle were ready. RescueReady brings it all into one system.',
-      'My role: I built RescueReady on my own as its only developer, from the database and backend to the interface, reports and security.',
-      'Security was built in from the start: permissions are checked on the server for every page and action, with CSRF protection, login throttling, password hashing, hashed and rotating remember-me tokens, an audit log for account actions, and password confirmation for risky actions.',
-    ],
+    problem: 'Schedules and duty confirmations were scattered across chats and notes. Before an activity, the team had to piece together who was coming and which supplies were ready.',
+    solution: 'I built the database, web interface and reports around one shared calendar. Members can confirm a duty, and coordinators can check attendance commitments alongside equipment and vehicle status.',
+    decision: 'I separated access by role. The server checks permissions on every action, and an audit log records account changes. Each role sees the records and reports it needs.',
+    outcome: 'A coordinator can open an activity, check the roster and copy a reminder for confirmed members. The dashboard also flags low stock and equipment that needs repair.',
     highlights: [
-      'Calendar of activities with call time and venue, each marked Accomplished or Not Accomplished',
-      'Duty commitments, plus a ready-to-copy group chat reminder listing only the members who committed',
-      'Supply, equipment, medicine and vehicle tracking with history logs and low-stock and needs-repair flags',
-      'Team readiness dashboard for supplies, equipment and the vehicle',
-      'Role-based Excel reports: monthly calendar, commitment report, monthly changes and personnel master list',
-      'Account management with bulk creation, temporary passwords, forced password change and 15-day “keep me signed in”',
-      'Six roles (Admin, Team Leader, Operation, Custodian, Personnel, Minder), each seeing only what its job needs',
-      'Mobile-friendly, with light and dark mode',
+      'Activity calendar with call times, locations and completion status',
+      'Inventory history for supplies, equipment, medicine and the vehicle',
+      'Excel exports for duty commitments, monthly changes and personnel records',
+      'Six permission levels and mobile layouts in light and dark mode',
     ],
     tech: ['PHP 8.2', 'MySQL / MariaDB', 'JavaScript', 'HTML', 'CSS', 'PhpSpreadsheet', 'Apache (XAMPP)'],
     credit: 'Solo project',
@@ -380,9 +401,11 @@ export const projects: Project[] = [
     title: 'Student Grading System',
     summary: 'Record student grades and rank students by average and GPA.',
     image: '/projects/grading-system.jpg',
-    description: [
-      'A Java desktop app for recording student grades. Enter a student’s name with their prelim, midterm and finals grades, and the table lists every student with their rank, average and GPA.',
-    ],
+    service: 'desktop-app',
+    problem: 'Comparing students across three grading periods involves keeping their scores, averages and ranks together.',
+    solution: 'I built a Java desktop app with a form for prelim, midterm and final grades above a ranked table.',
+    decision: 'I used Swing to keep entry and review on the same screen. Clearing the form and deleting a saved row are separate actions.',
+    outcome: 'Each row shows the student’s average, GPA and rank alongside their grades.',
     highlights: [
       'Name, prelim, midterm and finals inputs',
       'Add, clear and delete students',
@@ -397,9 +420,11 @@ export const projects: Project[] = [
     title: 'BMI Calculator',
     summary: 'Calculate BMI and get health tips for your weight category.',
     image: '/projects/bmi-calculator.jpg',
-    description: [
-      'A Windows desktop app that calculates Body Mass Index (BMI) from the height and weight the user enters, shows which category it falls in, and gives health recommendations for that category.',
-    ],
+    service: 'desktop-app',
+    problem: 'The calculator needs a height in meters, but some people only know their height in feet.',
+    solution: 'I paired a feet-to-meters reference chart with a two-field Windows form and a color-coded result guide.',
+    decision: 'I check both inputs for missing, non-numeric and out-of-range values before calculating a result.',
+    outcome: 'The result and category appear together, with the reference ranges visible for comparison.',
     highlights: [
       'Height (meters) and weight (kg) inputs with checks for missing, non-numeric and out-of-range values',
       'BMI result with its category: Underweight, Healthy Weight, Overweight or Obese',

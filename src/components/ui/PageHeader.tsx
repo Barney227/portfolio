@@ -1,11 +1,11 @@
 import { href } from '../../router'
 
 /** Title block at the top of a module page. Receives focus after navigation. */
-export function PageHeader({ title, intro }: { title: string; intro?: string }) {
+export function PageHeader({ title, intro, backToProjects }: { title: string; intro?: string; backToProjects?: boolean }) {
   return (
     <header className="pb-2 pt-12 md:pt-16">
-      <a href={href('')} className="meta rounded transition-colors duration-150 hover:text-ink">
-        ← Back to home
+      <a href={href(backToProjects ? 'projects' : '')} className="meta rounded transition-colors duration-150 hover:text-ink">
+        {backToProjects ? '← All projects' : '← Back to home'}
       </a>
       <h1
         id="page-title"
