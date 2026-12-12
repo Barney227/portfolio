@@ -3,7 +3,7 @@
 A responsive personal portfolio built with React, Vite, TypeScript, Tailwind CSS and Lucide icons.
 The home page shows a profile and short previews. Each section also has its own page with full details.
 
-> **Status:** structure is final, but most content is **demo data**. Replace it before publishing (see below).
+> **Live at https://www.kurttimothy.com.** New to this project (person or AI agent)? Read [`AGENTS.md`](AGENTS.md) first: it has the context, decisions and rules behind the code.
 
 ## Run it locally
 
@@ -39,7 +39,7 @@ npm run dev      # then open http://localhost:5173
 | About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
 | Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
-| Theme animation timing | `src/hooks/useTheme.ts` (`REVEAL_MS`, `REVEAL_EASING`) |
+| Theme switch and page-load dither timing | `src/lib/dither.ts` (`DITHER_PX`, `DITHER_MS`) |
 | Page title, SEO and link-preview tags | `index.html` |
 | Icons for the intro, Stack page and experience badges (add new ones here) | `src/lib/icons.tsx` |
 | Organisation logos (e.g. school seal) | `public/logos/` (set `logo` on the experience entry) |
