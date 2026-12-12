@@ -5,6 +5,7 @@ import { Icon } from '../../lib/icons'
 import { href } from '../../router'
 import Portrait from './Portrait'
 import AiTools from './AiTools'
+import CodingCloud from './CodingCloud'
 
 const pill =
   'mx-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-chip px-2.5 py-[3px] align-middle text-[0.9em] font-medium leading-none text-ink'
@@ -93,7 +94,10 @@ export default function Profile() {
             </a>
           </div>
 
-          <AiTools style={rise(4)} />
+          <div className="rise mt-6 flex items-end justify-between gap-2" style={rise(4)}>
+            <AiTools />
+            <CodingCloud />
+          </div>
         </div>
       </div>
     </section>

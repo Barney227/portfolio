@@ -27,9 +27,9 @@ function pop(e: MouseEvent<HTMLButtonElement>) {
   el.dataset.popTimer = String(window.setTimeout(() => el.classList.remove('is-popping'), 700))
 }
 
-export default function AiTools({ style }: { style?: CSSProperties }) {
+export default function AiTools() {
   return (
-    <div className="rise mt-6" style={style}>
+    <div>
       <p className="m-0 font-mono text-[12px] lowercase tracking-wide text-muted">ai tools i build with</p>
       <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
         {tools.map((t) => (

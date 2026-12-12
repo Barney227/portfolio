@@ -149,6 +149,8 @@ export interface SocialLink {
 /** GitHub account for the contribution graph on the home page. */
 export const github = { username: 'Barney227' }
 
+export const cloudLabel = 'Toggle cloud typing'
+
 /** Shown under the intro and on the Collab page. Remove an entry to hide it. */
 export const socials: SocialLink[] = [
   { id: 'github', label: 'github', url: 'https://github.com/Barney227' },
