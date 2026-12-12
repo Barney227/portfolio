@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { collab } from '../content'
+import { collab, services } from '../content'
 import { PageHeader, SocialLinks } from '../components/ui'
 import CopyEmail from '../components/fx/CopyEmail'
 import Poke from '../components/fx/Poke'
@@ -15,7 +15,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
  * `collab.email` through Web3Forms (or FormSubmit as a fallback). Nothing opens on the
  * visitor's side; they see a confirmation here.
  */
-export default function CollabPage() {
+export default function CollabPage({ entryId }: { entryId?: string }) {
+  const inquiry = services.find((service) => service.id === entryId)?.title ?? collab.types[0]
   const [status, setStatus] = useState<Status>('idle')
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -109,7 +110,7 @@ export default function CollabPage() {
               <label htmlFor="c-type" className={label}>
                 What’s this about?
               </label>
-              <select id="c-type" name="type" className={field} defaultValue={collab.types[0]}>
+              <select key={inquiry} id="c-type" name="type" className={field} defaultValue={inquiry}>
                 {collab.types.map((t) => (
                   <option key={t}>{t}</option>
                 ))}

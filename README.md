@@ -23,7 +23,7 @@ npm run dev      # then open http://localhost:5173
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `#/` | Round avatar, name, résumé button, fading intro with a "More about me" link, highlights, previews of Projects, Experience and Certifications |
+| Home | `#/` | Profile, résumé, highlights, Projects, Services, Experience, Certifications and GitHub activity |
 | About | `#/about` | Fanned photo stack (click to shuffle) and the full story |
 | Stack | `#/tech-stack` | Two columns of groups, plain rows; long lists scroll and fade |
 | Projects | `#/projects` | Full project details; `#/projects/<id>` jumps to one project |
@@ -37,6 +37,7 @@ npm run dev      # then open http://localhost:5173
 | --- | --- |
 | **All text and entries** (name, intro, links, résumé, highlights, stack, projects, experience, certifications, Collab page) | `src/content.ts` |
 | About page: story and photos | `src/content.ts` (`about`) and `public/about/` |
+| Services and matching Collab inquiries | `src/content.ts` (`services`). Keep each ID stable for links to `#/collab/<id>` |
 | Profile avatar (photo, background mask) | `src/assets/avatar.jpg`, `avatar-mask.png`, `src/portrait.config.ts` |
 | Colours, spacing, fonts, theme animation CSS | `src/index.css` |
 | Theme switch and page-load dither timing | `src/lib/dither.ts` (`DITHER_PX`, `DITHER_MS`) |
@@ -92,7 +93,7 @@ docs/                    planning documents: brief, design system, implementatio
 - **Theme:** a small round light/dark toggle (sun ↔ moon icon that spins on change); follows the device until clicked, with a 3px dither transition (`src/lib/dither.ts`).
 - **Small touches:** a spark burst on every mouse click, a faint film-grain layer, zero-padded item counts in the sidebar, your location and live local time at the bottom of the sidebar (`profile.location` / `profile.timeZone` in `src/content.ts`), and a copy-email button with a toast on the Collab page. Animations are off with reduced motion.
 - **AI tools row:** under "More about me" on the home page: Claude, Claude Code and Gemini as small buttons with a squish-and-ring click animation (they don't navigate anywhere). Logos from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT) in `src/assets/ai/`; edit the list in `src/components/home/AiTools.tsx`.
-- **GitHub graph:** section 04 on the home page shows your contributions for the last 12 months in greys (public data via github-contributions-api.jogruber.de, cached for an hour per visitor). Set the username in `github` in `src/content.ts`. Commits count when they are pushed to the default branch with an email that is verified on your GitHub account.
+- **GitHub graph:** section 05 on the home page shows your contributions for the last 12 months in greys (public data via github-contributions-api.jogruber.de, cached for an hour per visitor). Set the username in `github` in `src/content.ts`. Commits count when they are pushed to the default branch with an email that is verified on your GitHub account.
   Reduced-motion users get an instant switch.
 - **Collab form:** if `collab.web3formsKey` is set, sends through Web3Forms (no activation). Otherwise it sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
 - **Poke:** a "Pokes this month" counter with a 👉 button, in the sidebar on desktop and on the Collab page on smaller screens. The shared count lives on [Abacus](https://abacus.jasoncameron.dev) (free, no account), one key per month; see `src/components/fx/Poke.tsx`.

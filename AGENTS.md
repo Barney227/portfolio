@@ -91,6 +91,7 @@ npm run preview
 | Poke counter | `src/components/fx/Poke.tsx` | Abacus API (`abacus.jasoncameron.dev`), namespace `kv-portfolio-7f3a`, key `pokes-YYYY-MM`. Uses `/info` to read (no 404) and `/hit` to add |
 | Collab form | `src/pages/CollabPage.tsx`, `collab` in `content.ts` | FormSubmit to his Gmail (already activated). Web3Forms is used instead if `web3formsKey` is set |
 | Projects gallery | `src/pages/ProjectsPage.tsx` | `screenshots[]` adds thumbnails and a `<dialog>` viewer. Images use `src/lib/images.ts` (`-800.jpg` for small sizes) |
+| Services | `src/components/home/Services.tsx`, `services` in `content.ts` | Each service links to `#/collab/<id>` with the matching inquiry selected |
 | Experience logos and links | `src/components/experience/OrgLogo.tsx`, `Timeline.tsx` | Entry fields: `logo`, `orgMark` (a wordmark after the name) and `orgUrl` (makes name, wordmark and logo link out) |
 | Certificates | `src/pages/CertificationsPage.tsx` | Click to open full size. Order in `content.ts` = display order; the home page shows the first 3 |
 
@@ -134,7 +135,7 @@ npm run preview
 - **LinkedIn**: he doesn't have one yet. The `socials` entry in `content.ts` is commented out, ready to
   fill. Searching his name also shows another person's LinkedIn, so his own profile linking to the site
   would help.
-- **Services section** (what he offers clients) and a **testimonial**: not started.
+- **Testimonial**: not started.
 - **Projects**: no public repos or demo videos yet (Grading System and BMI could go on GitHub; RescueReady
   must not, see the rules above).
 - **Bing Webmaster Tools** setup.

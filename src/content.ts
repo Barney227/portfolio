@@ -184,12 +184,31 @@ export const highlights: Highlight[] = [
   { id: 'untv', title: 'UNTV News & Rescue', label: 'Volunteer responder' },
 ]
 
-/**
- * Collab page: visitors fill in the form and it opens their email app with the message
- * addressed to `email`. (To receive submissions without an email app, connect a form
- * service later; the form fields stay the same.)
- */
+/** Home services. Each id also opens the matching inquiry in #/collab/<id>. */
+export const services = [
+  {
+    id: 'website',
+    icon: 'globe',
+    title: 'Responsive websites',
+    summary: 'Show your work and take inquiries with a portfolio or business site that fits any screen.',
+  },
+  {
+    id: 'web-system',
+    icon: 'workflow',
+    title: 'Custom web systems',
+    summary: 'Give your team one place to manage schedules, track inventory and export Excel reports.',
+  },
+  {
+    id: 'desktop-app',
+    icon: 'app-window',
+    title: 'Desktop apps',
+    summary: 'Enter records, calculate averages and rank results with a tool that works offline on your PC.',
+  },
+] satisfies { id: string; icon: IconName; title: string; summary: string }[]
+
+/** Collab page and message delivery settings. */
 export const collab = {
+  projectLabel: 'Start a project',
   title: 'Let’s collab',
   intro: 'Have an internship, project or idea in mind? Leave your details and I’ll get back to you.',
   email: 'kurttimothyvaldez7@gmail.com',
@@ -210,7 +229,7 @@ export const collab = {
   /** Shown as a tap-to-call link. Remove to hide. */
   phone: { label: '0938 826 8790', url: 'tel:+639388268790' } as { label: string; url: string } | undefined,
   /** Options in the "What's this about?" dropdown. */
-  types: ['Freelance project', 'Website for my business', 'Internship', 'School or group project', 'Just saying hi'],
+  types: ['Freelance project', ...services.map((service) => service.title), 'Internship', 'School or group project', 'Just saying hi'],
 }
 
 export interface StackItem {

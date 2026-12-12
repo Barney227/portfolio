@@ -12,7 +12,7 @@ import { profile } from './content'
 import { useRoute, type Route } from './router'
 import { useTheme } from './hooks/useTheme'
 
-const pages: Record<Route, { title: string; Component: () => React.JSX.Element }> = {
+const pages: Record<Route, { title: string; Component: (props: { entryId?: string }) => React.JSX.Element }> = {
   '': { title: '', Component: HomePage },
   about: { title: 'About', Component: AboutPage },
   'tech-stack': { title: 'Stack', Component: TechStackPage },
@@ -31,7 +31,7 @@ export default function App() {
   // Page title, scroll position and focus after each navigation.
   useEffect(() => {
     document.title = title ? `${title} · ${profile.name}` : `${profile.name} · Portfolio`
-    const target = entryId ? document.getElementById(entryId) : null
+    const target = route !== 'collab' && entryId ? document.getElementById(entryId) : null
     if (target) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' })
       target.focus({ preventScroll: true })
@@ -47,7 +47,7 @@ export default function App() {
       <ClickBurst />
       <Header pref={pref} onThemeChange={setPref} route={route} />
       <main className="page-rise min-w-0 lg:flex-1">
-        <Component />
+        <Component entryId={entryId} />
       </main>
     </div>
   )
