@@ -250,6 +250,47 @@ button.glass:hover { background: color-mix(in oklab, var(--text) 9%, var(--glass
 .toast { translate: -50% 0; animation: toast-in 0.32s cubic-bezier(.22, 1, .36, 1); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
 
+/* Home backdrop. The 288 × 120 tile uses Natural Earth land outlines, dithered offline.
+   Move one full tile to the left so the first and last frames line up. */
+.world-map {
+  --map-size: min(100svh, 126vw, 1152px);
+  --map-width: var(--map-size);
+  --map-center: 0px;
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(var(--map-width) * 5 / 12);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 22%);
+}
+/* Use whole pixels for the repeating background and its travel distance. */
+@supports (width: round(nearest, 1px, 1px)) {
+  .world-map { --map-width: round(nearest, var(--map-size), 24px); }
+}
+@media (min-width: 1024px) {
+  .world-map { --map-center: 116px; } /* Half the sidebar width */
+}
+.world-map::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--map-width)) 0 0;
+  background: url('./assets/world-pixels.png') repeat-x;
+  background-size: var(--map-width) 100%;
+  background-position: calc(50% - var(--map-width) / 2 + var(--map-center)) bottom;
+  image-rendering: pixelated;
+}
+[data-theme='light'] .world-map::before {
+  background-color: #0c0c0c;
+  filter: invert(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-map::before { animation: map-drift 128s linear infinite; }
+}
+@keyframes map-drift {
+  to { transform: translate3d(calc(-1 * var(--map-width)), 0, 0); }
+}
+
 /* ---- Film grain: a very faint noise layer over the whole page ---- */
 body::after {
   content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none;
