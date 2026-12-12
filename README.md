@@ -83,15 +83,15 @@ src/
 ├─ lib/links.ts          URL checks for optional links
 ├─ lib/icons.tsx         Lucide + Simple Icons map behind <Icon name=… />
 └─ assets/               profile photo
-public/                  fonts, favicon, logos, about photos, demo screenshots, résumé
+public/                  fonts, favicon, logos, about photos, project screenshots, certificates, résumé
 docs/                    planning documents: brief, design system, implementation prompt, QA checklist
 ```
 
 ## Notes
 
-- **Theme:** a small round light/dark toggle (sun ↔ moon icon that spins on change); follows the device until clicked, with a circular reveal animation.
+- **Theme:** a small round light/dark toggle (sun ↔ moon icon that spins on change); follows the device until clicked, with a 3px dither transition (`src/lib/dither.ts`).
 - **Small touches:** a spark burst on every mouse click, a faint film-grain layer, zero-padded item counts in the sidebar, your location and live local time at the bottom of the sidebar (`profile.location` / `profile.timeZone` in `src/content.ts`), and a copy-email button with a toast on the Collab page. Animations are off with reduced motion.
-- **AI tools row:** under "More about me" on the home page: Claude, Claude Code, Gemini and OpenAI as small buttons with a squish-and-ring click animation (they don't navigate anywhere). Logos from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT) in `src/assets/ai/`; edit the list in `src/components/home/AiTools.tsx`.
+- **AI tools row:** under "More about me" on the home page: Claude, Claude Code and Gemini as small buttons with a squish-and-ring click animation (they don't navigate anywhere). Logos from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT) in `src/assets/ai/`; edit the list in `src/components/home/AiTools.tsx`.
 - **GitHub graph:** section 04 on the home page shows your contributions for the last 12 months in greys (public data via github-contributions-api.jogruber.de, cached for an hour per visitor). Set the username in `github` in `src/content.ts`. Commits count when they are pushed to the default branch with an email that is verified on your GitHub account.
   Reduced-motion users get an instant switch.
 - **Collab form:** if `collab.web3formsKey` is set, sends through Web3Forms (no activation). Otherwise it sends through FormSubmit.co (`collab.formEndpoint` in `src/content.ts`), no server needed. The first message ever sent makes FormSubmit email an activation link to `collab.email`; click it once and messages start arriving. Visitors get the `collab.autoReply` text by email.
