@@ -96,8 +96,6 @@ export interface Certification {
 export const homeLimits = { projects: 3, experience: 3, certifications: 3 }
 
 export const home = {
-  projects: 'View projects',
-  contact: 'Let’s talk',
   selected: 'Selected projects',
   featured: 'Featured project',
   read: 'View case study',
@@ -120,7 +118,7 @@ export const profile: Profile = {
   role: 'Software Developer',
   intro: [
     [
-      'I’m a freelance AI-native software developer. I build web systems and desktop apps, from the database to the screens people use.',
+      'I’m currently a freelance AI-native software developer who builds web systems and desktop apps. I’m also a BSIT student at Araullo University, and I build every project on my own, from the database to the screens people use.',
     ],
   ],
   location: 'Cabanatuan, PH',

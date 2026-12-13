@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ArrowRight, FileText } from 'lucide-react'
-import { about, home, profile, resume, type IntroPart } from '../../content'
+import { about, profile, resume, type IntroPart } from '../../content'
 import { Icon } from '../../lib/icons'
 import { href } from '../../router'
 import Portrait from './Portrait'
@@ -33,7 +33,7 @@ function Part({ part }: { part: IntroPart }) {
 /** Stagger step for the entrance animation (see .rise in index.css). */
 const rise = (step: number) => ({ '--rise': step }) as CSSProperties
 
-/** Hero, résumé and direct paths to work and inquiries. */
+/** Hero with a fading introduction and a link to the full About page. */
 export default function Profile() {
   return (
     <section id="profile" aria-labelledby="profile-name" className="wrap pt-10 md:pt-20">
@@ -65,7 +65,7 @@ export default function Profile() {
           </div>
 
           <div
-            className="rise mt-6 max-w-[34rem] text-[17px] leading-[1.9] text-muted md:text-[19px]"
+            className="intro-fade rise mt-6 max-w-[34rem] text-[17px] leading-[1.9] text-muted md:text-[19px]"
             style={rise(2)}
           >
             {profile.intro.map((para, i) => (
@@ -77,14 +77,18 @@ export default function Profile() {
             ))}
           </div>
 
-          <div className="rise mt-5 flex flex-wrap items-center gap-x-5 gap-y-2" style={rise(3)}>
-            <a href={href('projects')} className="action-pill">{home.projects} <ArrowRight size={16} aria-hidden="true" /></a>
-            <a href={href('collab')} className="action-link">{home.contact} ↗</a>
+          <div className="rise" style={rise(3)}>
             <a
               href={href('about')}
-              className="hidden rounded-md py-2 text-[14px] text-muted transition-colors duration-150 hover:text-ink min-[430px]:inline-flex"
+              className="group -ml-1 mt-3 inline-flex items-center gap-2.5 rounded-md px-1 py-1 text-[16px] text-muted transition-colors duration-150 hover:text-ink"
             >
               {about.linkLabel}
+              <ArrowRight
+                size={17}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </a>
           </div>
 
