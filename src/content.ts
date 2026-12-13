@@ -26,6 +26,11 @@ export interface Profile {
   status?: string
 }
 
+export interface ProjectShot {
+  src: string
+  caption: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -46,7 +51,11 @@ export interface Project {
   /** Screenshot or thumbnail, e.g. '/projects/my-app.png' (file in /public). */
   image?: string
   /** Extra screenshots, shown as thumbnails under the main image on the Projects page. */
-  screenshots?: { src: string; caption: string }[]
+  screenshots?: ProjectShot[]
+  /** A live demo and its gallery for each user role. */
+  demos?: { label: string; url: string; screenshots: ProjectShot[] }[]
+  demoNote?: string
+  projectType?: string
   /** Who built it, shown next to the year, e.g. 'Solo project'. */
   credit?: string
   /** Rendered only when a real http(s) URL is supplied. */
@@ -93,11 +102,12 @@ export interface Certification {
 }
 
 /** How many entries each home-page summary shows before "View all". */
-export const homeLimits = { projects: 3, experience: 3, certifications: 3 }
+export const homeLimits = { projects: 4, experience: 3, certifications: 3 }
 
 export const home = {
   selected: 'Selected projects',
   featured: 'Featured project',
+  demos: 'Live demos',
   read: 'View case study',
   closing: 'Get in touch',
   question: 'Have a project in mind?',
@@ -393,6 +403,52 @@ export const projects: Project[] = [
     tech: ['PHP 8.2', 'MySQL / MariaDB', 'JavaScript', 'HTML', 'CSS', 'PhpSpreadsheet', 'Apache (XAMPP)'],
     credit: 'Solo project',
     year: '2026',
+  },
+  {
+    id: 'real-estate-agent-portal',
+    title: 'Real Estate Agent Portal',
+    credit: 'Solo project',
+    year: '2026',
+    projectType: 'Interactive web application · Real estate CRM prototype',
+    service: 'web-system',
+    summary: 'Buyers can compare homes and request viewings. Agents can track inquiries, follow up with buyers and manage listings.',
+    image: '/projects/real-estate-buyer-home.jpg',
+    demoNote: 'Both demos use sample data. Open them in the same browser to see updates across tabs.',
+    demos: [
+      {
+        label: 'Buyer website',
+        url: 'https://nueva-ecija-homes-demo.sharpazalea64.chatgpt.site/',
+        screenshots: [
+          { src: '/projects/real-estate-buyer-home.jpg', caption: 'Search for homes in Nueva Ecija by location, budget and property type' },
+          { src: '/projects/real-estate-buyer-listings.jpg', caption: 'Filter available properties and compare prices, bedrooms and floor areas' },
+          { src: '/projects/real-estate-buyer-contact.jpg', caption: 'Meet the agent, browse FAQs and send an inquiry' },
+        ],
+      },
+      {
+        label: 'Agent dashboard',
+        url: 'https://nueva-ecija-homes-demo.sharpazalea64.chatgpt.site/#agent/Today',
+        screenshots: [
+          { src: '/projects/real-estate-agent-today.jpg', caption: 'Review overdue follow-ups, today’s tasks and pending viewings' },
+          { src: '/projects/real-estate-agent-inquiries.jpg', caption: 'Search buyer inquiries from the website and Messenger' },
+          { src: '/projects/real-estate-agent-properties.jpg', caption: 'Update listings and shortlist available homes to share with a buyer' },
+        ],
+      },
+    ],
+    problem: 'Property inquiries were scattered across Messenger conversations. The agent had to repeatedly send property photos, pricing and financing details while manually tracking buyers who needed follow-ups.',
+    solution: 'I built a responsive property catalog connected to an agent dashboard. Buyers can browse listings, compare properties, submit inquiries and request viewings. The agent can manage leads, schedule follow-ups and update property availability in one workspace.',
+    decision: 'I used React and TypeScript to build reusable components for both interfaces. I stored the demo data in localStorage and synchronized changes across tabs so visitors can try both roles without a backend. The viewing calendar checks for scheduling conflicts.',
+    outcome: 'The prototype brings listings, buyer inquiries and follow-up tasks together. Agents can spot overdue tasks, manage viewings and share several properties through a single link. Availability changes appear automatically in the buyer’s catalog in the same browser.',
+    tech: ['React', 'TypeScript', 'Vite', 'HTML5', 'CSS3', 'JavaScript', 'localStorage', 'Lucide React', 'Playwright'],
+    highlights: [
+      'Property search with filters for location, budget, type, bedrooms and availability',
+      'Shareable shortlists and side-by-side property comparisons',
+      'Buyer inquiries and client management',
+      'Follow-up scheduling with overdue and upcoming reminders',
+      'Viewing calendar with appointment conflict detection',
+      'Property and developer management with availability tracking',
+      'Browser-local storage and cross-tab synchronization',
+      'Responsive layouts with smooth transitions',
+    ],
   },
   {
     id: 'student-grading-system',
