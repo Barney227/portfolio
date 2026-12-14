@@ -60,8 +60,9 @@ export interface Project {
   credit?: string
   /** Rendered only when a real http(s) URL is supplied. */
   link?: string
-  /** Source code URL. Rendered only when a real http(s) URL is supplied. */
+  /** Public GitHub repository. Some projects only have a visual showcase. */
   repo?: string
+  repoLabel?: string
 }
 
 export interface ExperienceEntry {
@@ -179,14 +180,15 @@ export interface SocialLink {
   url: string
 }
 
-/** GitHub account for the contribution graph on the home page. */
-export const github = { username: 'Barney227' }
+/** Shared by the contribution graph, social links and public projects. */
+export const github = { username: 'KurtDev27' }
+export const githubUrl = `https://github.com/${github.username}`
 
 export const cloudLabel = 'Toggle cloud typing'
 
 /** Shown under the intro and on the Collab page. Remove an entry to hide it. */
 export const socials: SocialLink[] = [
-  { id: 'github', label: 'github', url: 'https://github.com/Barney227' },
+  { id: 'github', label: 'github', url: githubUrl },
   { id: 'facebook', label: 'facebook', url: 'https://www.facebook.com/kurttimothy.valdez' },
   { id: 'email', label: 'email', url: 'mailto:kurttimothyvaldez7@gmail.com' },
   { id: 'phone', label: '0938 826 8790', url: 'tel:+639388268790' },
@@ -375,7 +377,7 @@ export const pageIntros = {
   certifications: 'Trainings, webinars and courses I’ve completed. Click a certificate to see it full size.',
 }
 
-// Projects. Details come from Kurt (and his first site, github.com/Barney227/FINALE).
+// Projects. Details come from Kurt and his first site, FINALE.
 // Still to add when available: source links.
 export const projects: Project[] = [
   {
@@ -407,6 +409,7 @@ export const projects: Project[] = [
   {
     id: 'real-estate-agent-portal',
     title: 'Real Estate Agent Portal',
+    repo: `${githubUrl}/real-estate-agent-portal`,
     credit: 'Solo project',
     year: '2026',
     projectType: 'Interactive web application · Real estate CRM prototype',
@@ -453,6 +456,7 @@ export const projects: Project[] = [
   {
     id: 'student-grading-system',
     title: 'Student Grading System',
+    repo: `${githubUrl}/student-grading-system`,
     summary: 'Record student grades and rank students by average and GPA.',
     image: '/projects/grading-system.jpg',
     service: 'desktop-app',
@@ -472,6 +476,8 @@ export const projects: Project[] = [
   {
     id: 'bmi-calculator',
     title: 'BMI Calculator',
+    repo: `${githubUrl}/bmi-calculator`,
+    repoLabel: 'View GitHub showcase',
     summary: 'Calculate BMI and get health tips for your weight category.',
     image: '/projects/bmi-calculator.jpg',
     service: 'desktop-app',

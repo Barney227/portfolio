@@ -11,7 +11,7 @@ context behind them.
   responder, cameraman and editor for **UNTV News & Rescue** in Nueva Ecija (since November 2024).
 - **Live:** https://www.kurttimothy.com. The bare `kurttimothy.com` and the old
   `portfolio-v1-0-topaz.vercel.app` both redirect there.
-- **Repo:** github.com/Barney227/portfolio, branch `main`.
+- **Repo:** github.com/KurtDev27/portfolio, branch `main`.
 - The design was first modelled on marwieang.com (layout and feel only, not copied code). Some ideas came
   from bryllim.com (the guided tour); those were rebuilt from scratch.
 
@@ -138,8 +138,8 @@ npm run preview
   fill. Searching his name also shows another person's LinkedIn, so his own profile linking to the site
   would help.
 - **Testimonial**: not started.
-- **Projects**: no public repos or demo videos yet (Grading System and BMI could go on GitHub; RescueReady
-  must not, see the rules above).
+- **Projects**: Real Estate Agent Portal and Student Grading System have public source repos. BMI Calculator
+  has a public README and preview only. RescueReady stays private. Demo videos are still open.
 - **Bing Webmaster Tools** setup.
 - `docs/` holds the **original planning documents** from the first build. They are history, not current
   instructions: the site has moved on (real content, a different hero, new features). Where they disagree

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { github } from '../../content'
+import { github, githubUrl } from '../../content'
 
 type Day = { date: string; count: number; level: number }
 type Data = { days: Day[]; total: number }
@@ -77,7 +77,6 @@ export default function GithubActivity({ index }: { index: number }) {
   }, [data])
 
   const weeks = data ? toWeeks(data.days) : emptyWeeks
-  const profileUrl = `https://github.com/${github.username}`
 
   // Month labels: put one above the first week that starts in a new month.
   let lastMonth = -1
@@ -98,7 +97,7 @@ export default function GithubActivity({ index }: { index: number }) {
           <span className="text-ink">GitHub</span>
         </h2>
         <a
-          href={profileUrl}
+          href={githubUrl}
           target="_blank"
           rel="noreferrer noopener"
           className="rounded font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-150 hover:text-ink"

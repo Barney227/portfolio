@@ -40,7 +40,15 @@ export default function ProjectsPage({ entryId }: { entryId?: string }) {
   return (
     <article className="wrap pb-20">
       <PageHeader title={p.title} intro={p.summary} backToProjects />
-      <p className="meta mt-3">{[p.credit, p.year, p.projectType].filter(Boolean).join(' · ')}</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <p className="meta">{[p.credit, p.year, p.projectType].filter(Boolean).join(' · ')}</p>
+        {isUrl(p.repo) && (
+          <ExternalLink url={p.repo}>
+            {p.repoLabel ?? 'View GitHub'}
+            <span className="sr-only"> for {p.title} (opens in a new tab)</span>
+          </ExternalLink>
+        )}
+      </div>
       {p.demos?.length ? (
         <div className="mt-9">
           <div className="grid gap-5 md:grid-cols-2">
@@ -144,7 +152,6 @@ export default function ProjectsPage({ entryId }: { entryId?: string }) {
             </section>
           )}
           {isUrl(p.link) && <ExternalLink url={p.link}>View project</ExternalLink>}
-          {isUrl(p.repo) && <ExternalLink url={p.repo}>Source code</ExternalLink>}
         </aside>
       </div>
       <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-7">

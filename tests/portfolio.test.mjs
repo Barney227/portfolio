@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import test from 'node:test'
 import { href, pageAt, pages, metadata } from '../src/routes.ts'
-import { projects, services } from '../src/content.ts'
+import { githubUrl, projects, services, socials } from '../src/content.ts'
 
 const read = path => readFileSync('dist/' + path, 'utf8')
 
@@ -49,6 +49,16 @@ test('the real estate prototype pairs the buyer and agent demos with their own s
     const shots = project.demos[index].screenshots
     assert.equal(new Set(shots.map(s => s.src)).size, 3)
     assert.ok(shots.every(s => s.src.startsWith('/projects/real-estate-' + role + '-') && s.caption))
+  }
+})
+
+test('GitHub links match the public profile, source repos and BMI showcase', () => {
+  assert.equal(socials.find(s => s.id === 'github').url, githubUrl)
+  assert.ok(read('index.html').includes(`"${githubUrl}"`))
+  for (const id of ['real-estate-agent-portal', 'student-grading-system', 'bmi-calculator']) {
+    const project = projects.find(p => p.id === id)
+    assert.equal(project.repo, `${githubUrl}/${id}`)
+    if (id === 'bmi-calculator') assert.match(project.repoLabel, /showcase/i)
   }
 })
 

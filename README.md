@@ -108,6 +108,6 @@ docs/                    planning documents: brief, design system, implementatio
 ## Deployment
 
 The site is hosted on Vercel (project `portfolio-v1-0`, live at https://www.kurttimothy.com; domain from Hostinger),
-connected to the GitHub repo [Barney227/portfolio](https://github.com/Barney227/portfolio).
+connected to the GitHub repo [KurtDev27/portfolio](https://github.com/KurtDev27/portfolio).
 Every push to `main` builds and deploys automatically (`npm run build`, output `dist/`), and each pushed
 commit also counts toward the GitHub contribution graph. To deploy by hand instead: `npx vercel deploy --prod`.
